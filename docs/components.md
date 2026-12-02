@@ -61,3 +61,7 @@ Use `Card` for one item or task with optional preview, header, body, and footer.
 Use the provider's semantic surface, border, accent, focus, danger, success, and warning values for control styling. Check narrow widths, light and dark mode, keyboard navigation, and reduced motion.
 
 Use `Carousel` for user-controlled browsing with next, previous, and direct slide selection. Use `Avatar` for identity artwork with a fallback and optional presence indicator. Use `MessageBar` for persistent contextual messages and `Toast` for transient feedback with optional title, action, and progress. Toast dismissal stays with the app or stack owner. See the [interactive feedback example](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/patterns-carousel-and-feedback--message-bar-and-toasts).
+
+### Control behavior
+
+Apply the [shared control checklist](https://t-rex-xp.github.io/blackcurrant-ui/?path=/docs/guide-control-behavior--docs) to every component and Storybook example. Verify labels, immediate feedback, field errors and recovery, keyboard interactions, cues beyond color, and consistent formats and units. Review native controls with the same checklist as custom compositions.

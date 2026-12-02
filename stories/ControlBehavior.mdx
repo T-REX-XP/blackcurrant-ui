@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Control behavior" />
+
+# Control behavior
+
+Follow these checks in component code, application layouts, and Storybook examples.
+
+- **Label each task.** Use visible labels for fields and text buttons. Give every icon-only action a task-specific accessible name. A placeholder can show a format or example.
+- **Show feedback as the value changes.** Reflect the current search count, selected option, progress value, or toggled state as it changes. Use polite announcements for meaningful updates such as filtered results.
+- **Validate what users enter.** Show the expected format in help text. Use native constraints and shared validators. Associate errors with the field, explain how to recover, and clear the error when the value is corrected. Keep server-side validation in the app.
+- **Support keyboard interaction.** Use native controls where possible. Test Tab, Enter or Space, and the relevant arrow keys. Escape should dismiss contextual help and restore focus where appropriate.
+- **Combine color with a visible cue.** Pair warning and error colors with an icon and message. Use text labels and selected-state indicators for badges, tabs, and grids.
+- **Keep formats consistent.** Use a single value format and unit across a workflow. When multiple formats are necessary, label the active format and explain the conversion or accepted input.
+
+## Try a workflow
+
+- <a href="./?path=/story/reference-implementations-admin-workspace--settings-form" target="_top">Application settings</a> shows field labels, URL examples, keyboard-accessible help, and inline validation.
+- <a href="./?path=/story/data-release-inventory--with-actions-and-images" target="_top">Release inventory</a> shows labeled icon commands, immediate search feedback, and textual status values.
+- <a href="./?path=/story/patterns-carousel-and-feedback--message-bar-and-toasts" target="_top">Carousel and feedback</a> shows named actions, progress values, and feedback with visible text.

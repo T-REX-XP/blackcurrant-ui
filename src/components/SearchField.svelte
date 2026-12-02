@@ -3,6 +3,7 @@
     translate?: (source: string) => string;
     value: string;
     placeholder?: string;
+    label?: string;
     compact?: boolean;
     shape?: "rounded" | "default";
     shortcut?: string;
@@ -16,6 +17,7 @@
     translate = (source: string) => source,
     value,
     placeholder = "Search apps",
+    label,
     compact = false,
     shape = "default",
     shortcut,
@@ -65,7 +67,7 @@
     bind:this={inputEl}
     {value}
     {placeholder}
-    aria-label={placeholder}
+    aria-label={label ?? placeholder}
     oninput={(e) => oninput?.((e.currentTarget as HTMLInputElement).value)}
     onfocus={() => (focused = true)}
     onblur={() => (focused = false)}
@@ -75,9 +77,10 @@
       type="button"
       class="clear"
       aria-label={translate("Clear search")}
+      title={translate("Clear search")}
       onclick={() => { oninput?.(""); inputEl?.focus(); }}
     >
-      <svg viewBox="0 0 20 20" fill="currentColor"
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"
         ><path
           d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
         /></svg

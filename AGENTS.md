@@ -17,3 +17,5 @@ For placeholder work, verify matching loaded and skeleton geometry, reduced moti
 For compact controls, use labeled icon buttons in grid toolbars, shared callouts for help, and icon plus text for validation. Build cards and badges from the shared components and verify the provider palette at phone and desktop widths.
 
 Use the shared Carousel, Avatar, MessageBar, and Toast components. Verify keyboard slide navigation, presence labels, persistent message actions, and mobile toast dismissals.
+
+Apply the [control behavior checklist](docs/components.md#control-behavior) to shared controls and examples. Verify labels, feedback, validation and recovery, keyboard access, cues beyond color, and consistent formats.

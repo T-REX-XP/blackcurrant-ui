@@ -237,6 +237,8 @@
       </div>
     {/if}
 
+    <span class="bc-grid-announcement" role="status">{#if !loading && filterValue.trim()}{pipeline.filteredCount} {translate(pipeline.filteredCount === 1 ? "matching record" : "matching records")}{/if}</span>
+
     {#if selectable && !loading && pageIds.length > 0}
       <label class="page-selection">
         <input

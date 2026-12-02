@@ -18,3 +18,5 @@ Use the shared Skeleton primitive for pending layouts, EmptyState for empty or f
 Use the compact grid toolbar, InfoHint callout, and validation indicator patterns. Use Card for preview/header/body/footer composition, CounterBadge for counts, and PresenceBadge for availability. Keep control colors on semantic theme tokens.
 
 Use the shared Carousel, Avatar, MessageBar, and Toast components. Verify keyboard slide navigation, presence labels, persistent message actions, and mobile toast dismissals.
+
+Use the [control behavior checklist](../../../docs/components.md#control-behavior) when implementing or reviewing any control. Show meaningful live feedback, valid and invalid states, keyboard behavior, and a text or symbol cue alongside color. Explain units and accepted formats where they can be ambiguous.
