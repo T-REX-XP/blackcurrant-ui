@@ -10,10 +10,11 @@
   import StatusBadge from '../src/components/StatusBadge.svelte';
   import type { DataGridColumnDef } from '../src/components/data-grid.ts';
 
-  let { mode = 'ready', theme = 'light', language = 'en' }: {
+  let { mode = 'ready', theme = 'light', language = 'en', embedded = false }: {
     mode?: 'ready' | 'loading' | 'empty' | 'filtered';
     theme?: 'light' | 'dark';
     language?: 'en' | 'es';
+    embedded?: boolean;
   } = $props();
 
   const artwork = 'data:image/svg+xml,' + encodeURIComponent(
@@ -71,7 +72,7 @@
 </script>
 
 <section class="inventory" data-theme={theme} aria-label="App World releases">
-  <h2>App World releases</h2>
+  {#if !embedded}<h2>App World releases</h2>{/if}
   <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
     oninput={(value) => { query = value; }} disabled={mode === 'loading'}>
     <Button label="Create release" variant="primary" onclick={() => { message = 'Create release selected'; }}>

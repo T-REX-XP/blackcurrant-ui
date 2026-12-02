@@ -5,3 +5,5 @@ The canonical component files live in `src/components/`. Keep app-specific autho
 Read [the component catalog](docs/components.md) and [the repository UI skill](.agents/skills/blackcurrant-ui/SKILL.md) when changing component behavior. Update the relevant Storybook fixture. Review light and dark styling and verify keyboard behavior and empty, loading and error states that the change affects.
 
 For releases, update the package version in `src/components/package.json` and regenerate the digest manifest with `npm run manifest`. Run `npm run build-storybook` and `npm run pack` before tagging. Hash-verified copies in consumers are generated from releases.
+
+For workspace changes, compare the current BBID or App World portal and follow the [admin workspace reference](docs/components.md#admin-workspace-reference). Verify the composition in Storybook Docs and Canvas on desktop and phone.

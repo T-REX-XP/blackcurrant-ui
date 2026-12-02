@@ -6,3 +6,5 @@ description: Build and document shared Svelte and Jinja UI components using Blac
 Read [the component catalog](../../../docs/components.md) and inspect the nearest Storybook fixture. Choose an existing component before adding a new primitive. Keep authorization, data fetching, copy, and persistence in the app. Preserve the supported props and Jinja macros, and use semantic token names.
 
 Include representative states in Storybook. Verify keyboard interaction, focus, and mobile layouts for affected components. Run `npm run build-storybook` and `npm run pack`. Follow [release and consumption](../../../docs/releases.md) to publish or update a pinned downstream copy.
+
+For admin workspaces, start with the [App World reference](../../../docs/components.md#admin-workspace-reference). Reuse the shared shell, brand, search, grouped navigation, breadcrumb, account menu and notifications. Use an app task and synthetic data to show the composition. Verify Docs and Canvas, keyboard navigation, expanded and collapsed rails, the mobile drawer, and light and dark styles.

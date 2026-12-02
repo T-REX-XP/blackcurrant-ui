@@ -25,3 +25,9 @@ Import `tokens.css` and `components.css` before using components. Admin shells a
 | Notifications | `NotificationPanel`, `Toast`, `ToastStack` | [Inbox, loading, retry and dismissible toasts](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/feedback-notifications--inbox) |
 | Brand and sign-in | `BrandLockup`, `IdentityMark`, `AuthPanel`, `SignInForm`, `IdentitySignIn` | [Email and password](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-account-sign-in--email-and-password) · [Logo, title and subtitle](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/identity-brand-lockup--logo-title-subtitle) |
 | Sectioned side navigation | `AdminWorkspace`, `SideNav`, `NavSection`, `NavItem` | [Collapsible sections and mobile drawer](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-sectioned-side-navigation--desktop) |
+
+## Admin workspace reference
+
+Open the [App World admin workspace](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--desktop) for the full page. Use its compact header, branded searchable rail, grouped navigation, bottom account menu, and notifications as the starting point. The Batch upload example shows a task layout with a category field and native file and folder selection. The Listings example embeds the shared release grid in the same shell.
+
+Use synthetic rows and local file names in examples. Upload adapters, API calls, permissions, and persistence belong to the application. Check the reference in Docs and Canvas, with the desktop rail expanded and collapsed, the phone drawer open and closed, and the light and dark palettes. Compare the composition with the consuming app's current portal before changing the reference.
