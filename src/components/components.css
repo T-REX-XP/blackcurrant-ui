@@ -101,6 +101,18 @@ textarea {
   border-color: transparent;
   color: var(--muted);
 }
+/* AI actions use the violet theme palette even in neutral app shells. */
+.bc-button[data-variant="ai"] {
+  --bc-ai-accent: #6939a2;
+  color: var(--bc-ai-accent);
+  background: color-mix(in srgb, var(--bc-ai-accent) 9%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--bc-ai-accent) 42%, var(--bg-card));
+}
+[data-theme="dark"] .bc-button[data-variant="ai"] { --bc-ai-accent: #d3b5fa; }
+.bc-button[data-variant="ai"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bc-ai-accent) 16%, var(--bg-card));
+}
+.bc-button[data-variant="ai"]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .bc-button[data-variant="danger"],
 .bc-grid .row-danger {
   background: var(--danger-muted);
@@ -540,10 +552,12 @@ textarea {
 }
 .bc-grid .action-row {
   display: flex;
+  justify-content: flex-end;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--bc-grid-action-gap);
 }
+.bc-grid { --bc-grid-action-gap: 8px; }
 :is(.bc-grid, .app-data-grid, .bc-grid-actions) { --bc-grid-action-size: var(--bc-control-height); }
 :is(.bc-grid, .app-data-grid, .bc-grid-actions) .bc-grid-action {
   display: inline-flex;
@@ -1047,7 +1061,11 @@ input[type=file]::file-selector-button {
   border-radius:6px; padding:7px 12px; margin-inline-end:12px; cursor:pointer;
 }
 .bc-grid :is(td,.value,.page-meta), .portal-app :is(td,time,.stat strong) { font-variant-numeric:tabular-nums; }
-.bc-grid :is(.action-row,.toolbar-actions) { flex-wrap:wrap; }
+.bc-grid .toolbar-actions { flex-wrap:wrap; }
+@media (min-width: 601px) {
+  .bc-grid[data-icon-actions] .action-row { flex-wrap: nowrap; }
+  .bc-grid[data-icon-actions] .td.actions { justify-self: end; }
+}
 .bc-grid .empty { padding:40px 20px; }
 @media(max-width:600px) {
   .bc-page-actions { width:100%; }

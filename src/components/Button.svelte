@@ -16,7 +16,7 @@
     children?: Snippet;
     icon?: Snippet;
     disabled?: boolean;
-    variant?: "primary" | "soft" | "ghost" | "danger" | "positive" | "destructive";
+    variant?: "primary" | "soft" | "ghost" | "ai" | "danger" | "positive" | "destructive";
     size?: "sm" | "md";
     type?: "button" | "submit";
     href?: string;

@@ -8,3 +8,5 @@ type Story = StoryObj<typeof meta>;
 export const WithIcons: Story = { args: { example: 'icon-text' } };
 export const IconOnly: Story = { args: { example: 'icon-only' } };
 export const InlineLink: Story = { args: { example: 'inline' } };
+
+export const AIAction: Story = { args: { example: 'ai' } };

@@ -31,3 +31,9 @@ Import `tokens.css` and `components.css` before using components. Admin shells a
 Open the [App World admin workspace](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--desktop) for the full page. Use its compact header, branded searchable rail, grouped navigation, bottom account menu, and notifications as the starting point. The Batch upload example shows a task layout with a category field and native file and folder selection. The Listings example embeds the shared release grid in the same shell.
 
 Use synthetic rows and local file names in examples. Upload adapters, API calls, permissions, and persistence belong to the application. Check the reference in Docs and Canvas, with the desktop rail expanded and collapsed, the phone drawer open and closed, and the light and dark palettes. Compare the composition with the consuming app's current portal before changing the reference.
+
+### Grids, forms, and AI actions
+
+Use the [Listings reference](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--listings) for toolbars, search, paging, selectable rows, image fallbacks, loading and illustrated empty states. Use icon-only row actions with accessible labels. The shared grid reserves the final track for them and aligns the group with the Actions header. Narrow layouts label each row field and keep the action group together when it fits.
+
+Use [Application settings](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--settings-form) for sectioned editors and a separate form action bar. The AI button uses `Button variant="ai"` with the `sparkles` icon and a visible task label. The fixture applies a local sample suggestion. The application owns the AI request and review flow.

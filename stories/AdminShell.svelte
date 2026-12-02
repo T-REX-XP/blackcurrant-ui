@@ -14,14 +14,17 @@
   import Select from '../src/components/Select.svelte';
   import SideNav from '../src/components/SideNav.svelte';
   import type { NotificationItem } from '../src/components/feedback';
+  import SettingsForm from './SettingsForm.svelte';
   import ReleaseGrid from './ReleaseGrid.svelte';
 
   const worldMark = new URL('./AppWorldMark.svg', import.meta.url).href;
 
-  type View = 'Listings' | 'Batch upload';
-  let { initialTheme = 'light', initialView = 'Batch upload' }: {
+  type View = 'Listings' | 'Batch upload' | 'Application settings';
+  type GridMode = 'ready' | 'loading' | 'empty' | 'filtered';
+  let { initialTheme = 'light', initialView = 'Batch upload', gridMode = 'ready' }: {
     initialTheme?: 'light' | 'dark';
     initialView?: View;
+    gridMode?: GridMode;
   } = $props();
 
   const id = $props.id();
@@ -29,6 +32,8 @@
   $effect(() => { active = initialView; });
   let workspace: AdminWorkspace;
   let reference: HTMLDivElement;
+  let content: HTMLElement;
+  let applicationName = $state('');
   let query = $state('');
   let category = $state('utilities');
   let filePicker = $state<HTMLInputElement>();
@@ -40,6 +45,7 @@
   const links = [
     { label: 'Listings', icon: 'view' },
     { label: 'Batch upload', icon: 'plus' },
+    { label: 'Application settings', icon: 'edit' },
   ] as const;
   const filtered = $derived(links.filter(link => link.label.toLowerCase().includes(query.trim().toLowerCase())));
   const categories = [
@@ -56,6 +62,7 @@
     active = view;
     query = '';
     workspace.closeNavigation();
+    void tick().then(() => content?.focus());
   }
 
   function addPackages(files: FileList | null) {
@@ -117,7 +124,7 @@
       </div>
     {/snippet}
     {#snippet children()}
-      <main id={id + '-workspace'}>
+      <main bind:this={content} tabindex="-1" id={id + '-workspace'}>
         <PageHeader title={active} />
         {#if active === 'Batch upload'}
           <section class="task" aria-labelledby={id + '-upload'}>
@@ -151,7 +158,16 @@
             {/if}
           </section>
         {:else}
-          <ReleaseGrid theme={initialTheme} embedded />
+          {#if active === 'Listings'}
+            <ReleaseGrid theme={initialTheme} mode={gridMode} embedded onedit={(name) => {
+              applicationName = name ?? '';
+              selectView('Application settings');
+            }} />
+          {:else}
+            {#key applicationName}
+              <SettingsForm embedded initialName={applicationName} onexit={() => selectView('Listings')} />
+            {/key}
+          {/if}
         {/if}
         <footer>
           <a href="https://bbid.blackcurrant.cloud/our-mission">Our mission</a>
@@ -180,6 +196,7 @@
     --bc-focus: #53698b;
     --bg: var(--bc-canvas);
     --bg-card: var(--bc-surface);
+    --bg-elev: var(--bc-surface-subtle);
     --text: var(--bc-text);
     --ink: var(--bc-text);
     --muted: var(--bc-muted);

@@ -42,6 +42,8 @@
     rows?: Row[];
     rowKey?: string;
     loading?: boolean;
+    empty?: Snippet;
+    noResults?: Snippet;
     emptyTitle?: string;
     emptyBody?: string;
     noResultsTitle?: string;
@@ -83,6 +85,8 @@
     rows = [],
     rowKey = "id",
     loading = false,
+    empty,
+    noResults,
     emptyTitle = "No items",
     emptyBody = "Nothing to show yet.",
     noResultsTitle = "No matches",
@@ -170,9 +174,12 @@
   }
 
   const linkCol = $derived(linkColumnId ?? columns.find((c) => c.field)?.id);
-  const colCount = $derived(columns.length + (rowActions.length ? 1 : 0));
+  const iconActions = $derived(rowActions.length > 0 && rowActions.every((action) => action.icon));
+  const actionsTrack = $derived(iconActions
+    ? ` minmax(max(5rem, calc(${rowActions.length} * var(--bc-grid-action-size) + ${rowActions.length - 1} * var(--bc-grid-action-gap))), max-content)`
+    : rowActions.length ? " minmax(0, 1fr)" : "");
   const gridTemplate = $derived(
-    `${selectable ? "var(--touch) " : ""}repeat(${colCount}, minmax(0, 1fr))`,
+    `${selectable ? "var(--touch) " : ""}${columns.length ? `repeat(${columns.length}, minmax(0, 1fr))` : ""}${actionsTrack}`,
   );
   const skeletonRows = $derived(Math.min(pageSize, 6));
   const pageIds = $derived(pipeline.rows.map(rowId));
@@ -184,7 +191,7 @@
   );
 </script>
 
-<section class="bc-grid">
+<section class="bc-grid" data-icon-actions={iconActions || undefined}>
   {#if headers}
     <div class="bc-grid-scroll">
       <table>
@@ -296,9 +303,9 @@
         {/each}
       </div>
     {:else if rows.length === 0}
-      <EmptyState title={translate(emptyTitle)} body={translate(emptyBody)} />
+      {#if empty}{@render empty()}{:else}<EmptyState title={translate(emptyTitle)} body={translate(emptyBody)} />{/if}
     {:else if pipeline.filteredCount === 0}
-      <EmptyState title={translate(noResultsTitle)} body={translate("Try a different filter.")} />
+      {#if noResults}{@render noResults()}{:else}<EmptyState title={translate(noResultsTitle)} body={translate("Try a different filter.")} />{/if}
     {:else}
       <div class="table" role="table" style:--grid-cols={gridTemplate}>
         <div class="head" role="row">

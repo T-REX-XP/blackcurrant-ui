@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
   import { tick } from 'svelte';
+  import ReleasePlaceholder from './ReleasePlaceholder.svelte';
   import Button from '../src/components/Button.svelte';
   import DataGrid from '../src/components/DataGrid.svelte';
   import GridActionIcon from '../src/components/GridActionIcon.svelte';
@@ -10,11 +11,12 @@
   import StatusBadge from '../src/components/StatusBadge.svelte';
   import type { DataGridColumnDef } from '../src/components/data-grid.ts';
 
-  let { mode = 'ready', theme = 'light', language = 'en', embedded = false }: {
+  let { mode = 'ready', theme = 'light', language = 'en', embedded = false, onedit }: {
     mode?: 'ready' | 'loading' | 'empty' | 'filtered';
     theme?: 'light' | 'dark';
     language?: 'en' | 'es';
     embedded?: boolean;
+    onedit?: (name?: string) => void;
   } = $props();
 
   const artwork = 'data:image/svg+xml,' + encodeURIComponent(
@@ -28,11 +30,13 @@
     { id: 'radio', name: 'Pocket Radio', identity: 'com.example.radio', version: '2.3.8', owner: 'Night Signal', status: 'Draft', updated: '2026-11-22' },
     { id: 'timer', name: 'Workshop Timer', identity: 'com.example.timer', version: '1.5.0', owner: 'Paper Trail', status: 'In review', updated: '2026-11-21' },
   ];
+  const id = $props.id();
+  const detailsId = id + '-release-details';
   let query = $state<string | undefined>(undefined);
   let selectedIds = $state(new Set<string>());
   let message = $state('');
   let details = $state('');
-  let detailsHeading: HTMLHeadingElement;
+  let detailsHeading = $state<HTMLHeadingElement>();
   const rows = $derived(mode === 'loading' || mode === 'empty' ? [] : releases);
   const filter = $derived(query ?? (mode === 'filtered' ? 'Unlisted application' : ''));
   const columns: DataGridColumnDef[] = [
@@ -65,17 +69,17 @@
 
   const rowActions: NonNullable<ComponentProps<typeof DataGrid>['rowActions']> = [
     { id: 'open', label: 'Open release', icon: 'open', onaction: (row) => void openRecord(String(row.name)) },
-    { id: 'edit', label: 'Edit release', icon: 'edit', onaction: (row) => { message = 'Editing ' + row.name; } },
+    { id: 'edit', label: 'Edit release', icon: 'edit', onaction: (row) => { if (onedit) onedit(String(row.name)); else message = 'Editing ' + row.name; } },
     { id: 'archive', label: 'Archive release', icon: 'trash', variant: 'danger',
       visible: (row) => row.status !== 'Published', onaction: (row) => { message = 'Archive requested for ' + row.name; } },
   ];
 </script>
 
-<section class="inventory" data-theme={theme} aria-label="App World releases">
+<section class="inventory" class:embedded data-theme={theme} aria-label="App World releases">
   {#if !embedded}<h2>App World releases</h2>{/if}
   <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
     oninput={(value) => { query = value; }} disabled={mode === 'loading'}>
-    <Button label="Create release" variant="primary" onclick={() => { message = 'Create release selected'; }}>
+    <Button label={embedded ? "Register application" : "Create release"} variant="primary" onclick={() => { if (onedit) onedit(); else message = 'Create release selected'; }}>
       {#snippet icon()}<GridActionIcon name="plus" />{/snippet}
     </Button>
     <Button aria-label="Refresh releases" title="Refresh releases" onclick={() => { message = 'Release list refreshed'; }}>
@@ -88,11 +92,17 @@
     emptyTitle="No releases yet" emptyBody="Create a release to get started."
     noResultsTitle="No releases match"
     onselectrow={(id, checked) => select([id], checked)} onselectpage={select}>
+    {#snippet empty()}
+      <ReleasePlaceholder filtered={false} onaction={() => { if (onedit) onedit(); else message = 'Register application selected'; }} />
+    {/snippet}
+    {#snippet noResults()}
+      <ReleasePlaceholder filtered onaction={() => { query = ''; }} />
+    {/snippet}
     {#snippet cell(row, column, defaultCell)}
       {#if column.id === 'app'}
         <div class="app-cell">
           <RecordImage name={String(row.name)} src={typeof row.icon === 'string' ? row.icon : undefined} />
-          <RecordLink name={String(row.name)} subtitle={String(row.identity)} href="#release-details" />
+          <RecordLink name={String(row.name)} subtitle={String(row.identity)} href={'#' + detailsId} />
         </div>
       {:else if column.id === 'status'}
         <StatusBadge label={String(row.status)} tone={row.status === 'Published' ? 'success' : row.status === 'In review' ? 'warning' : 'neutral'} />
@@ -101,8 +111,8 @@
       {/if}
     {/snippet}
   </DataGrid>
-  <section id="release-details">
-    <h3 tabindex="-1" bind:this={detailsHeading}>{details || 'Release details'}</h3>
+  <section class="details" id={detailsId}>
+    {#if details}<h3 tabindex="-1" bind:this={detailsHeading}>{details}</h3>{/if}
     {#if message}<p role="status">{message}</p>{/if}
   </section>
 </section>
@@ -112,5 +122,6 @@
   h2 { margin-block: 0 12px; }
   .selected { color: var(--muted); font-size: .875rem; }
   .app-cell { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
-  #release-details { margin-block-start: 16px; }
+  .embedded { max-inline-size: none; padding: 0; }
+  .details:not(:empty) { margin-block-start: 16px; }
 </style>

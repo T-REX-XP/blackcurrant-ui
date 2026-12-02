@@ -75,3 +75,5 @@ with localized feedback. Clipboard behavior and its manual fallback live in
 - Put the human-readable record identifier in the first data column, after any selection checkbox. Use `record_link` in portal templates or `linkHref` in Svelte. Give a multiline identifier one link for the whole cell.
 - Use `onOpenRecord` when the identifier opens an in-page editor or detail view. Link related records by their stable identifiers when the viewer can access their destinations.
 - Keep row commands in the shared icon action group with accessible labels. Show state such as the default tier in its own column.
+
+`DataGrid` reserves an aligned Actions track for all-icon action groups. Use the optional `empty` and `noResults` snippets for app-owned illustrations and recovery actions. Use `Button variant="ai"` with a visible task label and optional `GridActionIcon name="sparkles"` for assisted actions.

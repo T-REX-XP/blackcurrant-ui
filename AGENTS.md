@@ -7,3 +7,5 @@ Read [the component catalog](docs/components.md) and [the repository UI skill](.
 For releases, update the package version in `src/components/package.json` and regenerate the digest manifest with `npm run manifest`. Run `npm run build-storybook` and `npm run pack` before tagging. Hash-verified copies in consumers are generated from releases.
 
 For workspace changes, compare the current BBID or App World portal and follow the [admin workspace reference](docs/components.md#admin-workspace-reference). Verify the composition in Storybook Docs and Canvas on desktop and phone.
+
+For workspace grids and forms, use the Listings and Application settings references. Verify the header, desktop icon actions, mobile row layout, loading, empty and filtered states. Give AI actions a visible task label using the shared AI button variant.

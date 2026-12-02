@@ -1,7 +1,7 @@
 <script lang="ts">
   import Button from '../src/components/Button.svelte';
   import GridActionIcon from '../src/components/GridActionIcon.svelte';
-  let { example }: { example: 'icon-text' | 'icon-only' | 'inline' } = $props();
+  let { example }: { example: 'icon-text' | 'icon-only' | 'inline' | 'ai' } = $props();
   let lastAction = $state('');
 </script>
 
@@ -30,6 +30,15 @@
     <Button aria-label="Archive release" title="Archive release" size="sm" variant="danger"
       onclick={() => { lastAction = 'Archive release'; }}>
       {#snippet icon()}<GridActionIcon name="trash" />{/snippet}
+    </Button>
+  </div>
+{:else if example === 'ai'}
+  <div class="actions">
+    <Button label="Suggest title with AI" variant="ai" onclick={() => { lastAction = 'Demo suggestion ready'; }}>
+      {#snippet icon()}<GridActionIcon name="sparkles" />{/snippet}
+    </Button>
+    <Button label="Suggest title with AI" variant="ai" disabled>
+      {#snippet icon()}<GridActionIcon name="sparkles" />{/snippet}
     </Button>
   </div>
 {:else}

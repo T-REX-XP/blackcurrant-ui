@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+  import GridActionIcon from '../src/components/GridActionIcon.svelte';
   import Button from '../src/components/Button.svelte';
   import TextField from '../src/components/TextField.svelte';
   import MultiSelectField from '../src/components/MultiSelectField.svelte';
@@ -6,9 +8,10 @@
   import PasswordInput from '../src/components/PasswordInput.svelte';
   import ToggleField from '../src/components/ToggleField.svelte';
 
-  let { mode = 'edit' }: { mode?: 'edit' | 'invalid' | 'readonly' } = $props();
+  let { mode = 'edit', embedded = false, initialName = '', onexit }: { mode?: 'edit' | 'invalid' | 'readonly'; embedded?: boolean; initialName?: string; onexit?: () => void } = $props();
   const formId = $props.id();
-  let name = $state('');
+  let name = $state(untrack(() => initialName));
+  let aiMessage = $state('');
   let callback = $state('');
   let password = $state('');
   let accountType = $state('publisher');
@@ -38,8 +41,9 @@
   }
 </script>
 
-<form onsubmit={save}>
-  <h2>Application access</h2>
+<form class:embedded onsubmit={save}>
+  <fieldset>
+    <legend>Application details</legend>
   <TextField name="name" label="Application name" placeholder="Weather Desk" required maxlength={80} bind:value={name} disabled={readOnly} />
   <TextField name="callback" label="HTTPS callback URL" type="url" required bind:value={callback}
     placeholder="https://example.test/auth/callback" help="Enter an exact callback URL."
@@ -50,6 +54,16 @@
       searchLabel="Search account types" searchMessage={matchingTypes.length === 0 ? "No account types match." : undefined} onsearch={(value) => { search = value; }}
       selectedLabel={accountTypes.find((item) => item.value === accountType)?.label} bind:value={accountType} disabled={readOnly} />
   </div>
+    <Button label="Suggest name with AI" variant="ai" disabled={readOnly} onclick={() => {
+      name = 'Weather Desk';
+      aiMessage = 'Demo suggestion applied. Review the name before saving.';
+    }}>
+      {#snippet icon()}<GridActionIcon name="sparkles" />{/snippet}
+    </Button>
+    {#if aiMessage}<p role="status">{aiMessage}</p>{/if}
+  </fieldset>
+  <fieldset>
+    <legend>Access and security</legend>
   <MultiSelectField name="permissions" label="Permissions" help="Choose the actions this application may perform."
     {options} bind:value={scopes} disabled={readOnly} />
   <div class="field">
@@ -57,7 +71,11 @@
     <PasswordInput id={formId + '-password'} name="password" autocomplete="off" bind:value={password} disabled={readOnly} />
   </div>
   <ToggleField name="verified" label="Require verified email" bind:checked={verified} disabled={readOnly} />
-  <div><Button label="Save application" variant="primary" type="submit" disabled={readOnly} /></div>
+  </fieldset>
+  <div class="form-actions">
+    {#if onexit}<Button label="Exit" onclick={onexit} />{/if}
+    <Button label="Save application" variant="primary" type="submit" disabled={readOnly} />
+  </div>
   {#if result}<p role="status">{result}</p>{/if}
 </form>
 
@@ -65,5 +83,9 @@
   form { display: grid; gap: 16px; max-inline-size: 30rem; }
   .field { display: grid; gap: 6px; }
   label { font-size: .875rem; font-weight: 600; }
-  h2, p { margin: 0; }
+  .embedded { max-inline-size: 56rem; }
+  fieldset { display: grid; gap: 16px; min-inline-size: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--bc-card-radius); }
+  legend { padding-inline: 6px; font-size: 16px; font-weight: 650; }
+  .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  p { margin: 0; }
 </style>
