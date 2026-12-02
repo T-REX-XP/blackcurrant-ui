@@ -56,3 +56,15 @@ Import the breadcrumb macros from the package and include `breadcrumb.css` after
 Use `dialog.css` and initialize the released `dialog.js` through the application's CSP-compatible script entry point. Keep the form and authorization in the application. The same package supplies `tag-picker.js` for multiple-policy selection and `theme-bootstrap.js` for theme initialization.
 
 See the [canonical component templates](https://github.com/T-REX-XP/blackcurrant-ui/tree/main/src/components) for the full list of available macros.
+
+## Tabs and destinations
+
+Use the shared `form_tabs` macro for panels of one form. Use `route_tabs` for views with their own URLs. The active URL uses `aria-current="page"` and remains a regular link, including without JavaScript.
+
+~~~jinja
+{% from 'components.html' import route_tabs %}
+{{ route_tabs([
+  dict(href='/admin/users', label='All users', active=true),
+  dict(href='/admin/users?view=favorites', label='Favorites', active=false)
+], 'Users') }}
+~~~

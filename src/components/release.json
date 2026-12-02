@@ -1,6 +1,6 @@
 {
   "name": "@blackcurrant/ui",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "canonicalRepository": "https://github.com/T-REX-XP/blackcurrant-ui",
   "canonicalPath": "src/components",
   "files": {
@@ -69,13 +69,13 @@
     "breadcrumb.html": "9eed8bdfd7c33fa67467b9afc6b4da3d8eb3d37d1efb0c4377011bcee1dda829",
     "card.css": "fd632dea9283fb322b7d6380f954344a9f71627f5d46b4ad826aa6268ccce90d",
     "components.css": "907f1c7f2d50680a4a2d1c93204579dc5c754f10735aa2cbd940994d54ef22af",
-    "components.html": "72265684bfa9dc19dc18963adad71c66a4c33934b9a66b6eb0fa4f85f7ef3ff2",
+    "components.html": "9675d9a1a56253a932c6b16d7ef07683de7361271d9bbcc10e5eae336b720245",
     "data-grid.ts": "075ad3bdd3d34feb9f036d6f8077f5ba3a0d80f49abfbd454c21c2e59103b1e8",
     "dialog.css": "317f302d93e2de49d26d119261ff333687f43ca5fc8db5732ee60d00f056ae9b",
     "dialog.js": "cb4b4ddfb1330029520b308eff255422cfa04d86eca2bd1bc9a0056a19cdea4c",
     "feedback.ts": "32b91c8b5ac95c278a312ab8df16e02d946977df2d3d0560f0360a9c708ebdf7",
     "layouts.css": "1f652e87a7a2240f06b497a90087b873539f6dc2b1dc6dc604a1f1a8bf11a741",
-    "package.json": "7b05c4c781a930556f2ae9a514941785252f830818c85371fd88a5c1f13b5d25",
+    "package.json": "4cf94ee8d388f72a5ab6e4a8ba7e79a7ea1c22e2036dde9d19654e451b0dbc8e",
     "preferences.html": "d99e6ed3bc7bc630adbfe739bcbdae5993b33c8f0128a40d70231a8db6038654",
     "states.css": "df3b6628194758667fd4ebef7bb6f3dd17f7d156ba65dc54192548d5fe8c814e",
     "tag-picker.js": "75119ff3914721d761696e8315e88294e2b8b5b63d1a826ed533f7d16d9e7def",

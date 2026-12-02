@@ -194,3 +194,15 @@
 {% macro feature_tile(title,description,href) -%}
 <a class="bc-feature-tile" href="{{href}}"><span><strong>{{title}}</strong><span class="bc-tile-description">{{description}}</span></span></a>
 {%- endmacro %}
+
+{% macro route_tabs(tabs,label,extra_class='') -%}
+<nav class="publication-filters bc-route-tabs {{extra_class}}" aria-label="{{label}}">
+  {% for item in tabs %}<a href="{{item.href}}"{% if item.active %} aria-current="page"{% endif %}>{{item.label}}</a>{% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro filter_tabs(tabs,label,panel_id,id_prefix,active='all') -%}
+<div class="policy-type-tabs" role="tablist" aria-label="{{label}}">
+  {% for item in tabs %}<button type="button" role="tab" id="{{id_prefix}}-{{item.id}}" aria-controls="{{panel_id}}" aria-selected="{{'true' if item.id==active else 'false'}}" tabindex="{{0 if item.id==active else -1}}" data-policy-type="{{item.id}}">{{item.label}}</button>{% endfor %}
+</div>
+{%- endmacro %}
