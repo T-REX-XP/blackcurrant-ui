@@ -7,7 +7,7 @@ The versioned package tarball includes Svelte source, CSS, Jinja adapters, and `
 Install a known version from GitHub Releases. This works with the existing `@blackcurrant/ui/Button.svelte` and other package imports.
 
 ```sh
-npm install --save-exact https://github.com/T-REX-XP/blackcurrant-ui/releases/download/v1.5.14/blackcurrant-ui-1.5.14.tgz
+npm install --save-exact https://github.com/T-REX-XP/blackcurrant-ui/releases/download/v1.6.0/blackcurrant-ui-1.6.0.tgz
 ```
 
 For offline, Docker, or server-rendered consumers, verify `SHA256SUMS`, then unpack the package into the app's vendor directory. Copy `release.json` with the files. Review the manifest and verify the consumer's build before committing the update.

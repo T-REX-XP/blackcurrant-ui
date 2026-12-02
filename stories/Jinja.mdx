@@ -17,6 +17,19 @@ Use the released HTML templates and CSS in a Jinja application. Add the package 
 {% endcall %}
 ~~~
 
+## Breadcrumbs and switches
+
+Import the breadcrumb macros from the package and include `breadcrumb.css` after the design tokens. Use the existing policy switch macro when the server owns the form.
+
+~~~jinja
+{% import 'breadcrumb.html' as trail %}
+{% import 'components.html' as ui with context %}
+{% call trail.breadcrumb('Session settings', 'Breadcrumb') %}
+  {{ trail.crumb('/policies', 'Policies') }}
+{% endcall %}
+{{ ui.toggle_field('require_email', 'Require verified email', true, 'Apply to new sessions.') }}
+~~~
+
 ## Dialogs
 
 ~~~jinja

@@ -1,0 +1,11 @@
+{% macro crumb(href,label) -%}
+<li><a href="{{href}}" title="{{label}}">{{label}}</a><span class="breadcrumb-divider" aria-hidden="true"></span></li>
+{%- endmacro %}
+{% macro breadcrumb(current,label) -%}
+<nav class="portal-breadcrumb" aria-label="{{label}}">
+  <ol>
+    {{caller()}}
+    <li class="breadcrumb-current" aria-current="page" title="{{current}}">{{current}}</li>
+  </ol>
+</nav>
+{%- endmacro %}

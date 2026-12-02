@@ -1,0 +1,9 @@
+.portal-breadcrumb { margin-block-end: 8px; font-size: 13px; color: var(--muted); min-inline-size: 0; }
+.portal-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.portal-breadcrumb li { display: flex; align-items: center; gap: 8px; max-inline-size: 100%; min-inline-size: 0; }
+.portal-breadcrumb a { display: block; align-content: center; min-block-size: 32px; max-inline-size: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-underline-offset: 3px; }
+.portal-breadcrumb a:hover { text-decoration: underline; }
+.portal-breadcrumb .breadcrumb-divider { flex: none; inline-size: 6px; block-size: 6px; border-block-end: 1px solid; border-inline-end: 1px solid; transform: rotate(-45deg); }
+.portal-breadcrumb .breadcrumb-divider:dir(rtl) { transform: rotate(45deg); }
+.portal-breadcrumb .breadcrumb-current { display: block; overflow-wrap: anywhere; color: var(--text); font-weight: 550; }
+@media (max-width: 760px) { .portal-breadcrumb a { min-block-size: 44px; } }

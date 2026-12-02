@@ -1,6 +1,6 @@
 # Components
 
-Components, tokens, and adapters are in [src/components](../src/components). Storybook examples live in [stories](../stories).
+Components, tokens, and adapters are in [src/components](../src/components). Storybook examples live in [stories](../stories). See the [BBID and App World component guide](app-extractions.md) for additional controls and examples.
 
 | Need | Use |
 | --- | --- |
