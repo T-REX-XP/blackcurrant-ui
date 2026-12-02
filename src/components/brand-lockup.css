@@ -1,0 +1,34 @@
+.bc-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  color: var(--text, var(--bc-text));
+  text-decoration: none;
+}
+.bc-brand-mark { display: flex; flex: none; }
+.bc-brand-mark img { display: block; object-fit: contain; }
+.bc-brand-copy { min-inline-size: 0; font-size: 14px; line-height: 1.25; }
+.bc-brand-copy strong { font-weight: 750; }
+.bc-brand-copy small {
+  display: block;
+  color: var(--muted, var(--bc-muted));
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (min-width: 761px) {
+  [data-compact-sidebar] .bc-admin-desktop-nav .bc-brand-lockup:has(.bc-brand-mark) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  [data-compact-sidebar] .bc-admin-desktop-nav .bc-brand-lockup:has(.bc-brand-mark) :is(.bc-brand-name, small) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}

@@ -17,6 +17,15 @@ Use the released HTML templates and CSS in a Jinja application. Add the package 
 {% endcall %}
 ~~~
 
+## Brand lockup
+
+Include `brand-lockup.css` to render the service mark, name, subtitle and Beta tag with the shared tokens. Pass the application's own icon URL and home route.
+
+~~~jinja
+{% from 'components.html' import brand_lockup %}
+{{ brand_lockup('ID', 'by BlackCurrant', '/favicon.svg', href='/account', beta=true) }}
+~~~
+
 ## Breadcrumbs and switches
 
 Import the breadcrumb macros from the package and include `breadcrumb.css` after the design tokens. Use the existing policy switch macro when the server owns the form.

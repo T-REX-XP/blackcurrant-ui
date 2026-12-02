@@ -1,0 +1,115 @@
+<script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { tick } from 'svelte';
+  import Button from '../src/components/Button.svelte';
+  import DataGrid from '../src/components/DataGrid.svelte';
+  import GridActionIcon from '../src/components/GridActionIcon.svelte';
+  import GridToolbar from '../src/components/GridToolbar.svelte';
+  import RecordImage from '../src/components/RecordImage.svelte';
+  import RecordLink from '../src/components/RecordLink.svelte';
+  import StatusBadge from '../src/components/StatusBadge.svelte';
+  import type { DataGridColumnDef } from '../src/components/data-grid.ts';
+
+  let { mode = 'ready', theme = 'light', language = 'en' }: {
+    mode?: 'ready' | 'loading' | 'empty' | 'filtered';
+    theme?: 'light' | 'dark';
+    language?: 'en' | 'es';
+  } = $props();
+
+  const artwork = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" rx="8" fill="#58458b"/><circle cx="19" cy="19" r="7" fill="#ffdd90"/><path d="M25 25a6 6 0 0 1 11 2 4 4 0 0 1-1 8H16a5 5 0 0 1 0-10c3-5 8-4 9 0Z" fill="#fff"/></svg>'
+  );
+  const releases = [
+    { id: 'weather', name: 'Weather Desk', identity: 'com.example.weather', icon: artwork, version: '2.4.0', owner: 'Northstar Studio', status: 'Published', updated: '2026-11-28' },
+    { id: 'notes', name: 'Field Notes', identity: 'com.example.notes', version: '1.8.2', owner: 'Paper Trail', status: 'In review', updated: '2026-11-27' },
+    { id: 'photo', name: 'Photo Journal', identity: 'com.example.photo', icon: 'data:image/png;base64,invalid', version: '3.2.1', owner: 'Northstar Studio', status: 'Draft', updated: '2026-11-26' },
+    { id: 'metro', name: 'Metro Map', identity: 'com.example.metro', version: '4.1.0', owner: 'City Grid', status: 'Published', updated: '2026-11-23' },
+    { id: 'radio', name: 'Pocket Radio', identity: 'com.example.radio', version: '2.3.8', owner: 'Night Signal', status: 'Draft', updated: '2026-11-22' },
+    { id: 'timer', name: 'Workshop Timer', identity: 'com.example.timer', version: '1.5.0', owner: 'Paper Trail', status: 'In review', updated: '2026-11-21' },
+  ];
+  let query = $state<string | undefined>(undefined);
+  let selectedIds = $state(new Set<string>());
+  let message = $state('');
+  let details = $state('');
+  let detailsHeading: HTMLHeadingElement;
+  const rows = $derived(mode === 'loading' || mode === 'empty' ? [] : releases);
+  const filter = $derived(query ?? (mode === 'filtered' ? 'Unlisted application' : ''));
+  const columns: DataGridColumnDef[] = [
+    { id: 'app', header: 'Application', field: 'name', sortable: true },
+    { id: 'owner', header: 'Publisher', field: 'owner', sortable: true },
+    { id: 'version', header: 'Version', field: 'version' },
+    { id: 'status', header: 'Status', field: 'status', sortable: true },
+    { id: 'updated', header: 'Updated', field: 'updated', sortable: true },
+  ];
+  const translations: Record<string, string> = {
+    'Clear search': 'Borrar búsqueda',
+    'Search releases': 'Buscar versiones',
+  };
+  const translateToolbar = (source: string) => language === 'es' ? translations[source] ?? source : source;
+
+  function select(ids: string[], checked: boolean) {
+    const next = new Set(selectedIds);
+    for (const id of ids) {
+      if (checked) next.add(id);
+      else next.delete(id);
+    }
+    selectedIds = next;
+  }
+
+  async function openRecord(name: string) {
+    details = name;
+    await tick();
+    detailsHeading?.focus();
+  }
+
+  const rowActions: NonNullable<ComponentProps<typeof DataGrid>['rowActions']> = [
+    { id: 'open', label: 'Open release', icon: 'open', onaction: (row) => void openRecord(String(row.name)) },
+    { id: 'edit', label: 'Edit release', icon: 'edit', onaction: (row) => { message = 'Editing ' + row.name; } },
+    { id: 'archive', label: 'Archive release', icon: 'trash', variant: 'danger',
+      visible: (row) => row.status !== 'Published', onaction: (row) => { message = 'Archive requested for ' + row.name; } },
+  ];
+</script>
+
+<section class="inventory" data-theme={theme} aria-label="App World releases">
+  <h2>App World releases</h2>
+  <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
+    oninput={(value) => { query = value; }} disabled={mode === 'loading'}>
+    <Button label="Create release" variant="primary" onclick={() => { message = 'Create release selected'; }}>
+      {#snippet icon()}<GridActionIcon name="plus" />{/snippet}
+    </Button>
+    <Button aria-label="Refresh releases" title="Refresh releases" onclick={() => { message = 'Release list refreshed'; }}>
+      {#snippet icon()}<GridActionIcon name="refresh" />{/snippet}
+    </Button>
+    <span class="selected" aria-live="polite">{selectedIds.size} selected</span>
+  </GridToolbar>
+  <DataGrid {columns} {rows} {rowActions} pageSize={4} {filter}
+    filterEnabled={false} selectable {selectedIds} loading={mode === 'loading'}
+    emptyTitle="No releases yet" emptyBody="Create a release to get started."
+    noResultsTitle="No releases match"
+    onselectrow={(id, checked) => select([id], checked)} onselectpage={select}>
+    {#snippet cell(row, column, defaultCell)}
+      {#if column.id === 'app'}
+        <div class="app-cell">
+          <RecordImage name={String(row.name)} src={typeof row.icon === 'string' ? row.icon : undefined} />
+          <RecordLink name={String(row.name)} subtitle={String(row.identity)} href="#release-details" />
+        </div>
+      {:else if column.id === 'status'}
+        <StatusBadge label={String(row.status)} tone={row.status === 'Published' ? 'success' : row.status === 'In review' ? 'warning' : 'neutral'} />
+      {:else}
+        {@render defaultCell()}
+      {/if}
+    {/snippet}
+  </DataGrid>
+  <section id="release-details">
+    <h3 tabindex="-1" bind:this={detailsHeading}>{details || 'Release details'}</h3>
+    {#if message}<p role="status">{message}</p>{/if}
+  </section>
+</section>
+
+<style>
+  .inventory { max-inline-size: 80rem; padding: 16px; background: var(--bg); color: var(--text); }
+  h2 { margin-block: 0 12px; }
+  .selected { color: var(--muted); font-size: .875rem; }
+  .app-cell { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+  #release-details { margin-block-start: 16px; }
+</style>

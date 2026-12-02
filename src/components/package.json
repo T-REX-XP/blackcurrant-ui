@@ -1,6 +1,6 @@
 {
   "name": "@blackcurrant/ui",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "sideEffects": [
@@ -12,7 +12,8 @@
     "./*.css": "./*.css",
     "./data-grid": "./data-grid.ts",
     "./theme": "./theme.ts",
-    "./dialog.js": "./dialog.js"
+    "./dialog.js": "./dialog.js",
+    "./feedback": "./feedback.ts"
   },
   "peerDependencies": {
     "svelte": ">=5.38.6 <6"

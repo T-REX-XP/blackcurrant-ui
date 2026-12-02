@@ -2,12 +2,13 @@
   import type { Snippet } from "svelte";
   import SearchField from "./SearchField.svelte";
 
-  let { children, search = true, disabled = false, value, placeholder = "Search records", oninput }: {
+  let { children, search = true, disabled = false, value, placeholder = "Search records", translate, oninput }: {
     children?: Snippet;
     search?: boolean;
     disabled?: boolean;
     value: string;
     placeholder?: string;
+    translate?: (source: string) => string;
     oninput: (value: string) => void;
   } = $props();
 
@@ -23,7 +24,7 @@
   {@render children?.()}
   {#if search}
     <div class="search">
-      <SearchField {value} {placeholder} oninput={change} bind:inputEl />
+      <SearchField {value} {placeholder} {translate} oninput={change} bind:inputEl />
     </div>
   {/if}
 </div>

@@ -28,6 +28,16 @@ Release 1.3.0 standardizes editor fields, file inputs, keyboard focus, data
 numerals and compact grid actions. Page headings carry the hierarchy without
 repeating navigation labels. App World now consumes the same violet release.
 
+## Storybook reference patterns
+
+Use `BrandLockup` and `brand_lockup` for an application icon, title and subtitle. The Jinja version uses `brand-lockup.css`. Compose `NavSection` and `NavItem` inside the existing workspace. `AuthPanel`, `SignInForm` and `IdentitySignIn` cover email and provider sign-in with app-supplied handlers or links.
+
+Use `TextField`, `Select` and `MultiSelectField` inside native forms. Multiselect preserves BBID's checkbox naming convention, `name.optionId=1`. The app owns validation messages and saves. `RecordImage` provides catalog artwork with a fallback. `GridToolbar` accepts a `translate` callback for its search controls.
+
+`ModalDialog` composes `Dialog` for confirmations, alerts and prompts. Use `NotificationPanel` for inbox state and `ToastStack` for transient feedback. Import their data types from `@blackcurrant/ui/feedback`. The app owns notification fetching, read status and actions.
+
+See the [component catalog](https://github.com/T-REX-XP/blackcurrant-ui/blob/main/docs/components.md) for the corresponding Storybook links.
+
 ## Dialogs
 
 Use `Dialog.svelte` in Svelte apps and `dialog_header` and `dialog_footer` from

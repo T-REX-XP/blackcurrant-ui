@@ -15,6 +15,7 @@
     initialFocus,
     dismissOnBackdrop = false,
     onclose,
+    ondismiss,
     children,
     actions,
   }: {
@@ -28,6 +29,8 @@
     initialFocus?: string;
     dismissOnBackdrop?: boolean;
     onclose?: () => void;
+    /** Called only when the user dismisses the modal. */
+    ondismiss?: () => void;
     children: Snippet;
     actions: Snippet;
   } = $props();
@@ -62,7 +65,9 @@
   }}
   onclose={() => {
     if (dialog?.open) return;
+    const dismissed = open;
     open = false;
+    if (dismissed) ondismiss?.();
     onclose?.();
   }}
 >

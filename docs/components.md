@@ -13,3 +13,15 @@ Components, tokens, and adapters are in [src/components](../src/components). Sto
 | Server-rendered portals | Jinja macros in `brand.html`, `components.html`, and `preferences.html` |
 
 Import `tokens.css` and `components.css` before using components. Admin shells also use `admin.css`. The package [component notes](../src/components/README.md) detail the Svelte and server-rendered contracts. Use accessible names for icon-only buttons. Apply authorization in the consumer before passing row actions to a grid.
+
+## Interactive references
+
+| Pattern | Components | Storybook |
+| --- | --- | --- |
+| Buttons and row actions | `Button`, `GridActionIcon` | [Labeled icons, icon-only actions and inline links](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/controls-button-patterns--with-icons) |
+| Form fields | `TextField`, `PasswordInput`, `Select`, `MultiSelectField`, `ToggleField` | [Text fields, dropdowns and multiselect](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/controls-form-fields--text-dropdown-and-multiselect) |
+| Release inventory | `DataGrid`, `GridToolbar`, `RecordImage`, `RecordLink`, `StatusBadge` | [Search, selection, paging and row actions](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/data-release-inventory--with-actions-and-images) |
+| Dialogs | `Dialog`, `ModalDialog` | [Destructive confirmation, alert and prompt](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/feedback-dialogs--destructive-confirmation) |
+| Notifications | `NotificationPanel`, `Toast`, `ToastStack` | [Inbox, loading, retry and dismissible toasts](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/feedback-notifications--inbox) |
+| Brand and sign-in | `BrandLockup`, `IdentityMark`, `AuthPanel`, `SignInForm`, `IdentitySignIn` | [Email and password](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-account-sign-in--email-and-password) · [Logo, title and subtitle](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/identity-brand-lockup--logo-title-subtitle) |
+| Sectioned side navigation | `AdminWorkspace`, `SideNav`, `NavSection`, `NavItem` | [Collapsible sections and mobile drawer](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-sectioned-side-navigation--desktop) |

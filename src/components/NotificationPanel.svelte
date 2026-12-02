@@ -1,0 +1,211 @@
+<script lang="ts">
+  import { tick, type Snippet } from 'svelte';
+  import Button from './Button.svelte';
+  import Skeleton from './Skeleton.svelte';
+  import type { NotificationItem } from './feedback.ts';
+
+  let {
+    items,
+    unreadCount,
+    open = $bindable(false),
+    loading = false,
+    saving = false,
+    error,
+    viewAllHref,
+    translate = (text) => text,
+    triggerLabel,
+    onmarkread,
+    onmarkall,
+    onretry,
+    onopenitem,
+    empty,
+  }: {
+    items: NotificationItem[];
+    unreadCount?: number;
+    open?: boolean;
+    loading?: boolean;
+    saving?: boolean;
+    error?: string;
+    viewAllHref?: string;
+    translate?: (text: string) => string;
+    triggerLabel?: string;
+    onmarkread?: (id: string) => void;
+    onmarkall?: () => void;
+    onretry?: () => void;
+    onopenitem?: (id: string) => void;
+    empty?: Snippet;
+  } = $props();
+
+  const bellPath = 'M6 9a6 6 0 0 1 12 0v4l2 3H4l2-3V9m4 10a2 2 0 0 0 4 0';
+  const noticePaths = {
+    info: 'M4 5h16v14H4zM8 9h8M8 13h5',
+    success: 'm5 12 4 4L19 6',
+    warning: 'M12 8v5m0 3h.01M10 4 3 17a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3L14 4a2.3 2.3 0 0 0-4 0Z',
+    error: 'M12 8v5m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+  };
+  const id = $props.id();
+  const count = $derived(unreadCount ?? items.filter(item => !item.read).length);
+  let anchor = $state<HTMLDivElement>();
+  let trigger = $state<HTMLButtonElement>();
+  let panel = $state<HTMLElement>();
+
+  function close(restoreFocus: boolean) {
+    open = false;
+    if (restoreFocus) trigger?.focus();
+  }
+
+  async function toggle() {
+    if (open) { close(true); return; }
+    open = true;
+    await tick();
+    panel?.focus();
+  }
+</script>
+
+<svelte:window
+  onkeydown={(event) => {
+    if (open && event.key === 'Escape' && event.target instanceof Node && anchor?.contains(event.target)) {
+      event.preventDefault();
+      close(true);
+    }
+  }}
+  onpointerdown={(event) => {
+    if (open && event.target instanceof Node && !anchor?.contains(event.target)) close(false);
+  }}
+/>
+
+<div class="anchor" bind:this={anchor}>
+  <button
+    type="button"
+    class="bc-button bell"
+    data-variant="ghost"
+    bind:this={trigger}
+    aria-label={triggerLabel ?? translate('Notifications')}
+    aria-expanded={open}
+    aria-controls={open ? id : undefined}
+    onclick={toggle}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={bellPath} /></svg>
+    {#if count > 0}
+      <span class="counter" aria-hidden="true">{count > 99 ? '99+' : count}</span>
+    {/if}
+  </button>
+  {#if open}
+    <section class="panel" {id} aria-label={translate('Notifications')} tabindex="-1" bind:this={panel}>
+      <header>
+        <h2>{translate('Notifications')}</h2>
+        {#if viewAllHref}
+          <Button href={viewAllHref} variant="ghost" label={translate('View all')} />
+        {/if}
+      </header>
+      {#if count > 0 && onmarkall}
+        <div class="toolbar">
+          <Button variant="ghost" label={translate('Mark all as read')} disabled={saving}
+            onclick={() => { panel?.focus(); onmarkall?.(); }} />
+        </div>
+      {/if}
+      {#if error}
+        <div class="notice">
+          <p role="alert">{error}</p>
+          {#if onretry}<Button variant="ghost" label={translate('Retry')} onclick={onretry} />{/if}
+        </div>
+      {:else if items.length === 0 && loading}
+        <div class="notice" role="status" aria-label={translate('Loading notifications…')}>
+          <Skeleton height="36px" /><Skeleton height="36px" />
+        </div>
+      {:else if items.length === 0}
+        {#if empty}{@render empty()}{:else}
+          <p class="notice">{translate('No notifications yet')}</p>
+        {/if}
+      {/if}
+      {#if items.length}
+        <ul aria-busy={loading}>
+          {#each items as item (item.id)}
+            {@const tone = item.tone ?? 'info'}
+            <li class:unread={!item.read}>
+              <svg class={tone} viewBox="0 0 24 24" aria-hidden="true"><path d={noticePaths[tone]} /></svg>
+              <div class="item-content">
+                <strong>{item.title}</strong>
+                {#if item.detail}<span>{item.detail}</span>{/if}
+                {#if item.reason}<p>{item.reason}</p>{/if}
+                {#if item.action || (!item.read && onmarkread)}
+                  <div class="actions">
+                    {#if item.action}
+                      <a href={item.action.href} onclick={() => { onopenitem?.(item.id); close(false); }}>{item.action.label}</a>
+                    {/if}
+                    {#if !item.read && onmarkread}
+                      <Button variant="ghost" size="sm" label={translate('Mark as read')} disabled={saving}
+                        onclick={() => { panel?.focus(); onmarkread?.(item.id); }} />
+                    {/if}
+                  </div>
+                {/if}
+              </div>
+              <time datetime={item.createdAt}>{item.dateLabel}</time>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+  {/if}
+</div>
+
+<style>
+  .anchor { position: relative; }
+  .bell { position: relative; min-inline-size: var(--touch); }
+  svg {
+    inline-size: 22px;
+    block-size: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .counter {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    padding: 2px 4px;
+    border: 2px solid var(--bg);
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: .625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .panel {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: var(--bc-layer-popover, 10);
+    inline-size: min(29rem, calc(100vw - 32px));
+    max-block-size: min(70dvh, 38rem);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    background: var(--bg-elev);
+    box-shadow: var(--shadow-lg);
+  }
+  header, .toolbar, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header, .toolbar { justify-content: space-between; padding: 8px 12px; }
+  h2 { margin: 0; font-size: var(--type-headline); }
+  .notice { display: grid; gap: 8px; justify-items: start; padding: 12px; }
+  .notice p { margin: 0; color: var(--danger); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; padding: 12px; border-block-start: 1px solid var(--line); }
+  .unread { background: var(--surface-highlight); }
+  .info { color: var(--accent); }
+  .success { color: var(--ok); }
+  .warning { color: var(--warning); }
+  .error { color: var(--danger); }
+  .item-content { display: grid; gap: 3px; overflow-wrap: anywhere; }
+  .item-content p, .item-content span, time { margin: 0; color: var(--muted); }
+  a { color: var(--accent); }
+  time { font-size: .75rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 390px) {
+    li { grid-template-columns: 24px minmax(0, 1fr); }
+    time { grid-column: 2; }
+  }
+</style>

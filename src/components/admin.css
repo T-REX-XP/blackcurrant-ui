@@ -226,3 +226,12 @@ body:has(.bc-admin-drawer[open]) { overflow: hidden; }
   [data-bc-admin] .bc-admin-nav-link, .bc-admin-bbid .app-sidebar .nav-link { min-height: 44px; }
   .bc-admin-bbid .breadcrumbs > strong, .bc-admin-bbid .breadcrumbs > span { display: none; }
 }
+
+@media (min-width: 761px) {
+  .bc-admin-workspace[data-compact-sidebar]:has(.bc-admin-desktop-nav .bc-nav-section) {
+    --admin-rail-width: var(--admin-compact-rail-width, 64px);
+  }
+  .bc-admin-workspace[data-compact-sidebar]:has(.bc-admin-desktop-nav .bc-nav-section) .bc-admin-desktop-nav {
+    padding-inline: 8px;
+  }
+}
