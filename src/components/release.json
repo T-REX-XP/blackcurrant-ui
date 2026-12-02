@@ -1,6 +1,6 @@
 {
   "name": "@blackcurrant/ui",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "canonicalRepository": "https://github.com/T-REX-XP/blackcurrant-ui",
   "canonicalPath": "src/components",
   "files": {
@@ -16,7 +16,7 @@
     "Dialog.svelte": "caaeb38ac2e03251ddfac0ceb4a607c862a7272a7aa2843c04c4c17827a50fa0",
     "EmptyState.svelte": "ccc9cb1181b3a45e56cd6b68ddff830906d5a363ecf3f3671c9f4fff15b506ec",
     "Footer.svelte": "9796f370c0dec1e7c6c5e007e486d5f3af8cbaae299c91969adf9ded3003de05",
-    "GridActionIcon.svelte": "b0f791f5678023db155e09333eea9ecbb345e6467539f74b6869432ceca7263b",
+    "GridActionIcon.svelte": "93e531a95acc4e38b54ee3fbf6828b988ff9ea455227cbd29834c350f5610e94",
     "GridToolbar.svelte": "30640a7a27bda2ca69b9250e18b786105bb120f0d8f12f897d6b86d5dd361bef",
     "IdentityMark.svelte": "726e7fbf5c76a1da246b2a8e1e6e623b0600bd159a15748d23870cf8c9d8cd00",
     "IdentitySignIn.svelte": "311604ab73259e0628bc31f21e65448e9a6679a7a63f3538624dab5d3bce2792",
@@ -61,7 +61,7 @@
     "dialog.css": "317f302d93e2de49d26d119261ff333687f43ca5fc8db5732ee60d00f056ae9b",
     "dialog.js": "cb4b4ddfb1330029520b308eff255422cfa04d86eca2bd1bc9a0056a19cdea4c",
     "feedback.ts": "ee3acb07b3358e672045aef633ee87a96c33de23d1993042ffa1ba74082c9cf3",
-    "package.json": "687e0906b1f1f731cf83e7bd082c5ef800ceac4a5edbb7f143e77a2a9331447f",
+    "package.json": "9b0f83369feb1cb4e36dce2e649b599181fbdeebf92bd5bc194549886dcc8a07",
     "preferences.html": "d99e6ed3bc7bc630adbfe739bcbdae5993b33c8f0128a40d70231a8db6038654",
     "tag-picker.js": "75119ff3914721d761696e8315e88294e2b8b5b63d1a826ed533f7d16d9e7def",
     "theme-bootstrap.js": "80cbdd824292853b6bf6512224cd343685bbd83db3d3ccfa6371122af6a6a7d1",
