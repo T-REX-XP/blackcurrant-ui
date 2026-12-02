@@ -4,11 +4,14 @@
 
 Source for `@blackcurrant/ui`. It includes Svelte controls, data grids, navigation, semantic tokens, themes, and server-rendered Jinja adapters.
 
+Browse the [live Storybook](https://t-rex-xp.github.io/blackcurrant-ui/) for component examples, complete workspace layouts, and Jinja usage.
+
 ## Develop
 
 ```sh
 npm ci
 npm run storybook
+npm run check
 npm run build-storybook
 npm run pack
 ```

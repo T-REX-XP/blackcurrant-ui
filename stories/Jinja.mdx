@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Jinja adapters" />
+
+# Jinja adapters
+
+Use the released HTML templates and CSS in a Jinja application. Add the package directory to the template loader and turn on HTML autoescaping. The following example renders shared navigation and a panel.
+
+~~~jinja
+{% import 'components.html' as ui with context %}
+{% call ui.nav_section('workspace', 'Workspace') %}
+  {{ ui.nav_item('/projects', 'Projects', 'grid', true) }}
+{% endcall %}
+
+{% call ui.panel('Projects', 'Manage application resources') %}
+  {{ ui.notice('No changes are pending.') }}
+{% endcall %}
+~~~
+
+## Dialogs
+
+~~~jinja
+{% import 'components.html' as ui with context %}
+<dialog aria-labelledby="archive-title">
+  {{ ui.dialog_header('archive-title', 'Archive project?', 'Close confirmation') }}
+  <div class="portal-dialog-content">Move the selected project to the archive.</div>
+  {% call ui.dialog_footer() %}
+    <button class="button secondary" type="button" data-dialog-dismiss>Cancel</button>
+    <button class="button danger" type="submit" form="archive-form">Archive</button>
+  {% endcall %}
+</dialog>
+~~~
+
+Use `dialog.css` and initialize the released `dialog.js` through the application's CSP-compatible script entry point. Keep the form and authorization in the application. The same package supplies `tag-picker.js` for multiple-policy selection and `theme-bootstrap.js` for theme initialization.
+
+See the [canonical component templates](https://github.com/T-REX-XP/blackcurrant-ui/tree/main/src/components) for the full list of available macros.

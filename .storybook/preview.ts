@@ -4,6 +4,7 @@ import '../src/components/components.css';
 import '../src/components/admin.css';
 
 const preview: Preview = {
+  tags: ['autodocs'],
   parameters: { layout: 'padded' },
 };
 export default preview;

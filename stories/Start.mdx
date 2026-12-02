@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Start here" />
+
+# BlackCurrant UI
+
+Use the Svelte components and semantic CSS tokens to build an admin workspace. Use the Jinja macros when a server renders the application shell.
+
+## Install a pinned release
+
+~~~sh
+npm install --save-exact https://github.com/T-REX-XP/blackcurrant-ui/releases/download/v1.5.14/blackcurrant-ui-1.5.14.tgz
+~~~
+
+~~~svelte
+<script lang="ts">
+  import '@blackcurrant/ui/tokens.css';
+  import '@blackcurrant/ui/components.css';
+  import Button from '@blackcurrant/ui/Button.svelte';
+</script>
+
+<Button label="Create project" variant="primary" />
+~~~
+
+## Choose an example
+
+- **Admin workspace** shows navigation, account, theme, language, metrics, and a project grid.
+- **Authentication** shows sign-in and appearance menus with application-supplied links.
+- **Project controls** shows filtering, selection, tabs, and a confirmation dialog.
+- **Data grid** shows toolbar actions, paging, empty results, and loading skeletons.
+- **Page states** shows the shared heading and loading/empty states in light and dark themes.
+
+The app owns routing, authorization, paging requests, and mutations. Pass already-authorized row actions to the shared grid.

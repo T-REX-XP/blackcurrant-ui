@@ -8,9 +8,10 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --disable-telemetry",
     "pack": "npm run verify && npm pack ./src/components --pack-destination artifacts",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "node scripts/check-reference.mjs && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "11.0.0",
     "@storybook/svelte-vite": "11.0.0",
     "@sveltejs/vite-plugin-svelte": "5.1.1",
     "@types/node": "24.7.0",
