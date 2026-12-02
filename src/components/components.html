@@ -1,0 +1,174 @@
+{% macro t(source) %}{{translate(source) if translate is defined else source}}{% endmacro %}
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{% if name=='trash' %}<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>{% elif name=='feed' %}<path d="M4 5h16M4 11h16M4 17h10"/><circle cx="19" cy="18" r="2"/>{% elif name=='shop' %}<path d="M4 8h16l-1 13H5zM8 8V6a4 4 0 0 1 8 0v2"/>{% elif name=='dashboard' %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>{% elif name=='users' %}<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m0 3a5 5 0 0 1 4 5"/>{% elif name=='tiers' %}<path d="m12 3 10 5-10 5L2 8zm-9 10 9 5 9-5M3 18l9 5 9-5"/>{% elif name=='device' %}<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>{% elif name=='search' %}<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>{% elif name=='plus' %}<path d="M12 5v14M5 12h14"/>{% elif name=='audit' %}<path d="M7 3H4v18h16V3h-3M9 3h6v4H9zM8 12h8m-8 4h6"/>{% elif name=='columns' %}<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/>{% elif name=='refresh' %}<path d="M20 3v5h-5M4 21v-5h5M4 11a8 8 0 0 1 14-5l2 2M20 13a8 8 0 0 1-14 5l-2-2"/>{% elif name=='copy' %}<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>{% elif name=='edit' %}<path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14z"/>{% elif name=='logout' %}<path d="M9 4H4v16h5m5-13 5 5-5 5M9 12h10"/>{% elif name=='check' %}<path d="m5 12 4 4 10-10"/>{% elif name=='sidebar' %}<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>{% elif name=='group' %}<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3 19v-2a5 5 0 0 1 10 0v2m1-7a5 5 0 0 1 7 5v2"/>{% elif name=='settings' %}<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>{% elif name=='lock' %}<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>{% elif name=='network' %}<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/>{% elif name=='key' %}<circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-3-3 3-3m-6 0 2-2"/>{% elif name=='mail' %}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>{% elif name=='sliders' %}<path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>{% elif name=='menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>{% elif name=='shield' %}<path d="m12 2 9 4v6c0 6-9 10-9 10S3 18 3 12V6zm-5 9 3 3 6-6"/>{% elif name=='external' %}<path d="M13 4h7v7m0-7-9 9m7 0v7H4V6h7"/>{% elif name=='link' %}<path d="M9 15l6-6m-8 3-2 2a3.5 3.5 0 0 0 5 5l2-2m0-10 2-2a3.5 3.5 0 0 1 5 5l-2 2"/>{% elif name=='arrow' %}<path d="M5 12h14m-5-5 5 5-5 5"/>{% elif name=='close' %}<path d="m6 6 12 12M6 18 18 6"/>{% elif name=='chevron' %}<path d="m6 9 6 6 6-6"/>{% else %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/>{% endif %}</svg>
+{%- endmacro %}
+{% macro badge(text,kind='') -%}<span class="pill {{kind}}"><span class="dot"></span>{{text}}</span>{%- endmacro %}
+{% macro avatar_initial(label,photo='',size=32,loading='lazy') -%}<span class="avatar" aria-hidden="true">{{label[:1]|upper}}{% if photo %}<img class="bc-avatar-photo" data-avatar-photo="{{photo}}" alt="" width="{{size}}" height="{{size}}" loading="{{loading}}" decoding="async">{% endif %}</span>{%- endmacro %}
+{% macro favorite_icon(marked) -%}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="{{'currentColor' if marked else 'none'}}" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>{%- endmacro %}
+{% macro record_link(href,title,subtitle='',avatar_label='',avatar_photo='') -%}
+<a class="bc-grid-record{% if avatar_label %} bc-grid-record-with-avatar{% endif %}" href="{{href}}" title="{{title}}">{% if avatar_label %}{{avatar_initial(avatar_label,avatar_photo)}}<span class="bc-grid-record-label">{% endif %}<span class="cell-title">{{title}}</span>{% if subtitle %}<span class="cell-sub">{{subtitle}}</span>{% endif %}{% if avatar_label %}</span>{% endif %}</a>
+{%- endmacro %}
+{% macro directory_user(user,photos=false) -%}
+  {% set name = user.profile_name or user.username %}
+  {% set href = '/admin/users/'+user.account_id %}
+  {{record_link(href,name,'',name or '?',href+'/avatar' if photos else '')}}
+{%- endmacro %}
+{% macro directory_tiers(user) -%}
+  {% if user.effective_tiers %}<span class="pill"><span class="dot"></span><span>{% for tier in user.effective_tiers %}<a href="/admin/tiers/{{tier.id}}">{{tier.name}}</a>{{' + ' if not loop.last else ''}}{% endfor %}</span></span>
+  {% else %}{{badge(user.tier_name)}}{% endif %}
+{%- endmacro %}
+{% macro nav_item(href,label,symbol,active) -%}<a class="nav-link bc-admin-nav-link" href="{{href}}" aria-label="{{label}}" data-sidebar-tooltip="{{label}}" {% if active %}aria-current="page"{% endif %}>{{icon(symbol)}}<span class="nav-text">{{label}}</span></a>{%- endmacro %}
+{% macro nav_section(id,label) -%}<details class="nav-section" data-nav-section="{{id}}" open><summary class="nav-label bc-admin-nav-label">{{label}}<span class="nav-chevron" aria-hidden="true">{{icon('chevron')}}</span></summary><nav class="app-nav" aria-label="{{label}}">{{caller()}}</nav></details>{%- endmacro %}
+{% macro stat(label,value,note,symbol,href='',tone='green') -%}<{{'a' if href else 'section'}} class="stat stat-{{tone}}" {% if href %}href="{{href}}"{% endif %}><div class="stat-top"><span>{{label}}</span><span class="stat-icon">{{icon(symbol)}}</span></div><strong>{{value}}</strong>{% if note %}<small>{{note}}</small>{% endif %}</{{'a' if href else 'section'}}>{%- endmacro %}
+{% macro panel(title,description='',action='',href='') -%}<section class="panel"><header class="panel-head"><div><h2>{{title}}</h2>{% if description %}<p>{{description}}</p>{% endif %}</div>{% if href %}<a class="button secondary" href="{{href}}">{{action}}{{icon('arrow')}}</a>{% endif %}</header>{{caller()}}</section>{%- endmacro %}
+{% macro search(value,placeholder,button=t('Search'),sort='',page_size=50,filters=none,anchor='',order='') -%}
+<form method="get"{% if anchor %} action="#{{anchor}}"{% endif %} class="search-form" data-debounced-search>
+  <div class="grid-search-field">
+    <label><span class="sr-only">{{placeholder}}</span>{{icon('search')}}<input name="q" minlength="3" maxlength="254" value="{{value}}" placeholder="{{placeholder}}"></label>
+    <button type="button" class="quiet icon-button grid-search-clear" data-clear-search hidden aria-label="{{t('Clear search')}}" title="{{t('Clear search')}}">{{icon('close')}}</button>
+  </div>
+  {% if sort %}<input type="hidden" name="sort" value="{{sort}}">{% endif %}
+  {% if order %}<input type="hidden" name="order" value="{{order}}">{% endif %}
+  <input type="hidden" name="page_size" value="{{page_size}}">
+  {% for key,value in (filters or {}).items() %}<input type="hidden" name="{{key}}" value="{{value}}">{% endfor %}
+  <button class="secondary" title="{{button}}">{{icon('search')}}<span class="sr-only">{{button}}</span></button>
+</form>
+{%- endmacro %}
+
+{% macro pagination(page,count,query='',sort='',filters=none,anchor='',order='') -%}
+<footer class="table-footer"{% if page.pages <= 1 %} data-single-page{% endif %}><span>{% if count %}{{t("Showing")}} {{page.offset+1}}–{{page.offset+count}} {{t("of")}} {{page.total}}{% else %}{{t("No results")}}{% endif %}</span>
+<form method="get"{% if anchor %} action="#{{anchor}}"{% endif %} class="paging-form">{% for key,value in (filters or {}).items() %}<input type="hidden" name="{{key}}" value="{{value}}">{% endfor %}{% if query is not none %}<input type="hidden" name="q" value="{{query}}">{% endif %}{% if sort %}<input type="hidden" name="sort" value="{{sort}}">{% endif %}{% if order %}<input type="hidden" name="order" value="{{order}}">{% endif %}<label>{{t("Rows")}} <select name="page_size" aria-label="{{t("Rows per page")}}">{% for size in [10,25,50,100] %}<option value="{{size}}" {{'selected' if size==page.size else ''}}>{{size}}</option>{% endfor %}</select></label><button class="secondary" title="{{t("Apply page size")}}" aria-label="{{t("Apply page size")}}">{{icon('check')}}</button></form>
+<nav class="pagination" aria-label="{{t("Pagination")}}">{% if page.offset %}<a class="button secondary" title="{{t("Previous page")}}" aria-label="{{t("Previous page")}}" href="?{% if query is not none %}q={{query|urlencode}}&amp;{% endif %}{% if sort %}sort={{sort}}&amp;{% endif %}{% if order %}order={{order|urlencode}}&amp;{% endif %}page={{[1,page.page-1]|max}}&amp;page_size={{page.size}}{% if filters %}&amp;{{filters|urlencode}}{% endif %}{% if anchor %}#{{anchor}}{% endif %}">{{icon('arrow')}}</a>{% else %}<button class="secondary" disabled aria-label="{{t("Unavailable page")}}">{{icon('arrow')}}</button>{% endif %}<span>{{t("Page")}} {{page.page}} {{t("of")}} {{page.pages}}</span>{% if page.offset+count<page.total %}<a class="button secondary" title="{{t("Next page")}}" aria-label="{{t("Next page")}}" href="?{% if query is not none %}q={{query|urlencode}}&amp;{% endif %}{% if sort %}sort={{sort}}&amp;{% endif %}{% if order %}order={{order|urlencode}}&amp;{% endif %}page={{page.page+1}}&amp;page_size={{page.size}}{% if filters %}&amp;{{filters|urlencode}}{% endif %}{% if anchor %}#{{anchor}}{% endif %}">{{icon('arrow')}}</a>{% else %}<button class="secondary" disabled aria-label="{{t("Unavailable page")}}">{{icon('arrow')}}</button>{% endif %}</nav></footer>
+{%- endmacro %}
+{% macro grid(id,title,description,columns,rows,placeholder=t('No records found.'),page=none,query=none,sort='',toolbar=true,action='',href='',table_class='',skeleton_rows=5,search_placeholder=t('Search'),select_key='',selection_form='',selection_prefix='row.',selection_label_key='',selection_disabled_key='',filters=none,show_header=true,group_key='',filter_slot=false,collapsible_groups=false,props=none) -%}
+{% set options=props or {} %}
+{% set toolbar=options.get('toolbar',toolbar) %}
+{% set page=options.get('page',page) %}
+{% set query=options.get('query',query) %}
+{% set filters=options.get('filters',filters) %}
+{% set show_header=options.get('show_header',show_header) %}
+{% set search_placeholder=options.get('search_placeholder',search_placeholder) %}
+{% set selection=options.get('selection') or {} %}
+{% set select_key=selection.get('key',select_key) %}
+{% set selection_form=selection.get('form',selection_form) %}
+{% set selection_prefix=selection.get('prefix',selection_prefix) %}
+{% set selection_label_key=selection.get('label_key',selection_label_key) %}
+{% set selection_disabled_key=selection.get('disabled_key',selection_disabled_key) %}
+{% set selected_ids=selection.get('checked') or [] %}
+{% set multiselect=select_key or options.get('multiselect',false) %}
+{% set local_page_size=options.get('local_page_size',0) if not page else 0 %}
+{% set anchor=options.get('anchor','') %}
+{% set order=page.order if page else '' %}
+{% set sorted_columns=page.sort_columns if page and page.sort_columns else [] %}
+{% set local_search=toolbar and not page and not filter_slot and query is none %}
+<section class="panel shared-grid bc-grid" id="{{id}}"{% if multiselect or local_page_size or not page or sorted_columns %} data-grid-controls{% endif %}{% if local_page_size %} data-grid-page-size="{{local_page_size}}"{% endif %}{% if selection.get('retain',false) %} data-grid-retain-selection{% endif %}>{% if show_header %}<header class="panel-head"><div><h2>{{title}}</h2>{% if description %}<p>{{description}}</p>{% endif %}</div>{% if href %}<a class="button secondary" href="{{href}}" title="{{action}}">{{icon('arrow')}}<span class="sr-only">{{action}}</span></a>{% endif %}</header>{% endif %}
+{% if toolbar %}<div class="toolbar-row"><div class="toolbar-actions">{% if multiselect %}<span class="selection-count" aria-live="polite" data-selection-count hidden>{{t("0 selected")}}</span>{% endif %}{% for item in options.get('actions',[]) %}
+{% if item.get('visible',true) %}
+{% set enabled=item.get('enabled',true) %}
+{% if item.href and enabled %}<a class="button icon-button bc-grid-action{% if item.secondary %} secondary{% endif %}" href="{{item.href}}" title="{{item.label}}" aria-label="{{item.label}}"{% if item.min_selected %} data-selection-action data-min-selected="{{item.min_selected}}" data-max-selected="{{item.max_selected or ''}}" hidden{% endif %}>{{icon(item.icon or 'arrow')}}</a>
+{% else %}<button class="button icon-button bc-grid-action{% if item.secondary %} secondary{% endif %}" title="{{item.label}}" aria-label="{{item.label}}" type="{{'submit' if item.form else 'button'}}"{% if item.form %} form="{{item.form}}"{% endif %}{% if item.name %} name="{{item.name}}" value="{{item.value}}"{% endif %}{% if item.min_selected %} data-selection-action data-min-selected="{{item.min_selected}}" data-max-selected="{{item.max_selected or ''}}" hidden{% endif %}{% if not enabled %} disabled data-grid-disabled{% endif %}>{{icon(item.icon or 'arrow')}}</button>{% endif %}
+{% endif %}
+{% endfor %}
+{{caller('toolbar',none,none)}}{% if options.get('refresh',true) %}<a class="button secondary" href="?{% if query is not none %}q={{query|urlencode}}&amp;{% endif %}{% if sort %}sort={{sort}}&amp;{% endif %}{% if order %}order={{order|urlencode}}&amp;{% endif %}{% if page %}page={{page.page}}&amp;page_size={{page.size}}{% endif %}{% if filters %}&amp;{{filters|urlencode}}{% endif %}{% if anchor %}#{{anchor}}{% endif %}" title="{{t("Refresh")}} {{title|lower}}" aria-label="{{t("Refresh")}} {{title|lower}}">{{icon('refresh')}}</a>{% endif %}</div>{% if filter_slot %}{{caller('search',none,none)}}{% endif %}{% if query is not none %}{{search(query,search_placeholder,sort=sort,page_size=page.size if page else 50,filters=filters,anchor=anchor,order=order)}}{% elif local_search %}
+<div class="search-form" data-grid-local-search hidden>
+  <div class="grid-search-field">
+    <label><span class="sr-only">{{search_placeholder}}</span>{{icon('search')}}<input type="text" placeholder="{{search_placeholder}}"></label>
+    <button type="button" class="quiet icon-button grid-search-clear" data-clear-search hidden aria-label="{{t('Clear search')}}" title="{{t('Clear search')}}">{{icon('close')}}</button>
+  </div>
+</div>
+{% endif %}</div>{% endif %}
+{% if sorted_columns or not page %}
+<div class="grid-mobile-sort" hidden data-grid-sort-picker>
+  <label><span class="sr-only">{{t('Sort')}}</span><select><option value="">{{t('Sort')}}</option>
+  {% for column in columns if column.key in sorted_columns or (not page and column.key!='actions') %}<option value="{{column.key}}">{{column.label}}</option>{% endfor %}
+  </select></label>
+</div>
+{% endif %}
+{% if filter_slot %}{{caller('filters',none,none)}}{% endif %}<div class="grid-body"{% if filter_slot %} id="{{id}}-results" role="tabpanel" aria-label="{{title}}"{% endif %}><div class="data-grid"><table class="{{table_class}}" aria-label="{{title}}"><thead><tr>{% if multiselect %}<th class="selection-cell" scope="col"><input type="checkbox" data-select-all aria-label="{{t("Select all eligible rows on this page")}}"></th>{% endif %}{% for column in columns %}
+{% set server_sort=column.key in sorted_columns %}
+{% set local_sort=not page and column.key!='actions' %}
+<th data-column="{{column.key}}" scope="col"{% if server_sort or local_sort or column.sort %} aria-sort="{{page.sort_direction if server_sort and page.sort_field==column.key else ('ascending' if sort=='name' else 'descending') if column.sort and not sorted_columns and sort==column.sort else 'none'}}"{% endif %}>
+{% if server_sort %}<a class="grid-sort" href="?{% if query is not none %}q={{query|urlencode}}&amp;{% endif %}order={{column.key}}:{{'desc' if page.sort_field==column.key and page.sort_direction=='ascending' else 'asc'}}&amp;page_size={{page.size}}{% if filters %}&amp;{{filters|urlencode}}{% endif %}{% if anchor %}#{{anchor}}{% endif %}">{{column.label}}{{icon('arrow' if page.sort_field==column.key else 'chevron')}}</a>
+{% elif local_sort %}<button class="grid-sort quiet" type="button" data-grid-local-sort hidden>{{column.label}}{{icon('arrow')}}</button><span data-grid-static-label>{{column.label}}</span>
+{% elif column.sort and not sorted_columns %}<a class="grid-sort" href="?q={{(query or '')|urlencode}}&amp;sort={{column.sort}}&amp;page_size={{page.size if page else 50}}{% if filters %}&amp;{{filters|urlencode}}{% endif %}">{{column.label}}{{icon('arrow' if sort==column.sort else 'chevron')}}</a>
+{% else %}{{column.label}}{% endif %}
+</th>{% endfor %}</tr></thead><tbody>{% for row in rows %}{% if group_key and (loop.first or row[group_key]!=rows[loop.index0-1][group_key]) %}<tr class="grid-group" data-grid-group="{{row[group_key]}}"><th scope="rowgroup" colspan="{{columns|length+(1 if multiselect else 0)}}">{% if collapsible_groups %}<span data-grid-group-label>{{row[group_key]}}</span><button type="button" class="grid-group-toggle" data-grid-group-toggle aria-label="{{row[group_key]}} {{options.get('group_label',t("records"))}}" aria-expanded="true" hidden>{{icon('chevron')}}<span>{{row[group_key]}}</span><span class="grid-group-count" data-grid-group-count></span></button>{% else %}{{row[group_key]}}{% endif %}</th></tr>{% endif %}<tr data-grid-row{% if group_key %} id="{{id}}-{{row.id}}" data-grid-record="{{row.id}}" data-grid-type="{{row.type}}" data-grid-group="{{row[group_key]}}"{% endif %}>{% if multiselect %}<td class="selection-cell"><label class="selection-hit-area"><input type="checkbox" data-row-select{% if select_key %} name="{{selection_prefix}}{{row[select_key]}}" value="1"{% if selection_form %} form="{{selection_form}}"{% endif %}{% if row[select_key] in selected_ids %} checked{% endif %}{% endif %} aria-label="{{t("Select")}} {{row[selection_label_key] if selection_label_key else row[select_key] if select_key else loop.index}}" {% if selection_disabled_key and row[selection_disabled_key] %}disabled{% endif %}></label></td>{% endif %}{% for column in columns %}<td data-label="{{column.label}}" data-column="{{column.key}}"{% if column.class %} class="{{column.class}}"{% endif %}>{{caller('cell',row,column.key)}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% if filter_slot and rows %}<div class="grid-empty-state" data-grid-no-matches hidden>{{empty_state(options.get('no_matches',t("No records found.")),"Try another search or clear the current filter.")}}</div>{% endif %}{% if not rows %}<div class="grid-empty-state">{{empty_state(placeholder,'Try another search or clear the current filter.' if query else 'New records will appear here when they are added.')}}</div>{% endif %}{% if local_search and rows %}<div class="grid-empty-state" data-grid-local-empty hidden>{{empty_state(t("No matching records"),"Try another search or clear the current filter.")}}</div>{% endif %}{% if page %}{{pagination(page,rows|length,query,sort,filters,anchor,order)}}
+{% elif local_page_size and rows %}
+<footer class="table-footer" data-grid-pager hidden>
+  <span data-grid-range role="status"></span>
+  <nav class="pagination" aria-label="{{t('Pagination')}}">
+    <button type="button" class="secondary" data-grid-prev aria-label="{{t('Previous page')}}">{{icon('arrow')}}</button>
+    <span data-grid-page></span>
+    <button type="button" class="secondary" data-grid-next aria-label="{{t('Next page')}}">{{icon('arrow')}}</button>
+  </nav>
+</footer>
+{% endif %}</div>
+<div class="grid-skeleton panel-body" aria-hidden="true">{% for i in range(skeleton_rows) %}<div class="skeleton skeleton-row"></div>{% endfor %}</div></section>
+{%- endmacro %}
+{% macro notice(text) -%}<aside class="notice">{{icon('info')}}<span>{{text}}</span></aside>{%- endmacro %}
+{% macro empty(text,span) -%}<tr><td colspan="{{span}}" class="empty">{{text}}</td></tr>{%- endmacro %}
+{% macro csrf_field(value) -%}<input type="hidden" name="csrf" value="{{value}}">{%- endmacro %}
+{% macro input_field(name,label,value='',type='text',required=true,maxlength='',placeholder='',min='',max='',pattern='') -%}<label class="field">{{label}}<input name="{{name}}" type="{{type}}" value="{{value}}" {% if required %}required{% endif %}{% if maxlength %} maxlength="{{maxlength}}"{% endif %}{% if placeholder %} placeholder="{{placeholder}}"{% endif %}{% if min!='' %} min="{{min}}"{% endif %}{% if max!='' %} max="{{max}}"{% endif %}{% if pattern %} pattern="{{pattern}}"{% endif %}></label>{%- endmacro %}
+{% macro select_field(name,label,required=true) -%}<label class="field">{{label}}<select name="{{name}}" {% if required %}required{% endif %}>{{caller()}}</select></label>{%- endmacro %}
+{% macro multiselect_field(name,label,options,selected,help='') -%}<fieldset class="multiselect-field"><legend>{{label}}</legend>{% if help %}<p class="field-help">{{help}}</p>{% endif %}<div class="multiselect-options">{% for option in options %}<label class="multiselect-option"><input type="checkbox" name="{{name}}.{{option.id}}" value="1" {{'checked' if option.id in selected else ''}}><span>{{option.name}}{% if option.description %}<small>{{option.description}}</small>{% endif %}</span></label>{% endfor %}</div></fieldset>{%- endmacro %}
+{% macro tag_picker(name,label,options,selected,base='',base_field='',maximum=15) -%}
+<div class="tag-picker" data-tag-picker data-base-field="{{base_field}}" data-maximum="{{maximum}}">
+<span class="field tag-picker-label" id="{{name}}-label">{{label}}</span>
+<div class="tag-picker-control" data-tag-control hidden>
+<div class="tag-picker-tags" data-tags></div>
+<input type="search" aria-label="{{t("Search")}} {{label|lower}}" aria-controls="{{name}}-options" aria-expanded="false" data-tag-query autocomplete="off" maxlength="120" placeholder="{{t('Search tiers') if base_field else t('Add policies…')}}">
+<button type="button" class="quiet" data-tag-toggle aria-label="{{t("Choose")}} {{label|lower}}" aria-expanded="false" aria-controls="{{name}}-options">{{icon('chevron')}}</button>
+</div>
+<div class="tag-picker-options" id="{{name}}-options" role="group" aria-labelledby="{{name}}-label" data-tag-options>
+{% for option in options %}<label class="multiselect-option" data-tag-option><input type="checkbox" name="{{name}}.{{option.id}}" value="1" data-tag-id="{{option.id}}" aria-label="{{t('Additional tier') if base_field else t('Policy')}} {{option.name}}" {{'checked' if option.id in selected and option.id!=base else ''}}><span data-tag-name>{{option.name}}<small>{% if option.scope %}{{option.scope|title}} · {% endif %}{{option.mode|title}} {{t("· priority")}} {{option.priority}}</small></span></label>{% endfor %}
+<p class="field-help" data-tag-empty hidden>{{t("No matching policies.")}}</p>
+</div>
+<p class="field-help tag-picker-status" role="status" aria-live="polite" data-tag-status hidden></p>
+</div>
+{%- endmacro %}
+{% macro policy_field(section,name,rule,value,label,boolean) -%}{% if rule==boolean %}<label class="check-row">{{label}}<input type="checkbox" name="{{section}}.{{name}}" value="1" {{'checked' if value else ''}}></label>{% else %}{{input_field(section+'.'+name,label,value,'number',min=rule[0],max=rule[1])}}{% endif %}{%- endmacro %}
+
+{% macro time_field(value) -%}{% set t=timestamp(value) %}{% if t %}<time class="relative-time" datetime="{{t.iso}}" title="{{t.exact}}"><span data-relative-time>{{t.relative}}</span><small>{{t.exact}}</small></time>{% else %}<span class="muted">—</span>{% endif %}{%- endmacro %}
+{% macro icon_action(href,label,symbol='edit',edit_dialog=false,tone='secondary',target='') -%}
+<a class="button {{tone}} icon-button bc-grid-action" href="{{href}}" title="{{label}}" aria-label="{{label}}"{% if edit_dialog %} data-policy-edit{% endif %}{% if target=='_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+{{icon(symbol)}}</a>
+{%- endmacro %}
+{% macro toggle_field(name,label,enabled,help='',form='') -%}<label class="toggle-field"><span>{{label}}{% if help %}<small>{{help}}</small>{% endif %}</span><input type="checkbox" role="switch" {% if form %}form="{{form}}"{% endif %} name="{{name}}" value="1" {{'checked' if enabled else ''}}></label>{%- endmacro %}
+{% macro quota_field(name,label,value,maximum,form='') -%}{% set unit='GiB' if value and value%1073741824==0 else 'MiB' if value and value%1048576==0 else 'bytes' %}{% set factor=1073741824 if unit=='GiB' else 1048576 if unit=='MiB' else 1 %}<label class="field">{{label}}<span class="quantity-control"><input aria-label="{{label}}" type="number" {% if form %}form="{{form}}" {% endif %}name="{{name}}" value="{{value//factor}}" min="0" max="{{maximum}}" required><select {% if form %}form="{{form}}" {% endif %}name="{{name}}.unit" aria-label="{{label}} unit">{% for option in ['MiB','GiB','bytes'] %}<option value="{{option}}" {{'selected' if option==unit else ''}}>{{t(option)}}</option>{% endfor %}</select></span></label>{%- endmacro %}
+{% macro directory_filter(kind,label,selected,selected_label) -%}<details class="filter-picker" data-directory-filter="{{kind}}"><summary class="button secondary">{{icon('users' if kind=='user' else 'device')}}<span>{{label}}: {{selected_label}}</span>{{icon('chevron')}}</summary><div class="filter-popover"><label class="sr-only" for="filter-{{kind}}">{{t("Search")}} {{label|lower}}</label><input id="filter-{{kind}}" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-{{kind}}-options" data-filter-query autocomplete="off" minlength="3" maxlength="254" placeholder="{{t("Type at least 3 characters")}}"><p class="field-help" data-filter-status role="status">{{t("Search all available records")}}</p><ul id="filter-{{kind}}-options" role="listbox" aria-label="{{label}} {{t("results")}}" data-filter-options></ul><a data-clear-filter href="/admin/audit">{{t("Clear")}} {{label|lower}} {{t("filter")}}</a></div></details>{%- endmacro %}
+
+{% macro empty_state(title,description='',variant='') -%}
+{% set kinds=['catalog','description','reviews','chat','devices','search','activity','groups','updates','collection','publishing','credentials','calls','ownership'] %}
+{% set kind=variant if variant in kinds else 'search' if request.args.get('q') else 'devices' if '/devices' in request.path or '/account/portal' in request.path else 'updates' if '/feeds' in request.path else 'collection' if '/shop' in request.path else 'activity' if '/audit' in request.path else 'publishing' if '/content' in request.path else 'credentials' if '/oauth' in request.path else 'groups' %}
+<div class="portal-empty-state" data-empty-state data-illustration="{{kind}}"><span class="placeholder-art">{% include 'placeholders/'+kind+'.svg' %}</span><strong>{{title}}</strong>{% if description %}<p>{{description}}</p>{% endif %}</div>
+{%- endmacro %}
+
+{% macro beta_tag() -%}<span class="bc-beta-tag" data-release-stage="beta" lang="en">Beta</span>{%- endmacro %}
+
+{% macro theme_toggle() -%}<button class="bc-theme-toggle" type="button" data-theme-toggle aria-label="{{t('Switch to dark theme')}}" aria-pressed="false"><span class="bc-theme-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><span class="bc-theme-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11Z"/></svg></span></button>{%- endmacro %}
+
+{% macro form_tabs(tabs,label) -%}
+<nav class="publication-filters" aria-label="{{label}}" data-form-tabs>
+  {% for item in tabs %}<a href="#{{item.id}}">{{item.label}}</a>{% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro dialog_header(id, title, close_label, close_href='') -%}
+<header class="portal-dialog-head">
+  <h2 id="{{id}}">{{title}}</h2>
+  {% if close_href %}
+    <a class="button quiet icon-button" href="{{close_href}}" data-close-dialog data-dialog-dismiss aria-label="{{close_label}}"><span class="portal-dialog-close-icon" aria-hidden="true"></span></a>
+  {% else %}
+    <button class="quiet icon-button" type="button" data-dialog-dismiss aria-label="{{close_label}}"><span class="portal-dialog-close-icon" aria-hidden="true"></span></button>
+  {% endif %}
+</header>
+{%- endmacro %}
+
+{% macro dialog_footer() -%}
+<footer class="portal-dialog-footer">{{caller()}}</footer>
+{%- endmacro %}
+
+{% macro dialog_copy_button(label, copied, fallback) -%}
+<button type="button" class="secondary" data-confirm-copy data-copied="{{copied}}" data-copy-fallback="{{fallback}}" hidden>{{icon('copy')}}<span>{{label}}</span></button>
+<span role="status" data-confirm-copy-status></span>
+{%- endmacro %}

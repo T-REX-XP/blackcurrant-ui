@@ -1,0 +1,23 @@
+{
+  "name": "blackcurrant-ui-repository",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/release.mjs --check",
+    "manifest": "node scripts/release.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build --disable-telemetry",
+    "pack": "npm run verify && npm pack ./src/components --pack-destination artifacts",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@storybook/svelte-vite": "11.0.0",
+    "@sveltejs/vite-plugin-svelte": "5.1.1",
+    "@types/node": "24.7.0",
+    "storybook": "11.0.0",
+    "svelte": "5.57.0",
+    "svelte-check": "4.7.6",
+    "typescript": "5.9.3",
+    "vite": "6.4.3"
+  }
+}

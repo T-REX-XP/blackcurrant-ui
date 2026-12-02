@@ -1,0 +1,123 @@
+.portal-dialog {
+  --dialog-gutter: 16px;
+  inline-size: min(var(--dialog-width, 960px), calc(100% - 2 * var(--dialog-gutter)));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2 * var(--dialog-gutter));
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--bc-card-radius);
+  box-shadow: 0 20px 80px #0003;
+}
+.portal-dialog:is([data-size="compact"], .portal-confirm-dialog) {
+  inline-size: min(var(--dialog-width, 460px), calc(100% - 2 * var(--dialog-gutter)));
+}
+html:has(.portal-dialog[open]) { overflow: hidden; }
+.portal-dialog::backdrop { background: #102c3a80; }
+.portal-dialog[open], .portal-dialog-form { display: flex; flex-direction: column; }
+.portal-dialog-form { min-block-size: 0; margin: 0; }
+
+.portal-dialog-head, .portal-dialog-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  background: var(--bg-card);
+}
+.portal-dialog-head {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 16px;
+  border-block-end: 1px solid var(--line);
+}
+.portal-dialog-head h2 {
+  margin: 0;
+  padding-block: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.portal-dialog .portal-dialog-head [data-dialog-dismiss] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+.portal-dialog .portal-dialog-head [data-dialog-dismiss]:hover {
+  background: var(--fill);
+  color: var(--text);
+}
+.portal-dialog .portal-dialog-head [data-dialog-dismiss]:focus-visible {
+  outline-offset: -3px;
+}
+.portal-dialog-close-icon {
+  position: relative;
+  display: inline-block;
+  inline-size: 16px;
+  block-size: 16px;
+}
+.portal-dialog-close-icon::before, .portal-dialog-close-icon::after {
+  position: absolute;
+  inset: 7px 1px auto;
+  border-block-start: 2px solid currentColor;
+  content: '';
+  transform: rotate(45deg);
+}
+.portal-dialog-close-icon::after { transform: rotate(-45deg); }
+
+.portal-dialog-content { min-block-size: 0; overflow: auto; padding: 20px; }
+.portal-dialog-content > :last-child { margin-block-end: 0; }
+.portal-dialog-status { padding: 12px 20px; margin: 0; color: var(--danger); font-size: 0.8125rem; }
+.portal-dialog-status:empty { display: none; }
+
+.portal-dialog-footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 16px;
+  border-block-start: 1px solid var(--line);
+}
+.portal-dialog-footer > :is(button, a) {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.portal-dialog-footer > :is(button, a) > svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+}
+.portal-dialog .portal-dialog-footer [data-dialog-dismiss] {
+  border-color: transparent;
+  background: transparent;
+}
+.portal-dialog .portal-dialog-footer [data-dialog-dismiss]:hover {
+  background: var(--fill);
+}
+.portal-dialog :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--bc-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .portal-dialog { --dialog-gutter: 8px; }
+  .portal-dialog-head { padding-inline: 12px 4px; }
+  .portal-dialog-content { padding: 12px; }
+  .portal-dialog-footer { padding-inline: 12px; }
+  .portal-dialog :is(.portal-dialog-head, .portal-dialog-footer) :is(button, a) { min-block-size: 44px; }
+  .portal-dialog-head [data-dialog-dismiss] { min-inline-size: 44px; }
+}
+
+.confirm-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.confirm-copy [data-confirm-copy] { display: inline-flex; align-items: center; gap: 8px; }
+.confirm-copy [data-confirm-copy] .icon { inline-size: 16px; block-size: 16px; flex: none; }
+.confirm-copy > strong { overflow-wrap: anywhere; }
+.confirm-copy [role="status"] { color: var(--muted); font-size: 0.8125rem; }
+.confirm-copy [role="status"]:empty { position: absolute; }
+@media (max-width: 760px) { .confirm-copy button { min-block-size: 44px; } }

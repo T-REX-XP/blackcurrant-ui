@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
+    "allowJs": true
+  },
+  "include": [
+    ".storybook/**/*.ts",
+    "src/components/**/*.ts",
+    "src/components/**/*.svelte",
+    "stories/**/*.ts",
+    "stories/**/*.svelte",
+    "vite.config.ts"
+  ]
+}

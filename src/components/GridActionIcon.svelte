@@ -1,0 +1,27 @@
+<script lang="ts">
+  const paths = {
+    edit: "m15 4 5 5M4 20l5-1L21 7l-5-5L4 14z",
+    open: "M5 12h14m-5-5 5 5-5 5",
+    external: "M13 4h7v7m0-7-9 9m7 0v7H4V6h7",
+    view: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+    trash: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7",
+    check: "m5 12 4 4 10-10",
+    close: "m6 6 12 12M6 18 18 6",
+    refresh: "M20 3v5h-5M4 21v-5h5M4 11a8 8 0 0 1 14-5l2 2M20 13a8 8 0 0 1-14 5l-2-2",
+    plus: "M12 5v14M5 12h14",
+    filter: "M3 5h18l-7 8v5l-4 2v-7L3 5Z",
+    read: "m3 10 9-6 9 6v10H3V10Zm0 0 9 6 9-6",
+    unread: "M3 5h18v14H3zM3 6l9 7 9-7",
+    history: "M3 11a9 9 0 1 1 2.5 7M3 4v7h7m2-4v5l3 2",
+    code: "m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",
+    image: "M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4m-5-8h.01",
+    comment: "M4 4h16v12h-9l-5 4v-4H4zM8 9h8m-8 3h5",
+    revoke: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM6 6l12 12",
+  };
+  let { name }: { name: keyof typeof paths } = $props();
+</script>
+
+<svg class="bc-grid-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>

@@ -1,0 +1,134 @@
+/* BlackCurrant UI semantic design tokens. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7fa;
+  --bg-elev: #f1eff5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1eff5;
+  --line: #e4e1e9;
+  --line-subtle: rgba(31, 31, 31, 0.06);
+  --text: #29252f;
+  --muted: #68616f;
+  --accent: #7545b5;
+  --accent-2: #603494;
+  --accent-gradient: linear-gradient(135deg, #7545b5 0%, #603494 100%);
+  --accent-gradient-vivid: linear-gradient(135deg, #7545b5 0%, #9465c7 100%);
+  --accent-glow: color-mix(in srgb, #7545b5 22%, transparent);
+  --on-accent: #ffffff;
+  --danger: #c5221f;
+  --on-danger: #ffffff;
+  --danger-muted: color-mix(in srgb, #c5221f 12%, transparent);
+  --ok: #286b4f;
+  --ok-muted: #e8f3ec;
+  --warning: #b06000;
+  --warning-muted: color-mix(in srgb, #b06000 12%, transparent);
+  --fill: #f1eff5;
+  --fill-strong: #e4e1e9;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --header-bg-store: rgba(255, 255, 255, 0.94);
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(31, 31, 31, 0.08);
+  --glass-blur: 20px;
+  --art-from: #f1eff5;
+  --art-to: #e4e1e9;
+  --hero-scrim: 255, 255, 255;
+  --dot: color-mix(in srgb, var(--text) 25%, transparent);
+  --nav-fill: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+  --shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.1);
+  --shadow-sm: 0 1px 3px rgba(60, 64, 67, 0.14);
+  --shadow-md: 0 4px 12px rgba(60, 64, 67, 0.12);
+  --shadow-lg: 0 8px 24px rgba(60, 64, 67, 0.14);
+  --shadow-xl: 0 16px 40px rgba(60, 64, 67, 0.16);
+  --shadow-accent: 0 2px 12px color-mix(in srgb, var(--accent) 18%, transparent);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --input-bg: var(--bg-card);
+  --input-border: #93899e;
+  --input-focus-border: var(--accent);
+  --input-focus-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+  --surface-highlight: #eee6f8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14111d;
+  --bg-elev: #1e1929;
+  --bg-card: #1e1929;
+  --bg-card-hover: #2c2439;
+  --line: #41354f;
+  --line-subtle: rgba(227, 227, 227, 0.08);
+  --text: #f3edf9;
+  --muted: #b5a8c5;
+  --accent: #c3a0f0;
+  --accent-2: #d4b6f9;
+  --accent-gradient: linear-gradient(135deg, #c3a0f0 0%, #d4b6f9 100%);
+  --accent-gradient-vivid: linear-gradient(135deg, #d4baf6 0%, #d4b6f9 100%);
+  --accent-glow: color-mix(in srgb, #c3a0f0 28%, transparent);
+  --on-accent: #28133f;
+  --danger: #f28b82;
+  --on-danger: #3a1520;
+  --danger-muted: color-mix(in srgb, #f28b82 15%, transparent);
+  --ok: #a2d8b9;
+  --ok-muted: #213b2e;
+  --warning: #fdd663;
+  --warning-muted: color-mix(in srgb, #fdd663 15%, transparent);
+  --fill: rgba(227, 227, 227, 0.08);
+  --fill-strong: rgba(227, 227, 227, 0.16);
+  --header-bg: rgba(19, 19, 20, 0.94);
+  --header-bg-store: rgba(19, 19, 20, 0.94);
+  --glass-bg: rgba(19, 19, 20, 0.94);
+  --glass-border: rgba(227, 227, 227, 0.1);
+  --glass-blur: 20px;
+  --art-from: #1e1929;
+  --art-to: #14111d;
+  --hero-scrim: 19, 19, 20;
+  --dot: color-mix(in srgb, white 30%, transparent);
+  --nav-fill: color-mix(in srgb, var(--bg) 68%, transparent);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 2px 12px color-mix(in srgb, var(--accent) 22%, transparent);
+  --input-bg: rgba(227, 227, 227, 0.08);
+  --input-border: #9380a7;
+  --input-focus-border: var(--accent);
+  --input-focus-glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --surface-highlight: #38254d;
+}
+
+:root {
+  --space-page: 16px;
+  --touch: 44px;
+  --main-max: 100%;
+  --hero-height: 200px;
+  --hero-art-height: 140px;
+  --tile-width: 120px;
+  --grid-min: 152px;
+  --type-display: 1.5rem;
+  --type-headline: 1.375rem;
+  --type-body: 0.875rem;
+  --type-caption: 0.8125rem;
+  --type-overline: 0.6875rem;
+  --shell-menu-display: block;
+  --shell-inline-display: none;
+  --auth-name-display: none;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+
+:root { --ink:var(--text); --soft:var(--surface-highlight); --bc-sidebar-width:236px; --bc-header-height:64px; --bc-page-gap:24px; --bc-card-padding:24px; --bc-control-radius:8px; --bc-card-radius:12px; --bc-grid-cell-x:20px; --bc-grid-cell-y:16px; --bc-control-height:40px; --touch:40px; --type-display:28px; --bc-focus:var(--accent-2); --bc-page-title-size:28px; }
+@media(max-width:600px){ :root { --bc-page-gap:16px; --bc-card-padding:18px; --bc-grid-cell-x:16px; --bc-control-height:44px; --touch:44px; --type-display:24px; --bc-page-title-size:24px; } }

@@ -1,0 +1,34 @@
+{
+  "name": "@blackcurrant/ui",
+  "version": "1.5.14",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dialog.js"
+  ],
+  "exports": {
+    "./*.svelte": "./*.svelte",
+    "./*.css": "./*.css",
+    "./data-grid": "./data-grid.ts",
+    "./theme": "./theme.ts",
+    "./dialog.js": "./dialog.js"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.38.6 <6"
+  },
+  "description": "Shared BlackCurrant Svelte components, design tokens, and Jinja adapters",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/T-REX-XP/blackcurrant-ui.git",
+    "directory": "src/components"
+  },
+  "files": [
+    "*.svelte",
+    "*.css",
+    "*.ts",
+    "*.html",
+    "*.js",
+    "release.json"
+  ]
+}

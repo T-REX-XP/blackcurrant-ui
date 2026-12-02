@@ -1,0 +1,5 @@
+{% from 'design_system/components.html' import theme_toggle %}
+<section class="bc-sidebar-preferences" aria-label="{{t('Display and language preferences')}}">
+  <div class="bc-preference-row"><span>{{t("Appearance")}}</span>{{theme_toggle()}}</div>
+  {{language_control()}}
+</section>

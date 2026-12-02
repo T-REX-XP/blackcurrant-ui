@@ -1,0 +1,8 @@
+---
+name: blackcurrant-ui
+description: Build and document shared Svelte and Jinja UI components using BlackCurrant tokens, grids, controls, and release conventions.
+---
+
+Read [the component catalog](../../../docs/components.md) and inspect the nearest Storybook fixture. Choose an existing component before adding a new primitive. Keep authorization, data fetching, copy, and persistence in the app. Preserve the supported props and Jinja macros, and use semantic token names.
+
+Include representative states in Storybook. Verify keyboard interaction, focus, and mobile layouts for affected components. Run `npm run build-storybook` and `npm run pack`. Follow [release and consumption](../../../docs/releases.md) to publish or update a pinned downstream copy.
