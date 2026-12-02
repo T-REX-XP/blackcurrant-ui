@@ -8,3 +8,5 @@ type Story = StoryObj<typeof meta>;
 export const TextDropdownAndMultiselect: Story = { args: { mode: 'edit' } };
 export const Validation: Story = { args: { mode: 'invalid' } };
 export const Disabled: Story = { args: { mode: 'readonly' } };
+
+export const Loading: Story = { args: { mode: 'loading' } };

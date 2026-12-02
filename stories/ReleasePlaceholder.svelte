@@ -1,9 +1,13 @@
 <script lang="ts">
+  import EmptyState from '../src/components/EmptyState.svelte';
   import Button from '../src/components/Button.svelte';
   let { filtered, onaction }: { filtered: boolean; onaction: () => void } = $props();
 </script>
 
-<section class="placeholder">
+<div class="placeholder">
+<EmptyState title={filtered ? 'No releases match' : 'No releases yet'}
+  body={filtered ? 'Clear the search to see all releases.' : 'Register an application to start managing its releases.'}>
+  {#snippet illustration()}
   {#if filtered}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" aria-hidden="true" focusable="false" data-placeholder-art="true">
 <path d="M74 39H178Q192 39 192 53V140Q192 154 178 154H74Q60 154 60 140V53Q60 39 74 39Z" fill="var(--placeholder-surface, currentColor)" stroke="var(--placeholder-ink, currentColor)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -23,15 +27,7 @@
 <path d="M84 153l24 11" fill="none" stroke="var(--placeholder-accent, currentColor)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
   {/if}
-  <h3>{filtered ? 'No releases match' : 'No releases yet'}</h3>
-  <p>{filtered ? 'Clear the search to see all releases.' : 'Register an application to start managing its releases.'}</p>
+  {/snippet}
   <Button label={filtered ? 'Clear search' : 'Register application'} onclick={onaction} />
-</section>
-
-<style>
-  .placeholder { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 28px 16px; }
-  svg { inline-size: min(220px, 100%); --placeholder-ink: var(--muted); --placeholder-accent: var(--accent);
-    --placeholder-soft: var(--soft); --placeholder-surface: var(--bg-card); }
-  h3, p { margin: 0; }
-  p { color: var(--muted); }
-</style>
+</EmptyState>
+</div>

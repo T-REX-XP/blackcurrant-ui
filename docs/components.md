@@ -45,3 +45,9 @@ Use [Dashboard](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/referenc
 Use [Theme, type and icons](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/foundations-theme-type-and-icons--light) to see a light and dark palette applied through `ThemeProvider`. Put the provider at the workspace root. Set semantic colors and the font there. Use the display, title, subtitle, body, and caption classes independently of heading semantics. Use shared icons at 16 px for dense controls and 20 or 24 px when the layout needs more emphasis. Label the enclosing button.
 
 Use shared validators with `TextField` or call `validate` before submitting application-specific controls. Errors appear after blur or a failed submission. Keep server authorization and validation in place. Use `InfoHint` for supplementary detail. Use `Tabs` for panels within a page and links for routes.
+
+### Loading, empty, and missing values
+
+Render skeletons only while content is pending. Mirror the loaded layout with the same grid tracks, image dimensions, field groups and action sizes. Use one accessible loading announcement for the region and hide decorative shapes from assistive technology. Shared skeletons honor reduced-motion preferences.
+
+Use `DataGrid.loadingCell` for custom cell geometry. Use `EmptyState` with an app-owned illustration and recovery action for an empty page or filtered result. Show a distinct error message and retry action when a request fails. Show an initial for missing record images and a plain dash for an absent inline value. Static controls inherit these states from their parent view rather than introducing their own skeletons.

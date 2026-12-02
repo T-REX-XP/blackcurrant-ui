@@ -111,7 +111,13 @@
         </div>
       {:else if items.length === 0 && loading}
         <div class="notice" role="status" aria-label={translate('Loading notifications…')}>
-          <Skeleton height="36px" /><Skeleton height="36px" />
+          {#each [0, 1, 2] as index (index)}
+            <div class="loading-item">
+              <Skeleton height="22px" circle />
+              <div class="item-content"><Skeleton width="72%" height="14px" /><Skeleton width="52%" height="12px" /></div>
+              <Skeleton width="36px" height="12px" />
+            </div>
+          {/each}
         </div>
       {:else if items.length === 0}
         {#if empty}{@render empty()}{:else}
@@ -150,6 +156,7 @@
 </div>
 
 <style>
+  .loading-item { display: grid; grid-template-columns: 22px minmax(0, 1fr) 36px; gap: 10px; align-items: start; padding-block: 10px; }
   .anchor { position: relative; }
   .bell { position: relative; min-inline-size: var(--touch); }
   svg {

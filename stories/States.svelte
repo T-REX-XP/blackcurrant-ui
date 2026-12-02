@@ -4,15 +4,19 @@
   import PageHeader from '../src/components/PageHeader.svelte';
   import Button from '../src/components/Button.svelte';
 
-  let { loading = false, theme = 'light' }: { loading?: boolean; theme?: 'light' | 'dark' } = $props();
+  let { loading = false, error = false, theme = 'light' }: { loading?: boolean; error?: boolean; theme?: 'light' | 'dark' } = $props();
 </script>
 
 <section data-theme={theme} aria-label="Project states">
   <PageHeader title="Projects" lead="Organize application resources."><Button label="Create project" variant="primary" /></PageHeader>
   {#if loading}
     <div role="status" aria-label="Loading project list"><Skeleton height="36px" /><Skeleton height="36px" /></div>
+  {:else if error}
+    <EmptyState title="Could not load projects" body="Try loading the project list again.">
+      <Button label="Retry" onclick={() => { error = false; }} />
+    </EmptyState>
   {:else}
-    <EmptyState title="No projects" body="Create a project to start organizing resources." />
+    <EmptyState title="No projects" body="Create a project to start organizing resources."><Button label="Create project" variant="primary" /></EmptyState>
   {/if}
 </section>
 <style>

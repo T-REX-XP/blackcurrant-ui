@@ -11,3 +11,5 @@ For workspace changes, compare the current BBID or App World portal and follow t
 For workspace grids and forms, use the Listings and Application settings references. Verify the header, desktop icon actions, mobile row layout, loading, empty and filtered states. Give AI actions a visible task label using the shared AI button variant.
 
 Use ThemeProvider and semantic tokens for workspace palettes. Use PageLayout for dashboard, grid and form composition. Include shared iconography and type styles in references. Verify keyboard tabs, contextual help, and invalid form submission.
+
+For placeholder work, verify matching loaded and skeleton geometry, reduced motion, and separate empty, filtered, and failed states in Storybook. Keep illustration content app-owned.

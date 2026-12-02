@@ -12,3 +12,5 @@ For admin workspaces, start with the [App World reference](../../../docs/compone
 For record workflows, compose the workspace Listings grid and Application settings form references. Keep row actions under the shared Actions header, use labeled icon buttons, and keep form sections and footer actions distinct. Use `Button variant="ai"` with a task label and the shared sparkles icon for AI assistance.
 
 Use ThemeProvider for palette and typography, PageLayout for page structure, and FeatureTile for a dashboard task. Use dedicated Tabs for same-page panels. Supplement form inputs with InfoHint and validate at the control and submit boundaries. Verify keyboard, light/dark, and narrow layouts.
+
+Use the shared Skeleton primitive for pending layouts, EmptyState for empty or failed views, and RecordImage for artwork fallbacks. Match the loaded layout and verify reduced motion. Provide one loading announcement per region.

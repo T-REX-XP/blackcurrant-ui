@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
-  type Props = { title: string; body?: string; children?: Snippet };
-  let { title, body = "", children }: Props = $props();
+  type Props = { title: string; body?: string; children?: Snippet; illustration?: Snippet };
+  let { title, body = "", children, illustration }: Props = $props();
 </script>
 
 <div class="empty">
-  <div class="icon-wrap" aria-hidden="true">◎</div>
+  {#if illustration}<div class="illustration" aria-hidden="true">{@render illustration()}</div>{/if}
   <strong>{title}</strong>
   {#if body}<p>{body}</p>{/if}
   {#if children}<div class="action">{@render children()}</div>{/if}
@@ -20,22 +20,21 @@
     gap: 10px;
     border: 0;
     background: var(--fill);
-    padding: 56px 24px;
+    padding: clamp(24px, 5vw, 48px) 20px;
     text-align: center;
     color: var(--muted);
     border-radius: var(--radius-lg);
   }
-  .icon-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--fill);
-    color: var(--accent);
-    font-size: 24px;
+  .illustration {
+    display: grid;
+    place-items: center;
+    inline-size: min(220px, 100%);
+    --placeholder-ink: var(--muted);
+    --placeholder-accent: var(--accent);
+    --placeholder-soft: var(--soft);
+    --placeholder-surface: var(--bg-card);
   }
+  .illustration :global(svg) { display: block; inline-size: 100%; }
   strong {
     display: block;
     color: var(--text);

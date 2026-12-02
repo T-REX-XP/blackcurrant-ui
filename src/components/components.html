@@ -103,7 +103,11 @@
   </nav>
 </footer>
 {% endif %}</div>
-<div class="grid-skeleton panel-body" aria-hidden="true">{% for i in range(skeleton_rows) %}<div class="skeleton skeleton-row"></div>{% endfor %}</div></section>
+<div class="grid-skeleton panel-body" aria-hidden="true"><div class="data-grid"><table class="{{table_class}}"><tbody>
+{% for i in range(skeleton_rows) %}<tr>
+{% if multiselect %}<td class="selection-cell"><span class="skeleton-cell skeleton-check"></span></td>{% endif %}
+{% for column in columns %}<td data-column="{{column.key}}" data-label="{{column.label}}"><span class="skeleton-cell{% if column.key=='actions' %} skeleton-actions{% endif %}"></span></td>{% endfor %}
+</tr>{% endfor %}</tbody></table></div></div></section>
 {%- endmacro %}
 {% macro notice(text) -%}<aside class="notice">{{icon('info')}}<span>{{text}}</span></aside>{%- endmacro %}
 {% macro empty(text,span) -%}<tr><td colspan="{{span}}" class="empty">{{text}}</td></tr>{%- endmacro %}

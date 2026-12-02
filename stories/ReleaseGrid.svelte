@@ -2,6 +2,7 @@
   import type { ComponentProps } from 'svelte';
   import { tick } from 'svelte';
   import ReleasePlaceholder from './ReleasePlaceholder.svelte';
+  import Skeleton from '../src/components/Skeleton.svelte';
   import Button from '../src/components/Button.svelte';
   import DataGrid from '../src/components/DataGrid.svelte';
   import GridActionIcon from '../src/components/GridActionIcon.svelte';
@@ -98,6 +99,15 @@
     {#snippet noResults()}
       <ReleasePlaceholder filtered onaction={() => { query = ''; }} />
     {/snippet}
+    {#snippet loadingCell(column)}
+      {#if column.id === 'app'}
+        <div class="app-cell">
+          <Skeleton width="32px" height="32px" />
+          <div class="loading-record"><Skeleton width="75%" height="14px" /><Skeleton width="90%" height="11px" /></div>
+        </div>
+      {:else if column.id === 'status'}<Skeleton width="4.25rem" height="24px" radius="var(--radius-full)" />
+      {:else}<Skeleton width="70%" height="14px" />{/if}
+    {/snippet}
     {#snippet cell(row, column, defaultCell)}
       {#if column.id === 'app'}
         <div class="app-cell">
@@ -121,6 +131,7 @@
   .inventory { max-inline-size: 80rem; padding: 16px; background: var(--bg); color: var(--text); }
   h2 { margin-block: 0 12px; }
   .selected { color: var(--muted); font-size: .875rem; }
+  .loading-record { flex: 1; min-inline-size: 0; display: grid; gap: 5px; }
   .app-cell { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
   .embedded { max-inline-size: none; padding: 0; }
   .details:not(:empty) { margin-block-start: 16px; }

@@ -32,9 +32,10 @@
   }
   .art {
     position: relative;
-    min-height: 132px;
+    height: 132px;
     overflow: hidden;
   }
+  .art :global(.bc-skeleton) { position: absolute; inset: 0; }
   .meta {
     display: flex;
     flex-direction: column;
@@ -42,10 +43,10 @@
     padding: 14px 16px 16px;
   }
   .tile {
-    width: var(--tile-width);
-    flex: 0 0 var(--tile-width);
+    width: var(--tile-width, 220px);
+    flex: 0 0 var(--tile-width, 220px);
     min-height: 0;
   }
-  .tile .art { min-height: 124px; aspect-ratio: 16 / 10; }
+  .tile .art { height: auto; min-height: 124px; aspect-ratio: 16 / 10; }
   .tile .meta { padding: 10px 12px 14px; }
 </style>

@@ -58,6 +58,7 @@
     page?: number;
     toolbarActions?: ToolbarAction[];
     rowActions?: RowAction[];
+    loadingCell?: Snippet<[DataGridColumnDef]>;
     cell?: Snippet<[Row, DataGridColumnDef, Snippet]>;
     linkHref?: (row: Row) => string | undefined;
     linkColumnId?: string;
@@ -81,6 +82,7 @@
     headers,
     children,
     cell,
+    loadingCell,
     columns = [],
     rows = [],
     rowKey = "id",
@@ -283,20 +285,20 @@
                 role="cell"
               >
                 <span class="label">{col.header}</span>
-                <Skeleton
-                  width={col.align === "end" ? "3rem" : "70%"}
-                  height="14px"
-                />
+                {#if loadingCell}{@render loadingCell(col)}
+                {:else}<Skeleton width={col.align === "end" ? "3rem" : "70%"} height="14px" />{/if}
               </div>
             {/each}
             {#if rowActions.length}
               <div class="td actions" data-label={translate("Actions")} role="cell">
                 <span class="label">{translate("Actions")}</span>
-                <Skeleton
-                  width="4.5rem"
-                  height="28px"
-                  radius="var(--radius-full)"
-                />
+                {#if iconActions}
+                  <div class="action-row">
+                    {#each rowActions as action (action.id)}
+                      <Skeleton width="var(--bc-grid-action-size)" height="var(--bc-grid-action-size)" radius="var(--bc-control-radius)" />
+                    {/each}
+                  </div>
+                {:else}<Skeleton width="4.5rem" height="28px" />{/if}
               </div>
             {/if}
           </div>

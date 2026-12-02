@@ -1,4 +1,5 @@
 <script lang="ts">
+  import './states.css';
   type Props = {
     width?: string;
     height?: string;
@@ -18,28 +19,10 @@
 </script>
 
 <span
-  class="skeleton"
-  class:inline
+  class="bc-skeleton"
+  data-inline={inline || undefined}
   style:width={circle ? height : width}
   style:height
   style:border-radius={r}
   aria-hidden="true"
 ></span>
-
-<style>
-  .skeleton {
-    display: block;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--text) 5%, transparent) 0%,
-      color-mix(in srgb, var(--text) 10%, transparent) 40%,
-      color-mix(in srgb, var(--text) 5%, transparent) 80%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.8s ease-in-out infinite;
-  }
-  .inline {
-    display: inline-block;
-    vertical-align: middle;
-  }
-</style>

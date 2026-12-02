@@ -77,3 +77,5 @@ with localized feedback. Clipboard behavior and its manual fallback live in
 - Keep row commands in the shared icon action group with accessible labels. Show state such as the default tier in its own column.
 
 `DataGrid` reserves an aligned Actions track for all-icon action groups. Use the optional `empty` and `noResults` snippets for app-owned illustrations and recovery actions. Use `Button variant="ai"` with a visible task label and optional `GridActionIcon name="sparkles"` for assisted actions.
+
+Use DataGrid's optional `loadingCell` snippet to match custom cells. Use `EmptyState`'s `illustration` snippet with trusted decorative artwork. Skeleton shapes share theme tokens and respect reduced motion.
