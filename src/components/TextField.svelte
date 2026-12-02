@@ -1,26 +1,36 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements';
 
+  import { validate, type Validator } from './validators.ts';
+
   type Props = Omit<HTMLInputAttributes, 'value' | 'aria-invalid'> & {
     label: string;
     value?: HTMLInputAttributes['value'];
     help?: string;
     error?: string;
+    validators?: readonly Validator[];
   };
 
-  let { label, value = $bindable(''), help, error, id, 'aria-describedby': describedBy, ...attributes }: Props = $props();
+  let { label, value = $bindable(''), help, error, validators = [], id, onblur, oninvalid, 'aria-describedby': describedBy, ...attributes }: Props = $props();
   const generatedId = $props.id();
   const inputId = $derived(id ?? generatedId);
+  let input = $state<HTMLInputElement>();
+  let touched = $state(false);
+  const localError = $derived(attributes.disabled ? undefined : validate(String(value ?? ''), validators));
+  const displayedError = $derived(error ?? (touched ? localError : undefined));
+  $effect(() => { input?.setCustomValidity(localError ?? ''); });
   const description = $derived([
-    describedBy, help && inputId + '-help', error && inputId + '-error'
+    describedBy, help && inputId + '-help', displayedError && inputId + '-error'
   ].filter(Boolean).join(' ') || undefined);
 </script>
 
 <div class="field">
   <label for={inputId}>{label}</label>
-  <input {...attributes} id={inputId} aria-describedby={description} aria-invalid={error ? true : undefined} bind:value />
+  <input {...attributes} id={inputId} aria-describedby={description} aria-invalid={displayedError ? true : undefined} bind:this={input} bind:value
+    onblur={(event) => { touched = true; onblur?.(event); }}
+    oninvalid={(event) => { touched = true; oninvalid?.(event); }} />
   {#if help}<small id={inputId + '-help'}>{help}</small>{/if}
-  {#if error}<small class="error" id={inputId + '-error'}>{error}</small>{/if}
+  {#if displayedError}<small class="error" id={inputId + '-error'}>{displayedError}</small>{/if}
 </div>
 
 <style>

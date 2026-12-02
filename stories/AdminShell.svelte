@@ -9,7 +9,10 @@
   import NavItem from '../src/components/NavItem.svelte';
   import NavSection from '../src/components/NavSection.svelte';
   import NotificationPanel from '../src/components/NotificationPanel.svelte';
-  import PageHeader from '../src/components/PageHeader.svelte';
+  import ThemeProvider from '../src/components/ThemeProvider.svelte';
+  import PageLayout from '../src/components/PageLayout.svelte';
+  import FeatureTile from '../src/components/FeatureTile.svelte';
+  import Tabs from '../src/components/Tabs.svelte';
   import SearchField from '../src/components/SearchField.svelte';
   import Select from '../src/components/Select.svelte';
   import SideNav from '../src/components/SideNav.svelte';
@@ -19,7 +22,7 @@
 
   const worldMark = new URL('./AppWorldMark.svg', import.meta.url).href;
 
-  type View = 'Listings' | 'Batch upload' | 'Application settings';
+  type View = 'Dashboard' | 'Listings' | 'Batch upload' | 'Application settings';
   type GridMode = 'ready' | 'loading' | 'empty' | 'filtered';
   let { initialTheme = 'light', initialView = 'Batch upload', gridMode = 'ready' }: {
     initialTheme?: 'light' | 'dark';
@@ -42,7 +45,13 @@
   let result = $state('');
   let dragging = $state(false);
 
+  const palette = $derived(initialTheme === 'dark'
+    ? { canvas: '#141518', surface: '#141518', subtle: '#1c1d20', border: '#34363c', controlBorder: '#6a7580',
+        text: '#f0f1f3', muted: '#a2acbb', accent: '#f0f1f3', onAccent: '#181a1d', soft: '#2d3035', focus: '#aabfdb' }
+    : { canvas: '#fff', surface: '#fff', subtle: '#f7f7f8', border: '#e6e8eb', controlBorder: '#84909c',
+        text: '#171a20', muted: '#65768b', accent: '#16181a', onAccent: '#fff', soft: '#e9edef', focus: '#53698b' });
   const links = [
+    { label: 'Dashboard', icon: 'view' },
     { label: 'Listings', icon: 'view' },
     { label: 'Batch upload', icon: 'plus' },
     { label: 'Application settings', icon: 'edit' },
@@ -82,7 +91,8 @@
   }
 }} />
 
-<div bind:this={reference} class="reference" data-theme={initialTheme}>
+<div bind:this={reference} class="reference">
+<ThemeProvider mode={initialTheme} {palette}>
   <AdminWorkspace bind:this={workspace} enabled navigationLabel="App World administration"
     openLabel="Open navigation" closeLabel="Close navigation"
     sidebarLabels={{ expand: 'Expand navigation', collapse: 'Collapse navigation' }}>
@@ -125,8 +135,35 @@
     {/snippet}
     {#snippet children()}
       <main bind:this={content} tabindex="-1" id={id + '-workspace'}>
-        <PageHeader title={active} />
-        {#if active === 'Batch upload'}
+        <PageLayout title={active} kind={active === 'Dashboard' ? 'dashboard' : active === 'Listings' ? 'grid' : 'form'}
+          lead={active === 'Dashboard' ? 'Manage listings, package uploads, and application access.' : undefined}>
+        {#if active === 'Dashboard'}
+          <section aria-labelledby={id + '-features'}>
+            <h2 id={id + '-features'}>Catalog tools</h2>
+            <div class="bc-feature-tiles">
+              <FeatureTile title="Listings" description="Review and manage applications in the catalog." onclick={() => selectView('Listings')}>
+                {#snippet icon()}<GridActionIcon name="view" />{/snippet}
+              </FeatureTile>
+              <FeatureTile title="Batch upload" description="Review a queue of BAR packages." onclick={() => selectView('Batch upload')}>
+                {#snippet icon()}<GridActionIcon name="plus" />{/snippet}
+              </FeatureTile>
+              <FeatureTile title="Application settings" description="Manage application details and access." onclick={() => selectView('Application settings')}>
+                {#snippet icon()}<GridActionIcon name="edit" />{/snippet}
+              </FeatureTile>
+            </div>
+          </section>
+          <Tabs label="Catalog overview" tabs={[{ id: 'listings', label: 'Listings' }, { id: 'upload', label: 'Uploads' }]}>
+            {#snippet panel(tab)}
+              {#if tab === 'listings'}<ReleaseGrid theme={initialTheme} embedded onedit={(name) => {
+                applicationName = name ?? '';
+                selectView('Application settings');
+              }} />
+              {:else}<p>Review package files before submitting them for publication.</p>
+                <Button label="Open Batch upload" onclick={() => selectView('Batch upload')} />
+              {/if}
+            {/snippet}
+          </Tabs>
+        {:else if active === 'Batch upload'}
           <section class="task" aria-labelledby={id + '-upload'}>
             <h2 id={id + '-upload'}>Batch package upload</h2>
             <p class="muted">Select BAR packages and review the queue. Files stay in this preview.</p>
@@ -169,6 +206,7 @@
             {/key}
           {/if}
         {/if}
+        </PageLayout>
         <footer>
           <a href="https://bbid.blackcurrant.cloud/our-mission">Our mission</a>
           <a href="https://bbid.blackcurrant.cloud/disclaimer">Disclaimer</a>
@@ -176,52 +214,11 @@
       </main>
     {/snippet}
   </AdminWorkspace>
+</ThemeProvider>
 </div>
 
 <style>
-  /* App World's workspace palette, scoped to this reference. */
-  .reference {
-    --shell-header-height: 0px;
-    --bc-page-title-size: 24px;
-    --bc-canvas: #fff;
-    --bc-surface: #fff;
-    --bc-surface-subtle: #f7f7f8;
-    --bc-border: #e6e8eb;
-    --bc-control-border: #84909c;
-    --bc-text: #171a20;
-    --bc-muted: #65768b;
-    --bc-action: #16181a;
-    --bc-on-action: #fff;
-    --bc-accent-soft: #e9edef;
-    --bc-focus: #53698b;
-    --bg: var(--bc-canvas);
-    --bg-card: var(--bc-surface);
-    --bg-elev: var(--bc-surface-subtle);
-    --text: var(--bc-text);
-    --ink: var(--bc-text);
-    --muted: var(--bc-muted);
-    --line: var(--bc-border);
-    --fill: var(--bc-surface-subtle);
-    --soft: var(--bc-accent-soft);
-    --accent: var(--bc-action);
-    --on-accent: var(--bc-on-action);
-    --input-border: var(--bc-control-border);
-    color: var(--text);
-    background: var(--bg-card);
-  }
-  .reference[data-theme='dark'] {
-    --bc-canvas: #141518;
-    --bc-surface: #141518;
-    --bc-surface-subtle: #1c1d20;
-    --bc-border: #34363c;
-    --bc-control-border: #6a7580;
-    --bc-text: #f0f1f3;
-    --bc-muted: #a2acbb;
-    --bc-action: #f0f1f3;
-    --bc-on-action: #181a1d;
-    --bc-accent-soft: #2d3035;
-    --bc-focus: #aabfdb;
-  }
+  .reference { --shell-header-height: 0px; --bc-page-title-size: 24px; }
   .reference :global([data-bc-admin]) { --admin-rail-width: clamp(216px, 22vw, 296px); --admin-inset: clamp(18px, 3vw, 48px); --admin-rail-surface: var(--fill); }
   .reference :global(.bc-admin-main) { padding-block-start: 20px; }
   .reference :global(.bc-admin-desktop-nav) { margin: 8px; top: 8px; height: calc(100dvh - 16px); border-radius: 12px; border: 1px solid var(--line); }

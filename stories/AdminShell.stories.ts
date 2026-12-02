@@ -22,3 +22,6 @@ export const ListingsEmpty: Story = { args: { initialView: 'Listings', gridMode:
 export const ListingsNoMatches: Story = { args: { initialView: 'Listings', gridMode: 'filtered' } };
 export const SettingsForm: Story = { args: { initialView: 'Application settings' } };
 export const SettingsFormDark: Story = { args: { initialView: 'Application settings', initialTheme: 'dark' } };
+
+export const Dashboard: Story = { args: { initialView: 'Dashboard' } };
+export const DashboardDark: Story = { args: { initialView: 'Dashboard', initialTheme: 'dark' } };

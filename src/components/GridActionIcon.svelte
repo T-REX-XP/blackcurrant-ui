@@ -19,10 +19,10 @@
     comment: "M4 4h16v12h-9l-5 4v-4H4zM8 9h8m-8 3h5",
     revoke: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM6 6l12 12",
   };
-  let { name }: { name: keyof typeof paths } = $props();
+  let { name, size = 16 }: { name: keyof typeof paths; size?: 16 | 20 | 24 | 32 } = $props();
 </script>
 
-<svg class="bc-grid-action-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+<svg class="bc-grid-action-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d={paths[name]} />
 </svg>

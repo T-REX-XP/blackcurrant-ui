@@ -37,3 +37,11 @@ Use synthetic rows and local file names in examples. Upload adapters, API calls,
 Use the [Listings reference](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--listings) for toolbars, search, paging, selectable rows, image fallbacks, loading and illustrated empty states. Use icon-only row actions with accessible labels. The shared grid reserves the final track for them and aligns the group with the Actions header. Narrow layouts label each row field and keep the action group together when it fits.
 
 Use [Application settings](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--settings-form) for sectioned editors and a separate form action bar. The AI button uses `Button variant="ai"` with the `sparkles` icon and a visible task label. The fixture applies a local sample suggestion. The application owns the AI request and review flow.
+
+### Dashboard and design foundations
+
+Use [Dashboard](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--dashboard) for an illustrated header, task tiles, and tabbed detail. Use `PageLayout` with `dashboard`, `grid`, or `form` to compose each page inside the workspace. Each tile has a single destination or action.
+
+Use [Theme, type and icons](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/foundations-theme-type-and-icons--light) to see a light and dark palette applied through `ThemeProvider`. Put the provider at the workspace root. Set semantic colors and the font there. Use the display, title, subtitle, body, and caption classes independently of heading semantics. Use shared icons at 16 px for dense controls and 20 or 24 px when the layout needs more emphasis. Label the enclosing button.
+
+Use shared validators with `TextField` or call `validate` before submitting application-specific controls. Errors appear after blur or a failed submission. Keep server authorization and validation in place. Use `InfoHint` for supplementary detail. Use `Tabs` for panels within a page and links for routes.

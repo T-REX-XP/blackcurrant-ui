@@ -75,7 +75,7 @@
   ];
 </script>
 
-<section class="inventory" class:embedded data-theme={theme} aria-label="App World releases">
+<section class="inventory" class:embedded data-theme={embedded ? undefined : theme} aria-label="App World releases">
   {#if !embedded}<h2>App World releases</h2>{/if}
   <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
     oninput={(value) => { query = value; }} disabled={mode === 'loading'}>

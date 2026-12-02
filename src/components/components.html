@@ -182,3 +182,11 @@
 <button type="button" class="secondary" data-confirm-copy data-copied="{{copied}}" data-copy-fallback="{{fallback}}" hidden>{{icon('copy')}}<span>{{label}}</span></button>
 <span role="status" data-confirm-copy-status></span>
 {%- endmacro %}
+
+{% macro page_poster(title,lead) -%}
+<header class="bc-page-poster"><div class="bc-page-header"><div class="bc-page-copy"><h1>{{title}}</h1><p class="bc-page-lead">{{lead}}</p></div></div></header>
+{%- endmacro %}
+
+{% macro feature_tile(title,description,href) -%}
+<a class="bc-feature-tile" href="{{href}}"><span><strong>{{title}}</strong><span class="bc-tile-description">{{description}}</span></span></a>
+{%- endmacro %}

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import InfoHint from '../src/components/InfoHint.svelte';
+  import { required, minLength, httpsUrl } from '../src/components/validators.ts';
   import GridActionIcon from '../src/components/GridActionIcon.svelte';
   import Button from '../src/components/Button.svelte';
   import TextField from '../src/components/TextField.svelte';
@@ -44,10 +46,11 @@
 <form class:embedded onsubmit={save}>
   <fieldset>
     <legend>Application details</legend>
-  <TextField name="name" label="Application name" placeholder="Weather Desk" required maxlength={80} bind:value={name} disabled={readOnly} />
-  <TextField name="callback" label="HTTPS callback URL" type="url" required bind:value={callback}
+  <TextField name="name" label="Application name" placeholder="Weather Desk" required validators={[required("Enter an application name."), minLength(3, "Use at least three characters.")]} maxlength={80} bind:value={name} disabled={readOnly} />
+  <TextField name="callback" label="HTTPS callback URL" type="url" required validators={[required("Enter a callback URL."), httpsUrl("Use an HTTPS callback URL.")]} bind:value={callback}
     placeholder="https://example.test/auth/callback" help="Enter an exact callback URL."
     error={mode === 'invalid' ? 'This callback is already registered.' : undefined} disabled={readOnly} />
+  <InfoHint label="About callback URLs">The callback URL must match the application's registered redirect exactly.</InfoHint>
   <div class="field">
     <label for={formId + '-account-type'}>Account type</label>
     <Select id={formId + '-account-type'} name="type" ariaLabel="Account type" options={matchingTypes}
