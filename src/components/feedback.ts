@@ -3,6 +3,9 @@ export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 export type ToastMessage = {
   id: string;
   message: string;
+  title?: string;
+  progress?: { label: string; value?: number };
+  action?: { label: string; onaction: () => void };
   variant?: ToastVariant;
   dismissing?: boolean;
 };

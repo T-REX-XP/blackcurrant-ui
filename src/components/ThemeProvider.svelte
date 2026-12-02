@@ -13,6 +13,7 @@
   style:--bg-card={palette.surface}
   style:--bg-elev={palette.subtle}
   style:--fill={palette.subtle}
+  style:--fill-strong={palette.soft ?? palette.subtle}
   style:--text={palette.text}
   style:--ink={palette.text}
   style:--muted={palette.muted}
@@ -31,8 +32,11 @@
   style:--bc-action={palette.accent}
   style:--bc-on-action={palette.onAccent}
   style:--danger={palette.danger}
+  style:--danger-muted={palette.danger ? `color-mix(in srgb, ${palette.danger} 12%, var(--bg-card))` : undefined}
   style:--ok={palette.success}
+  style:--ok-muted={palette.success ? `color-mix(in srgb, ${palette.success} 12%, var(--bg-card))` : undefined}
   style:--warning={palette.warning}
+  style:--warning-muted={palette.warning ? `color-mix(in srgb, ${palette.warning} 12%, var(--bg-card))` : undefined}
   style:--font={font}>
   {@render children()}
 </div>

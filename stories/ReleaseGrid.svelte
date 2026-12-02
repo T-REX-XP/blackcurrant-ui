@@ -80,13 +80,13 @@
   {#if !embedded}<h2>App World releases</h2>{/if}
   <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
     oninput={(value) => { query = value; }} disabled={mode === 'loading'}>
-    <Button label={embedded ? "Register application" : "Create release"} variant="primary" onclick={() => { if (onedit) onedit(); else message = 'Create release selected'; }}>
+    <Button iconOnly label={embedded ? "Register application" : "Create release"} variant="primary" onclick={() => { if (onedit) onedit(); else message = 'Create release selected'; }}>
       {#snippet icon()}<GridActionIcon name="plus" />{/snippet}
     </Button>
-    <Button aria-label="Refresh releases" title="Refresh releases" onclick={() => { message = 'Release list refreshed'; }}>
+    <Button iconOnly aria-label="Refresh releases" title="Refresh releases" onclick={() => { message = 'Release list refreshed'; }}>
       {#snippet icon()}<GridActionIcon name="refresh" />{/snippet}
     </Button>
-    <span class="selected" aria-live="polite">{selectedIds.size} selected</span>
+    {#if selectedIds.size}<span class="selected" aria-live="polite">{selectedIds.size} selected</span>{/if}
   </GridToolbar>
   <DataGrid {columns} {rows} {rowActions} pageSize={4} {filter}
     filterEnabled={false} selectable {selectedIds} loading={mode === 'loading'}

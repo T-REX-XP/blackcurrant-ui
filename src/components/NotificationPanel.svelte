@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick, type Snippet } from 'svelte';
+  import CounterBadge from './CounterBadge.svelte';
   import Button from './Button.svelte';
   import Skeleton from './Skeleton.svelte';
   import type { NotificationItem } from './feedback.ts';
@@ -87,7 +88,7 @@
   >
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={bellPath} /></svg>
     {#if count > 0}
-      <span class="counter" aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span class="counter"><CounterBadge {count} /></span>
     {/if}
   </button>
   {#if open}
@@ -170,16 +171,10 @@
   }
   .counter {
     position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-    padding: 2px 4px;
-    border: 2px solid var(--bg);
+    inset-block-start: -2px;
+    inset-inline-end: -2px;
+    border: 2px solid var(--bg-card);
     border-radius: var(--radius-full);
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: .625rem;
-    font-weight: 700;
-    line-height: 1.2;
   }
   .panel {
     position: absolute;

@@ -13,3 +13,7 @@ For workspace grids and forms, use the Listings and Application settings referen
 Use ThemeProvider and semantic tokens for workspace palettes. Use PageLayout for dashboard, grid and form composition. Include shared iconography and type styles in references. Verify keyboard tabs, contextual help, and invalid form submission.
 
 For placeholder work, verify matching loaded and skeleton geometry, reduced motion, and separate empty, filtered, and failed states in Storybook. Keep illustration content app-owned.
+
+For compact controls, use labeled icon buttons in grid toolbars, shared callouts for help, and icon plus text for validation. Build cards and badges from the shared components and verify the provider palette at phone and desktop widths.
+
+Use the shared Carousel, Avatar, MessageBar, and Toast components. Verify keyboard slide navigation, presence labels, persistent message actions, and mobile toast dismissals.

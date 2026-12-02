@@ -35,7 +35,7 @@
 
 <style>
   .password-control{display:block;position:relative;width:100%;min-width:0}
-  input{appearance:none;display:block;width:100%;box-sizing:border-box;min-height:var(--touch,44px);border:0;border-radius:var(--radius-lg,8px);background:var(--fill);color:var(--text);font:inherit;font-size:16px;padding-block:12px;padding-inline:14px 52px;margin:0}
+  input{appearance:none;display:block;width:100%;box-sizing:border-box;min-height:var(--touch,44px);border:1px solid var(--input-border,var(--line));border-radius:var(--bc-control-radius);background:var(--input-bg);color:var(--text);font:inherit;font-size:16px;padding-block:12px;padding-inline:14px 52px;margin:0}
   button{position:absolute;inset-block:0;inset-inline-end:0;display:grid;place-items:center;width:48px;min-height:44px;border:0;border-radius:var(--radius-lg,8px);background:transparent;color:var(--muted);margin:0;padding:10px;cursor:pointer}
   button:hover{background:var(--fill-strong);color:var(--accent)}
   input:focus-visible,button:focus-visible{outline:3px solid var(--bc-focus,var(--accent));outline-offset:2px}

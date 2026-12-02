@@ -1,0 +1,16 @@
+.bc-counter-badge, .bc-presence-badge {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  box-sizing: border-box; border-radius: var(--radius-full);
+  min-inline-size: 20px; block-size: 20px; vertical-align: middle;
+}
+.bc-counter-badge {
+  padding-inline: 5px; background: var(--accent); color: var(--on-accent);
+  font: 650 11px/1 var(--font); font-variant-numeric: tabular-nums;
+}
+.bc-counter-badge[data-tone="neutral"], .bc-presence-badge:is([data-status="offline"],[data-status="unknown"]) {
+  background: var(--fill-strong); color: var(--text);
+}
+.bc-counter-badge[data-tone="danger"] { background: var(--danger); color: var(--on-danger); }
+.bc-presence-badge[data-status="available"] { background: var(--ok-muted); color: var(--ok); }
+.bc-presence-badge[data-status="away"] { background: var(--warning-muted); color: var(--warning); }
+.bc-presence-badge[data-status="busy"] { background: var(--danger-muted); color: var(--danger); }

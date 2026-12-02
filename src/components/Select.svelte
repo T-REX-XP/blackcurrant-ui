@@ -424,7 +424,7 @@
     width: 100%;
     min-height: var(--touch);
     padding: 0 36px 0 14px;
-    border: 1px solid transparent;
+    border: 1px solid var(--input-border, var(--line));
     border-radius: var(--radius-lg);
     background: var(--input-bg);
     color: var(--text);
@@ -446,7 +446,7 @@
   }
   .trigger:focus-visible {
     outline: none;
-    border-color: var(--input-focus-border);
+    border-color: var(--bc-focus);
     box-shadow: 0 0 0 3px var(--input-focus-glow);
   }
   .open .trigger {

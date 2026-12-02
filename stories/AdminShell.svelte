@@ -232,6 +232,7 @@
   .navigator { padding-block: 2px; }
   .account { margin-block-start: auto; }
   .account :global(details) { max-inline-size: 100%; }
+  @media (max-width: 760px) { .reference :global(.bc-admin-workspace-toolbar .portal-breadcrumb) { display: none; } }
   .utilities { margin-inline-start: auto; }
   .task { padding: clamp(12px, 2vw, 24px); }
   h2 { margin: 0 0 8px; font-size: 18px; }

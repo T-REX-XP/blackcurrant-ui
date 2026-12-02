@@ -21,7 +21,7 @@
 </script>
 
 <div class="grid-toolbar" inert={disabled}>
-  {@render children?.()}
+  {#if children}<div class="commands">{@render children()}</div>{/if}
   {#if search}
     <div class="search">
       <SearchField {value} {placeholder} {translate} oninput={change} bind:inputEl />
@@ -38,6 +38,7 @@
     padding: 8px var(--bc-grid-cell-x, 12px);
     border-block: 1px solid var(--line);
   }
+  .commands { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .search {
     flex: 1 1 16rem;
     min-width: 0;
@@ -46,6 +47,6 @@
   }
   @media (max-width: 600px) {
     .grid-toolbar { padding-inline: 0; }
-    .search { flex-basis: 100%; max-width: none; }
+    .search { flex-basis: 8rem; max-width: none; }
   }
 </style>

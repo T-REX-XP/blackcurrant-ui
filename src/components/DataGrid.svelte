@@ -274,13 +274,14 @@
         </div>
         {#each Array(skeletonRows) as _, i (i)}
           <div class="row" role="row">
-            {#if selectable}<div class="td" role="cell">
+            {#if selectable}<div class="td selection-cell" role="cell">
                 <Skeleton width="17px" height="17px" />
               </div>{/if}
             {#each columns as col (col.id)}
               <div
                 class="td"
                 class:end={col.align === "end"}
+                class:primary-cell={col.id === linkCol}
                 data-label={col.header}
                 role="cell"
               >
@@ -378,6 +379,7 @@
               <div
                 class="td"
                 class:end={col.align === "end"}
+                class:primary-cell={col.id === linkCol}
                 data-label={col.header}
                 role="cell"
               >
@@ -442,14 +444,15 @@
       </div>
 
       {#if pagingEnabled && pipeline.pageCount > 1}
-        <div class="pager">
+        <nav class="pager" aria-label={translate("Pagination")}>
           <button
             type="button"
             class="page-btn"
+            aria-label={translate("Previous")} title={translate("Previous")}
             disabled={pipeline.page <= 1}
             onclick={() => setPage(pipeline.page - 1)}
           >
-            {translate("Previous")}
+            <GridActionIcon name="previous" />
           </button>
           <span class="page-meta"
             >{translate("Page")} {pipeline.page} {translate("of")} {pipeline.pageCount}</span
@@ -457,12 +460,13 @@
           <button
             type="button"
             class="page-btn"
+            aria-label={translate("Next")} title={translate("Next")}
             disabled={pipeline.page >= pipeline.pageCount}
             onclick={() => setPage(pipeline.page + 1)}
           >
-            {translate("Next")}
+            <GridActionIcon name="open" />
           </button>
-        </div>
+        </nav>
       {/if}
     {/if}
   {/if}

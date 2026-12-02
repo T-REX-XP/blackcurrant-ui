@@ -14,3 +14,7 @@ For record workflows, compose the workspace Listings grid and Application settin
 Use ThemeProvider for palette and typography, PageLayout for page structure, and FeatureTile for a dashboard task. Use dedicated Tabs for same-page panels. Supplement form inputs with InfoHint and validate at the control and submit boundaries. Verify keyboard, light/dark, and narrow layouts.
 
 Use the shared Skeleton primitive for pending layouts, EmptyState for empty or failed views, and RecordImage for artwork fallbacks. Match the loaded layout and verify reduced motion. Provide one loading announcement per region.
+
+Use the compact grid toolbar, InfoHint callout, and validation indicator patterns. Use Card for preview/header/body/footer composition, CounterBadge for counts, and PresenceBadge for availability. Keep control colors on semantic theme tokens.
+
+Use the shared Carousel, Avatar, MessageBar, and Toast components. Verify keyboard slide navigation, presence labels, persistent message actions, and mobile toast dismissals.

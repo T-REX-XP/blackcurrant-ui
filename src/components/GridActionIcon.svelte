@@ -1,6 +1,9 @@
 <script lang="ts">
   const paths = {
     sparkles: "M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2ZM20 16v6m-3-3h6",
+    previous: "M19 12H5m7-7-7 7 7 7",
+    alert: "M12 8v5m0 3h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+    info: "M12 11v6m0-10v1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
     edit: "m15 4 5 5M4 20l5-1L21 7l-5-5L4 14z",
     open: "M5 12h14m-5-5 5 5-5 5",
     external: "M13 4h7v7m0-7-9 9m7 0v7H4V6h7",

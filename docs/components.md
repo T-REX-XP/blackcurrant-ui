@@ -51,3 +51,13 @@ Use shared validators with `TextField` or call `validate` before submitting appl
 Render skeletons only while content is pending. Mirror the loaded layout with the same grid tracks, image dimensions, field groups and action sizes. Use one accessible loading announcement for the region and hide decorative shapes from assistive technology. Shared skeletons honor reduced-motion preferences.
 
 Use `DataGrid.loadingCell` for custom cell geometry. Use `EmptyState` with an app-owned illustration and recovery action for an empty page or filtered result. Show a distinct error message and retry action when a request fails. Show an initial for missing record images and a plain dash for an absent inline value. Static controls inherit these states from their parent view rather than introducing their own skeletons.
+
+### Compact controls, cards, and badges
+
+Use labeled icon buttons for grid toolbar and pagination commands. Use `Button iconOnly` with a shared icon and a meaningful label. On phone widths, the grid groups secondary fields under the record title, keeps row commands in an action strip, and displays paging on one line. The info trigger opens an anchored callout with Escape and outside-click dismissal. Validation pairs a semantic alert icon with the existing error text.
+
+Use `Card` for one item or task with optional preview, header, body, and footer. Use embedded controls for card actions, and the loading option to mirror its sections while data is pending. Use `CounterBadge` for numeric counts and `PresenceBadge` for named availability states. Provide accessible labels for standalone badges. See the [cards and badges reference](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/patterns-cards-and-badges--desktop).
+
+Use the provider's semantic surface, border, accent, focus, danger, success, and warning values for control styling. Check narrow widths, light and dark mode, keyboard navigation, and reduced motion.
+
+Use `Carousel` for user-controlled browsing with next, previous, and direct slide selection. Use `Avatar` for identity artwork with a fallback and optional presence indicator. Use `MessageBar` for persistent contextual messages and `Toast` for transient feedback with optional title, action, and progress. Toast dismissal stays with the app or stack owner. See the [interactive feedback example](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/patterns-carousel-and-feedback--message-bar-and-toasts).

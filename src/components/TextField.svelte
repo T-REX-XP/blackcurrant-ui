@@ -1,4 +1,5 @@
 <script lang="ts">
+  import GridActionIcon from './GridActionIcon.svelte';
   import type { HTMLInputAttributes } from 'svelte/elements';
 
   import { validate, type Validator } from './validators.ts';
@@ -30,7 +31,7 @@
     onblur={(event) => { touched = true; onblur?.(event); }}
     oninvalid={(event) => { touched = true; oninvalid?.(event); }} />
   {#if help}<small id={inputId + '-help'}>{help}</small>{/if}
-  {#if displayedError}<small class="error" id={inputId + '-error'}>{displayedError}</small>{/if}
+  {#if displayedError}<small class="error" id={inputId + '-error'}><GridActionIcon name="alert" /><span>{displayedError}</span></small>{/if}
 </div>
 
 <style>
@@ -45,5 +46,6 @@
   input:disabled { opacity: .6; cursor: not-allowed; }
   input[aria-invalid='true'] { border-color: var(--danger); }
   small { color: var(--muted); }
-  .error { color: var(--danger); }
+  .error { display: flex; align-items: flex-start; gap: 6px; color: var(--danger); }
+  .error :global(svg) { flex: none; }
 </style>

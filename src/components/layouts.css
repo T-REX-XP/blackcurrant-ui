@@ -31,13 +31,23 @@
   border-radius: 8px; background: var(--soft); color: var(--accent);
 }
 .bc-tile-description { display: block; margin-block-start: 4px; color: var(--muted); font-size: .875rem; }
-.bc-info-hint { display: inline-block; vertical-align: middle; }
+.bc-info-hint { position: relative; display: block; min-inline-size: 0; }
 .bc-info-hint summary {
   display: inline-grid; list-style: none; place-items: center; min-inline-size: 32px; min-block-size: 32px;
   border-radius: 8px; color: var(--muted); cursor: pointer;
 }
 .bc-info-hint summary::-webkit-details-marker { display: none; }
-.bc-hint-body { padding: 8px 12px; max-inline-size: 44ch; color: var(--muted); background: var(--fill); border-radius: 8px; }
+.bc-hint-body {
+  position: relative; inline-size: fit-content; max-inline-size: min(44ch, 100%);
+  box-sizing: border-box; margin-block-start: 5px; padding: 10px 12px;
+  color: var(--text); background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: var(--bc-control-radius); box-shadow: var(--shadow-sm);
+}
+.bc-hint-body::before {
+  content: ""; position: absolute; inset-block-start: -5px; inset-inline-start: 11px;
+  inline-size: 8px; block-size: 8px; transform: rotate(45deg); background: var(--bg-card);
+  border-inline-start: 1px solid var(--line); border-block-start: 1px solid var(--line);
+}
 .bc-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 3px; border-block-end: 1px solid var(--line); }
 .bc-tabs button {
   flex: none; min-block-size: var(--touch, 40px); border: 0; border-radius: 8px;
@@ -54,3 +64,8 @@
 .bc-type-subtitle { font: var(--bc-type-subtitle, 650 18px/24px) var(--font); }
 .bc-type-body { font: var(--bc-type-body, 400 14px/20px) var(--font); }
 .bc-type-caption { font: var(--bc-type-caption, 400 12px/16px) var(--font); color: var(--muted); }
+
+@media (max-width: 760px) {
+  .bc-info-hint summary { min-inline-size: 44px; min-block-size: 44px; }
+  .bc-hint-body::before { inset-inline-start: 17px; }
+}
