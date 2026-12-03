@@ -14,6 +14,7 @@
     check: "m5 12 4 4 10-10",
     close: "m6 6 12 12M6 18 18 6",
     refresh: "M20 3v5h-5M4 21v-5h5M4 11a8 8 0 0 1 14-5l2 2M20 13a8 8 0 0 1-14 5l-2-2",
+    upload: "M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4",
     plus: "M12 5v14M5 12h14",
     filter: "M3 5h18l-7 8v5l-4 2v-7L3 5Z",
     read: "m3 10 9-6 9 6v10H3V10Zm0 0 9 6 9-6",

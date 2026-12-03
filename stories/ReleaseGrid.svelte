@@ -3,6 +3,9 @@
   import { tick } from 'svelte';
   import ReleasePlaceholder from './ReleasePlaceholder.svelte';
   import Skeleton from '../src/components/Skeleton.svelte';
+  import Card from '../src/components/Card.svelte';
+  import EmptyState from '../src/components/EmptyState.svelte';
+  import Select from '../src/components/Select.svelte';
   import Button from '../src/components/Button.svelte';
   import DataGrid from '../src/components/DataGrid.svelte';
   import GridActionIcon from '../src/components/GridActionIcon.svelte';
@@ -12,11 +15,12 @@
   import StatusBadge from '../src/components/StatusBadge.svelte';
   import type { DataGridColumnDef } from '../src/components/data-grid.ts';
 
-  let { mode = 'ready', theme = 'light', language = 'en', embedded = false, onedit }: {
-    mode?: 'ready' | 'loading' | 'empty' | 'filtered';
+  let { mode = 'ready', theme = 'light', language = 'en', embedded = false, presentations = false, onedit }: {
+    mode?: 'ready' | 'loading' | 'empty' | 'filtered' | 'failed';
     theme?: 'light' | 'dark';
     language?: 'en' | 'es';
     embedded?: boolean;
+    presentations?: boolean;
     onedit?: (name?: string) => void;
   } = $props();
 
@@ -33,6 +37,10 @@
   ];
   const id = $props.id();
   const detailsId = id + '-release-details';
+  let presentation = $state<'table' | 'list' | 'tiles'>('tiles');
+  let retried = $state(false);
+  const failed = $derived(mode === 'failed' && !retried);
+  const views = [{ value: 'tiles', label: 'Tiles' }, { value: 'list', label: 'List' }, { value: 'table', label: 'Table' }];
   let query = $state<string | undefined>(undefined);
   let selectedIds = $state(new Set<string>());
   let message = $state('');
@@ -76,9 +84,24 @@
   ];
 </script>
 
+{#snippet loadFailed()}
+  <EmptyState title="Could not load releases" body="Try loading the collection again.">
+    {#snippet illustration()}
+      <svg viewBox="0 0 160 100" fill="none" stroke-width="2" aria-hidden="true">
+        <path d="M22 80h116" stroke="var(--placeholder-soft)" />
+        <rect x="36" y="21" width="72" height="58" rx="8" fill="var(--placeholder-surface)" stroke="var(--placeholder-ink)" />
+        <path d="M45 33h53M45 44h30M45 56h23" stroke="var(--placeholder-soft)" stroke-linecap="round" />
+        <circle cx="109" cy="63" r="20" fill="var(--placeholder-soft)" stroke="var(--placeholder-accent)" />
+        <path d="M109 51v13m0 7v2" stroke="var(--placeholder-accent)" stroke-linecap="round" />
+      </svg>
+    {/snippet}
+    <Button label="Retry" onclick={() => retried = true} />
+  </EmptyState>
+{/snippet}
+
 <section class="inventory" class:embedded data-theme={embedded ? undefined : theme} aria-label="App World releases">
   {#if !embedded}<h2>App World releases</h2>{/if}
-  <GridToolbar value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
+  <GridToolbar flush={presentations} value={filter} placeholder={translateToolbar('Search releases')} translate={translateToolbar}
     oninput={(value) => { query = value; }} disabled={mode === 'loading'}>
     <Button iconOnly label={embedded ? "Register application" : "Create release"} variant="primary" onclick={() => { if (onedit) onedit(); else message = 'Create release selected'; }}>
       {#snippet icon()}<GridActionIcon name="plus" />{/snippet}
@@ -86,13 +109,29 @@
     <Button iconOnly aria-label="Refresh releases" title="Refresh releases" onclick={() => { message = 'Release list refreshed'; }}>
       {#snippet icon()}<GridActionIcon name="refresh" />{/snippet}
     </Button>
+    {#if presentations}
+      <Select fit ariaLabel="View" value={presentation} options={views} onchange={(view) => presentation = view as typeof presentation} />
+    {/if}
     {#if selectedIds.size}<span class="selected" aria-live="polite">{selectedIds.size} selected</span>{/if}
   </GridToolbar>
   <DataGrid {columns} {rows} {rowActions} pageSize={4} {filter}
+    presentation={presentations ? presentation : 'table'} failure={failed ? loadFailed : undefined}
     filterEnabled={false} selectable {selectedIds} loading={mode === 'loading'}
     emptyTitle="No releases yet" emptyBody="Create a release to get started."
     noResultsTitle="No releases match"
     onselectrow={(id, checked) => select([id], checked)} onselectpage={select}>
+    {#snippet record(row, selection)}
+      <Card label={String(row.name)}>
+        {#snippet header()}
+          <div class="app-cell">
+            <RecordImage name={String(row.name)} src={String(row.icon ?? '')} size={40} />
+            <RecordLink name={String(row.name)} subtitle={String(row.identity)} href={'#' + row.id} />
+            {@render selection()}
+          </div>
+        {/snippet}
+        <StatusBadge label={String(row.status)} tone={row.status === 'Published' ? 'success' : 'neutral'} />
+      </Card>
+    {/snippet}
     {#snippet empty()}
       <ReleasePlaceholder filtered={false} onaction={() => { if (onedit) onedit(); else message = 'Register application selected'; }} />
     {/snippet}

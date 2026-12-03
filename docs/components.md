@@ -79,6 +79,12 @@ Use the provider's semantic surface, border, accent, focus, danger, success, and
 
 Use `Carousel` for user-controlled browsing with next, previous, and direct slide selection. Use `Avatar` for identity artwork with a fallback and optional presence indicator. Use `MessageBar` for persistent contextual messages and `Toast` for transient feedback with optional title, action, and progress. Toast dismissal stays with the app or stack owner. See the [interactive feedback example](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/patterns-carousel-and-feedback--message-bar-and-toasts).
 
-### Control behavior
+### Inventory pages
+
+Use `PageLayout kind="grid"` for a collection workspace. Keep links to related destinations in the shell and totals in a short summary above the collection. Use `GridToolbar` once. Order the labeled primary action, compact command buttons, status and view controls before the right-aligned search field. Use the toolbar's details slot for disclosed filters and its context slot for selection actions. Compact layouts wrap the command group before search. Use fit sizing on shared Select controls to keep short choices compact.
+
+Use DataGrid for Table, List, or Tiles. Supply record snippets for list and tile modes and place the supplied selection control next to the record identity. Compose records from Card, RecordImage, RecordLink, and StatusBadge. Show each piece of metadata once, and use existing icon actions with accessible names. Use the grid's optional group function for a categorized view of the current page. DataGrid owns the footer and previous/next controls across modes. Servers can supply the current window and filtered total to the grid. Table stays the default for existing callers.
+
+## Control behavior
 
 Apply the [shared control checklist](https://t-rex-xp.github.io/blackcurrant-ui/?path=/docs/guide-control-behavior--docs) to every component and Storybook example. Verify labels, immediate feedback, field errors and recovery, keyboard interactions, cues beyond color, and consistent formats and units. Review native controls with the same checklist as custom compositions.

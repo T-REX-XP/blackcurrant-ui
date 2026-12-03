@@ -22,8 +22,13 @@
     size?: "sm" | "md";
     type?: "button" | "submit";
     href?: string;
+    target?: "_blank" | "_self";
+    rel?: string;
     onclick?: (e: MouseEvent) => void;
     "aria-label"?: string;
+    "aria-expanded"?: boolean;
+    "aria-pressed"?: boolean;
+    "aria-controls"?: string;
     "aria-disabled"?: boolean;
     title?: string;
     id?: string;

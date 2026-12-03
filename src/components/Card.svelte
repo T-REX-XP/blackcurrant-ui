@@ -4,7 +4,7 @@
   import './card.css';
 
   let { label, orientation = 'vertical', header, preview, children, footer,
-    loading = false, loadingLabel = 'Loading', loadingContent }: {
+    loading = false, loadingLabel = 'Loading', announceLoading = true, loadingContent }: {
     label: string;
     orientation?: 'vertical' | 'horizontal';
     header?: Snippet;
@@ -13,13 +13,14 @@
     footer?: Snippet;
     loading?: boolean;
     loadingLabel?: string;
+    announceLoading?: boolean;
     loadingContent?: Snippet;
   } = $props();
 </script>
 
 <article class="bc-card" data-orientation={orientation} aria-label={label}>
   {#if loading}
-    <span class="bc-card-status" role="status">{loadingLabel}</span>
+    {#if announceLoading}<span class="bc-card-status" role="status">{loadingLabel}</span>{/if}
     {#if loadingContent}{@render loadingContent()}
     {:else}
       {#if preview}<div class="bc-card-preview"><Skeleton height="100%" /></div>{/if}

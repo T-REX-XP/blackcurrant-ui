@@ -4,6 +4,7 @@
   import NewTabIcon from "./NewTabIcon.svelte";
   import EmptyState from "./EmptyState.svelte";
   import SearchField from "./SearchField.svelte";
+  import Card from "./Card.svelte";
   import Skeleton from "./Skeleton.svelte";
   import {
     runDataGridPipeline,
@@ -56,6 +57,13 @@
     /** Disable local row sorting when a server owns the order; headers still emit changes. */
     sortingEnabled?: boolean;
     page?: number;
+    /** Filtered count when rows is already a server-paged window. */
+    externalTotal?: number;
+    pagingDisabled?: boolean;
+    presentation?: "table" | "list" | "tiles";
+    record?: Snippet<[Row, Snippet]>;
+    groupBy?: (row: Row) => string;
+    failure?: Snippet;
     toolbarActions?: ToolbarAction[];
     rowActions?: RowAction[];
     loadingCell?: Snippet<[DataGridColumnDef]>;
@@ -100,6 +108,12 @@
     sort: sortProp,
     sortingEnabled = true,
     page: pageProp,
+    externalTotal,
+    pagingDisabled = false,
+    presentation = "table",
+    record,
+    groupBy,
+    failure,
     toolbarActions = [],
     rowActions = [],
     linkHref,
@@ -132,7 +146,7 @@
   const pageValue = $derived(pageControlled ? (pageProp ?? 1) : localPage);
 
   const pipeline = $derived(
-    runDataGridPipeline({
+    externalTotal === undefined ? runDataGridPipeline({
       rows,
       columns,
       filter: filterValue,
@@ -140,7 +154,13 @@
       page: pageValue,
       pageSize,
       pagingEnabled,
-    }),
+    }) : {
+      rows,
+      filteredCount: externalTotal,
+      page: pageValue,
+      pageSize,
+      pageCount: pagingEnabled && pageSize > 0 ? Math.max(1, Math.ceil(externalTotal / pageSize)) : 1,
+    },
   );
 
   function setFilter(value: string) {
@@ -184,6 +204,18 @@
     `${selectable ? "var(--touch) " : ""}${columns.length ? `repeat(${columns.length}, minmax(0, 1fr))` : ""}${actionsTrack}`,
   );
   const skeletonRows = $derived(Math.min(pageSize, 6));
+  const isCollection = $derived(presentation !== "table" && !!record);
+  const groups = $derived.by(() => {
+    if (!groupBy) return [];
+    const items = new Map<string, Row[]>();
+    for (const row of pipeline.rows) {
+      const label = groupBy(row);
+      const group = items.get(label);
+      if (group) group.push(row);
+      else items.set(label, [row]);
+    }
+    return [...items].sort(([first], [second]) => first.localeCompare(second));
+  });
   const pageIds = $derived(pipeline.rows.map(rowId));
   const pageSelectedCount = $derived(
     pageIds.filter((id) => selectedIds.has(id)).length,
@@ -192,6 +224,23 @@
     pageIds.length > 0 && pageSelectedCount === pageIds.length,
   );
 </script>
+
+{#snippet collectionRows(records: Row[])}
+  <ul class="collection" class:tiles={presentation === "tiles"} role="list">
+    {#each records as row (rowId(row))}
+      <li>
+        {#snippet selection()}
+          {#if selectable}
+            <input type="checkbox" aria-label={selectionLabel(row)}
+              checked={selectedIds.has(rowId(row))} disabled={selectionDisabled}
+              onchange={(event) => onselectrow?.(rowId(row), event.currentTarget.checked)} />
+          {/if}
+        {/snippet}
+        {@render record?.(row, selection)}
+      </li>
+    {/each}
+  </ul>
+{/snippet}
 
 <section class="bc-grid" data-icon-actions={iconActions || undefined}>
   {#if headers}
@@ -239,7 +288,7 @@
 
     <span class="bc-grid-announcement" role="status">{#if !loading && filterValue.trim()}{pipeline.filteredCount} {translate(pipeline.filteredCount === 1 ? "matching record" : "matching records")}{/if}</span>
 
-    {#if selectable && !loading && pageIds.length > 0}
+    {#if selectable && !loading && !failure && pageIds.length > 0}
       <label class="page-selection">
         <input
           type="checkbox"
@@ -256,7 +305,22 @@
       </label>
     {/if}
 
-    {#if loading}
+    {#if failure && !loading}
+      {@render failure()}
+    {:else if loading && isCollection}
+      <div class="collection" class:tiles={presentation === "tiles"} role="status" aria-label={translate("Loading")}>
+        {#each Array(skeletonRows) as _, index (index)}
+          <Card label="" loading announceLoading={false}>
+            {#snippet loadingContent()}
+              <div class="collection-skeleton" aria-hidden="true">
+                <Skeleton width="40px" height="40px" /><Skeleton width="65%" height="16px" />
+                <Skeleton width="45%" height="14px" />
+              </div>
+            {/snippet}
+          </Card>
+        {/each}
+      </div>
+    {:else if loading}
       <div
         class="table skeleton-table"
         role="status"
@@ -311,6 +375,17 @@
       {#if empty}{@render empty()}{:else}<EmptyState title={translate(emptyTitle)} body={translate(emptyBody)} />{/if}
     {:else if pipeline.filteredCount === 0}
       {#if noResults}{@render noResults()}{:else}<EmptyState title={translate(noResultsTitle)} body={translate("Try a different filter.")} />{/if}
+    {:else if isCollection}
+      {#if groupBy}
+        {#each groups as [name, records] (name)}
+          <section class="collection-group" aria-label={name}>
+            <h2>{name}</h2>
+            {@render collectionRows(records)}
+          </section>
+        {/each}
+      {:else}
+        {@render collectionRows(pipeline.rows)}
+      {/if}
     {:else}
       <div class="table" role="table" style:--grid-cols={gridTemplate}>
         <div class="head" role="row">
@@ -445,13 +520,15 @@
         {/each}
       </div>
 
-      {#if pagingEnabled && pipeline.pageCount > 1}
+    {/if}
+
+    {#if !loading && !failure && pagingEnabled && pipeline.pageCount > 1}
         <nav class="pager" aria-label={translate("Pagination")}>
           <button
             type="button"
             class="page-btn"
             aria-label={translate("Previous")} title={translate("Previous")}
-            disabled={pipeline.page <= 1}
+            disabled={pagingDisabled || pipeline.page <= 1}
             onclick={() => setPage(pipeline.page - 1)}
           >
             <GridActionIcon name="previous" />
@@ -463,13 +540,21 @@
             type="button"
             class="page-btn"
             aria-label={translate("Next")} title={translate("Next")}
-            disabled={pipeline.page >= pipeline.pageCount}
+            disabled={pagingDisabled || pipeline.page >= pipeline.pageCount}
             onclick={() => setPage(pipeline.page + 1)}
           >
             <GridActionIcon name="open" />
           </button>
         </nav>
-      {/if}
     {/if}
   {/if}
 </section>
+
+<style>
+  .collection { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .collection.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .collection li { min-inline-size: 0; display: grid; }
+  .collection-group + .collection-group { margin-block-start: 16px; }
+  .collection-group h2 { font-size: 1rem; margin-block: 0 8px; }
+  .collection-skeleton { display: grid; gap: 12px; padding: 16px; min-block-size: 142px; }
+</style>

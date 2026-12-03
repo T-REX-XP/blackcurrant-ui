@@ -10,6 +10,7 @@
 
   type Props = {
     value?: string;
+    fit?: boolean;
     options: SelectOption[];
     placeholder?: string;
     disabled?: boolean;
@@ -26,6 +27,7 @@
 
   let {
     value = $bindable(""),
+    fit = false,
     options,
     placeholder = "Select…",
     disabled = false,
@@ -320,7 +322,7 @@
   });
 </script>
 
-<div class="select" class:open class:disabled bind:this={rootEl}>
+<div class="select" class:fit class:open class:disabled bind:this={rootEl}>
   {#if name}
     <input type="hidden" {name} {value} {required} />
   {/if}
@@ -405,6 +407,7 @@
 </div>
 
 <style>
+  .select.fit { inline-size: fit-content; max-inline-size: 100%; }
   .select {
     position: relative;
     display: block;
