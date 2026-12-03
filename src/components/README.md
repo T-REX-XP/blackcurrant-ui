@@ -28,6 +28,8 @@ Release 1.3.0 standardizes editor fields, file inputs, keyboard focus, data
 numerals and compact grid actions. Page headings carry the hierarchy without
 repeating navigation labels. App World now consumes the same violet release.
 
+Release 1.12 uses neutral light and dark surfaces with a green accent, plus primary segmented and secondary inline tabs.
+
 ## Storybook reference patterns
 
 Use `BrandLockup` and `brand_lockup` for an application icon, title and subtitle. The Jinja version uses `brand-lockup.css`. Compose `NavSection` and `NavItem` inside the existing workspace. `AuthPanel`, `SignInForm` and `IdentitySignIn` cover email and provider sign-in with app-supplied handlers or links.

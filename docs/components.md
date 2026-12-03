@@ -44,7 +44,22 @@ Use [Dashboard](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/referenc
 
 Use [Theme, type and icons](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/foundations-theme-type-and-icons--light) to see a light and dark palette applied through `ThemeProvider`. Put the provider at the workspace root. Set semantic colors and the font there. Use the display, title, subtitle, body, and caption classes independently of heading semantics. Use shared icons at 16 px for dense controls and 20 or 24 px when the layout needs more emphasis. Label the enclosing button.
 
-Use shared validators with `TextField` or call `validate` before submitting application-specific controls. Errors appear after blur or a failed submission. Keep server authorization and validation in place. Use `InfoHint` for supplementary detail. Use `Tabs` for panels within a page and links for routes.
+Use shared validators with `TextField` or call `validate` before submitting application-specific controls. Errors appear after blur or a failed submission. Keep server authorization and validation in place. Use `InfoHint` for supplementary detail.
+
+## Content-first composition
+
+Give each section a clear job. Start with one surface and group related content with spacing and headings. Add a border when it defines a control, separates dense rows, or signals keyboard focus. Let editors and dialogs use their existing surface for content and keep the footer for form actions.
+
+Use the neutral canvas and surface tokens to organize content. Use the shared green accent for the active control and keyboard focus. Check both themes at phone, square BB10, and desktop sizes. Keep labels and touch targets available as the layout adapts.
+
+Use the [content-first tabs reference](https://t-rex-xp.github.io/blackcurrant-ui/?path=/docs/patterns-content-first-tabs--docs) to compare the two `Tabs` variants.
+
+| Style | Use | Selected treatment |
+| --- | --- | --- |
+| Primary | Switch between peer views in one workspace | A filled tab inside a quiet segmented track |
+| Secondary | Move between sections of one page or dialog | An inline label with an underline and an optional leading icon |
+
+Use a readable label for every tab and treat icons as decorative. Keep tablists compact and allow horizontal scrolling within the tablist when labels need more room. Use ordinary links for separate routes and filter controls for narrowing a result set.
 
 ### Loading, empty, and missing values
 

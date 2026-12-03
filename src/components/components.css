@@ -101,7 +101,7 @@ textarea {
   border-color: transparent;
   color: var(--muted);
 }
-/* AI actions use the violet theme palette even in neutral app shells. */
+/* AI actions use the active theme accent with a quiet fill. */
 .bc-button[data-variant="ai"] {
   --bc-ai-accent: var(--accent);
   color: var(--bc-ai-accent);

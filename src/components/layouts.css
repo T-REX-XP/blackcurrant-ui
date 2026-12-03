@@ -48,14 +48,46 @@
   inline-size: 8px; block-size: 8px; transform: rotate(45deg); background: var(--bg-card);
   border-inline-start: 1px solid var(--line); border-block-start: 1px solid var(--line);
 }
-.bc-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 3px; border-block-end: 1px solid var(--line); }
-.bc-tabs button {
-  flex: none; min-block-size: var(--touch, 40px); border: 0; border-radius: 8px;
-  background: transparent; padding: 8px 14px; color: var(--muted); font: inherit; cursor: pointer;
+.bc-tabs {
+  box-sizing: border-box;
+  display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+  gap: 4px;
 }
-.bc-tabs button[aria-selected="true"] { background: var(--soft); color: var(--text); font-weight: 650; }
+.bc-tabs[data-variant="primary"] {
+  padding: 3px;
+  background: var(--fill);
+  border-radius: var(--bc-control-radius);
+}
+.bc-tabs button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: none; min-block-size: var(--touch, 40px); border: 0;
+  border-radius: var(--bc-control-radius); padding: 8px 12px;
+  background: transparent; color: var(--muted); font: inherit; cursor: pointer;
+  white-space: nowrap;
+}
+.bc-tabs button:enabled:hover { color: var(--text); }
+.bc-tabs button:focus-visible { outline-offset: -2px; }
+.bc-tabs button[aria-selected="true"] { color: var(--text); font-weight: 650; }
+.bc-tabs[data-variant="primary"] button[aria-selected="true"] {
+  background: var(--bg-card); box-shadow: var(--shadow-sm);
+}
+.bc-tabs[data-variant="secondary"] { gap: 2px; }
+.bc-tabs[data-variant="secondary"] button {
+  position: relative; border-radius: 0; justify-content: flex-start;
+  padding-inline: 10px;
+}
+.bc-tabs[data-variant="secondary"] button[aria-selected="true"]::after {
+  content: ""; position: absolute; inset-inline: 10px; inset-block-end: 0;
+  block-size: 2px; border-radius: 2px; background: var(--accent);
+}
 .bc-tabs button:disabled { opacity: .55; cursor: default; }
-.bc-tabs + [role="tabpanel"] { margin-block-start: 16px; }
+.bc-tab-icon { display: inline-flex; align-items: center; flex: none; }
+.bc-tab-icon:empty { display: none; }
+.bc-tab-panel { margin-block-start: 16px; }
 .bc-tab-panel[hidden] { display: none; }
 
 .bc-theme-provider { color: var(--text); background: var(--bg); font: var(--bc-type-body, 400 14px/20px) var(--font); }

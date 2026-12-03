@@ -15,7 +15,7 @@
   style:--fill={palette.subtle}
   style:--fill-strong={palette.soft ?? palette.subtle}
   style:--text={palette.text}
-  style:--ink={palette.text}
+  style:--ink={palette.text ?? 'var(--text)'}
   style:--muted={palette.muted}
   style:--line={palette.border}
   style:--accent={palette.accent}
