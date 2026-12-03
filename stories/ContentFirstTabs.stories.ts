@@ -25,6 +25,8 @@ export const PrimaryPage: Story = {
   },
 };
 
+export const SecondarySettingsPage: Story = { args: { example: 'secondary' } };
+
 export const SecondaryDialog: Story = {
   args: { example: 'dialog' },
   play: async ({ canvasElement }) => {
@@ -36,7 +38,7 @@ export const SecondaryDialog: Story = {
   },
 };
 
-export const CompactDarkDialog: Story = {
+export const DarkDialog: Story = {
   ...SecondaryDialog,
-  args: { example: 'dialog', compact: true, mode: 'dark' },
+  args: { example: 'dialog', mode: 'dark' },
 };

@@ -6,10 +6,9 @@
   import Tabs from '../src/components/Tabs.svelte';
   import ThemeProvider from '../src/components/ThemeProvider.svelte';
 
-  let { mode = 'light', example = 'page', compact = false }: {
+  let { mode = 'light', example = 'primary' }: {
     mode?: 'light' | 'dark';
-    example?: 'page' | 'dialog';
-    compact?: boolean;
+    example?: 'primary' | 'secondary' | 'dialog';
   } = $props();
 
   let open = $state(false);
@@ -25,10 +24,23 @@
   ];
 </script>
 
+{#snippet listingSections()}
+  <Tabs variant="secondary" label="Listing sections" tabs={sections}>
+    {#snippet icon(id)}
+      <GridActionIcon name={id === 'artwork' ? 'image' : id === 'history' ? 'history' : 'edit'} />
+    {/snippet}
+    {#snippet panel(id)}
+      {#if id === 'details'}<p>Classic Notes · Utilities</p>
+      {:else if id === 'artwork'}<p>Three screenshots are ready for review.</p>
+      {:else}<p>Version 1.4 is the current release.</p>{/if}
+    {/snippet}
+  </Tabs>
+{/snippet}
+
 <ThemeProvider {mode}>
-  <div class="surface" class:compact>
-    <PageLayout kind="form" title={example === 'page' ? 'My collection' : 'App settings'}>
-      {#if example === 'page'}
+  <div class="surface">
+    <PageLayout kind="form" title={example === 'primary' ? 'My collection' : 'App settings'}>
+      {#if example === 'primary'}
         <Tabs variant="primary" label="Collection views" tabs={views}>
           {#snippet panel(id)}
             {#if id === 'updates'}
@@ -40,19 +52,12 @@
             {/if}
           {/snippet}
         </Tabs>
+      {:else if example === 'secondary'}
+        {@render listingSections()}
       {:else}
         <div><Button label="Review listing" onclick={() => { open = true; }} /></div>
-        <Dialog bind:open title="Review listing" closeLabel="Close dialog" width={compact ? '22rem' : '34rem'}>
-          <Tabs variant="secondary" label="Listing sections" tabs={sections}>
-            {#snippet icon(id)}
-              <GridActionIcon name={id === 'artwork' ? 'image' : id === 'history' ? 'history' : 'edit'} />
-            {/snippet}
-            {#snippet panel(id)}
-              {#if id === 'details'}<p>Classic Notes · Utilities</p>
-              {:else if id === 'artwork'}<p>Three screenshots are ready for review.</p>
-              {:else}<p>Version 1.4 is the current release.</p>{/if}
-            {/snippet}
-          </Tabs>
+        <Dialog bind:open title="Review listing" closeLabel="Close dialog">
+          {@render listingSections()}
           {#snippet actions()}<Button label="Done" variant="primary" onclick={() => { open = false; }} />{/snippet}
         </Dialog>
       {/if}
@@ -61,8 +66,7 @@
 </ThemeProvider>
 
 <style>
-  .surface { max-inline-size: 46rem; margin-inline: auto; padding: 20px; }
-  .compact { max-inline-size: 24rem; }
+  .surface { max-inline-size: 68rem; margin-inline: auto; padding: clamp(12px, 3vw, 24px); }
   h2 { margin: 0 0 4px; font-size: 1.125rem; }
   p { margin: 0; color: var(--muted); line-height: 1.5; }
 </style>

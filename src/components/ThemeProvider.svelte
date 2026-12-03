@@ -22,7 +22,7 @@
   style:--on-accent={palette.onAccent}
   style:--soft={palette.soft}
   style:--surface-highlight={palette.soft}
-  style:--bc-focus={palette.focus}
+  style:--bc-focus={palette.focus ?? 'var(--accent-2)'}
   style:--input-bg={palette.surface}
   style:--input-border={palette.controlBorder ?? palette.border}
   style:--bc-border={palette.border}

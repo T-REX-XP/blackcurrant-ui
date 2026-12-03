@@ -67,7 +67,7 @@
   flex: none; min-block-size: var(--touch, 40px); border: 0;
   border-radius: var(--bc-control-radius); padding: 8px 12px;
   background: transparent; color: var(--muted); font: inherit; cursor: pointer;
-  white-space: nowrap;
+  max-inline-size: 100%; overflow-wrap: anywhere;
 }
 .bc-tabs button:enabled:hover { color: var(--text); }
 .bc-tabs button:focus-visible { outline-offset: -2px; }
@@ -87,6 +87,18 @@
 .bc-tabs button:disabled { opacity: .55; cursor: default; }
 .bc-tab-icon { display: inline-flex; align-items: center; flex: none; }
 .bc-tab-icon:empty { display: none; }
+.bc-tabs-shell { display: flex; align-items: center; gap: 2px; inline-size: fit-content; max-inline-size: 100%; min-inline-size: 0; }
+.bc-tab-scroll {
+  flex: none; display: grid; place-items: center; padding: 0;
+  inline-size: var(--touch, 40px); block-size: var(--touch, 40px);
+  border: 0; border-radius: var(--bc-control-radius);
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.bc-tab-scroll[aria-disabled="true"] { opacity: .4; cursor: default; }
+.bc-tab-scroll[aria-disabled="false"]:hover { background: var(--fill); }
+.bc-tab-scroll:focus-visible { outline: 2px solid var(--bc-focus); outline-offset: -2px; }
+.bc-tab-scroll[data-direction="back"] svg { transform: scaleX(-1); }
+.bc-tab-scroll:dir(rtl) svg { scale: -1 1; }
 .bc-tab-panel { margin-block-start: 16px; }
 .bc-tab-panel[hidden] { display: none; }
 

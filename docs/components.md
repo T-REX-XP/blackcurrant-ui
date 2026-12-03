@@ -59,7 +59,9 @@ Use the [content-first tabs reference](https://t-rex-xp.github.io/blackcurrant-u
 | Primary | Switch between peer views in one workspace | A filled tab inside a quiet segmented track |
 | Secondary | Move between sections of one page or dialog | An inline label with an underline and an optional leading icon |
 
-Use a readable label for every tab and treat icons as decorative. Keep tablists compact and allow horizontal scrolling within the tablist when labels need more room. Use ordinary links for separate routes and filter controls for narrowing a result set.
+Use a readable label for every tab and treat icons as decorative. When labels need more room, the tablist scrolls independently and shows labeled previous and next controls. Those controls pan the tabs without changing the selected panel. Use ordinary links for separate routes and filter controls for narrowing a result set.
+
+Use the settings page as the default reference for multi-section content. Use a dialog only when the task itself needs one, and size it to the content and available viewport.
 
 ### Loading, empty, and missing values
 
