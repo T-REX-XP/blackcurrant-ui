@@ -3,7 +3,7 @@
   import BetaTag from "./BetaTag.svelte";
   import "./brand-lockup.css";
 
-  let { title, subtitle, icon, iconSrc, size = 32, href, beta = false }: {
+  let { title, subtitle, icon, iconSrc, size = 32, href, beta = false, onExpand, expandLabel = "Expand navigation" }: {
     title: string;
     subtitle?: string;
     icon?: Snippet;
@@ -11,6 +11,8 @@
     size?: number;
     href?: string;
     beta?: boolean;
+    onExpand?: () => void;
+    expandLabel?: string;
   } = $props();
 </script>
 
@@ -27,5 +29,6 @@
   </span>
 {/snippet}
 
-{#if href}<a class="bc-brand-lockup" {href}>{@render lockup()}</a>
+{#if onExpand}<button type="button" class="bc-brand-lockup" data-bc-sidebar-expand aria-expanded="false" aria-label={expandLabel} title={expandLabel} onclick={onExpand}>{@render lockup()}</button>
+{:else if href}<a class="bc-brand-lockup" {href}>{@render lockup()}</a>
 {:else}<span class="bc-brand-lockup">{@render lockup()}</span>{/if}

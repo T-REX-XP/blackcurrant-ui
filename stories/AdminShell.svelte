@@ -95,10 +95,10 @@
 <ThemeProvider mode={initialTheme} {palette}>
   <AdminWorkspace bind:this={workspace} enabled navigationLabel="App World administration"
     openLabel="Open navigation" closeLabel="Close navigation"
-    sidebarLabels={{ expand: 'Expand navigation', collapse: 'Collapse navigation' }}>
-    {#snippet navigation()}
+    sidebarLabels={{ expand: 'Expand navigation', collapse: 'Collapse navigation' }} sidebarToggleInRail>
+    {#snippet navigation(toggleSidebar, expandSidebar)}
       <div class="rail">
-        <BrandLockup title="BlackCurrant App World" subtitle="by BlackCurrant" iconSrc={worldMark} size={36} beta />
+        <div class="rail-brand"><BrandLockup title="BlackCurrant App World" subtitle="by BlackCurrant" iconSrc={worldMark} size={36} beta onExpand={expandSidebar} />{@render toggleSidebar?.()}</div>
         <div class="navigator">
           <SearchField value={query} placeholder="Search sections" shape="rounded" shortcut="Ctrl+K"
             oninput={(value) => { query = value; }} />
@@ -229,6 +229,8 @@
     .reference :global([data-bc-admin]) { --admin-inset: 16px; }
   }
   .rail { display: flex; flex-direction: column; min-height: 100%; gap: 16px; }
+  .rail-brand { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  :global([data-compact-sidebar] .bc-admin-desktop-nav) .rail-brand { justify-content: center; }
   .navigator { padding-block: 2px; }
   .account { margin-block-start: auto; }
   .account :global(details) { max-inline-size: 100%; }

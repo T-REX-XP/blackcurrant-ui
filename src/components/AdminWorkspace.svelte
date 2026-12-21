@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, type Snippet } from "svelte";
+  import { onMount, tick, type Snippet } from "svelte";
   import "./admin.css";
 
   let {
@@ -11,16 +11,18 @@
     children,
     toolbar,
     sidebarLabels,
+    sidebarToggleInRail = false,
     onSidebarChange
   }: {
     enabled: boolean;
-    navigation: Snippet;
+    navigation: Snippet<[Snippet?, (() => void)?]>;
     navigationLabel: string;
     openLabel: string;
     closeLabel: string;
     children: Snippet;
     toolbar?: Snippet;
     sidebarLabels?: { expand: string; collapse: string };
+    sidebarToggleInRail?: boolean;
     onSidebarChange?: (compact: boolean) => void;
   } = $props();
 
@@ -28,6 +30,7 @@
   const sidebarId = drawerId + "-sidebar";
   const preferenceKey = "blackcurrant.admin.sidebar.compact";
   let drawer: HTMLDialogElement | undefined = $state();
+  let rail: HTMLElement | undefined = $state();
   let open = $state(false);
   let compact = $state(false);
 
@@ -47,6 +50,21 @@
     if (compact) setCompact(false);
   }
 
+  async function expandFromLogo() {
+    const keyboard = document.activeElement?.matches(":focus-visible");
+    expandSidebar();
+    await tick();
+    if (keyboard) rail?.querySelector<HTMLButtonElement>(".bc-admin-sidebar-toggle")?.focus();
+  }
+
+  async function toggleSidebar(event: MouseEvent) {
+    setCompact(!compact);
+    if (sidebarToggleInRail && compact && event.detail === 0) {
+      await tick();
+      rail?.querySelector<HTMLButtonElement>("[data-bc-sidebar-expand]")?.focus();
+    }
+  }
+
   function openNavigation() {
     drawer?.showModal();
     open = drawer?.open ?? false;
@@ -58,6 +76,16 @@
   }
 </script>
 
+{#snippet desktopToggle()}
+  {#if sidebarLabels}
+    {@const label = compact ? sidebarLabels.expand : sidebarLabels.collapse}
+    <button type="button" class="bc-admin-sidebar-toggle" aria-controls={sidebarId}
+      aria-expanded={!compact} aria-label={label} title={label} onclick={toggleSidebar}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+    </button>
+  {/if}
+{/snippet}
+
 <svelte:window onresize={() => {
   if (open && !window.matchMedia("(max-width: 760px)").matches) closeNavigation();
 }} />
@@ -65,8 +93,8 @@
 <div class:bc-admin-workspace={enabled} data-bc-admin={enabled ? "" : undefined}
   data-compact-sidebar={enabled && sidebarLabels && compact ? "" : undefined}>
   {#if enabled}
-    <aside class="bc-admin-rail bc-admin-desktop-nav" id={sidebarId} aria-label={navigationLabel}>
-      {@render navigation()}
+    <aside bind:this={rail} class="bc-admin-rail bc-admin-desktop-nav" id={sidebarId} aria-label={navigationLabel}>
+      {@render navigation(sidebarToggleInRail && !compact ? desktopToggle : undefined, sidebarToggleInRail && sidebarLabels && compact ? expandFromLogo : undefined)}
     </aside>
     <div class="bc-admin-mobile-bar">
       <button
@@ -98,15 +126,9 @@
     </dialog>
   {/if}
   <div class:bc-admin-main={enabled}>
-    {#if (enabled && sidebarLabels) || toolbar}
+    {#if (enabled && sidebarLabels && !sidebarToggleInRail) || toolbar}
       <div class="bc-admin-workspace-toolbar">
-        {#if enabled && sidebarLabels}
-          {@const label = compact ? sidebarLabels.expand : sidebarLabels.collapse}
-          <button type="button" class="bc-admin-sidebar-toggle" aria-controls={sidebarId}
-            aria-expanded={!compact} aria-label={label} title={label} onclick={() => setCompact(!compact)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
-          </button>
-        {/if}
+        {#if enabled && sidebarLabels && !sidebarToggleInRail}{@render desktopToggle()}{/if}
         {@render toolbar?.()}
       </div>
     {/if}

@@ -7,6 +7,17 @@
   text-decoration: none;
 }
 .bc-brand-mark { display: flex; flex: none; }
+button.bc-brand-lockup[data-bc-sidebar-expand] {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+button.bc-brand-lockup[data-bc-sidebar-expand]:focus-visible {
+  outline: 2px solid var(--bc-focus);
+  outline-offset: 3px;
+}
 .bc-brand-mark img { display: block; object-fit: contain; }
 .bc-brand-copy { min-inline-size: 0; font-size: 14px; line-height: 1.25; }
 .bc-brand-copy strong { font-weight: 750; }

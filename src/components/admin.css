@@ -49,6 +49,13 @@
   color: var(--bc-text, var(--ink));
 }
 .bc-admin-sidebar-toggle:hover { background: var(--bc-accent-soft, var(--soft)); }
+.bc-admin-desktop-nav .bc-admin-sidebar-toggle {
+  border-color: transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.bc-admin-desktop-nav .bc-admin-sidebar-toggle:hover { background: var(--bc-accent-soft, var(--soft)); }
+.bc-admin-desktop-nav .bc-admin-sidebar-toggle:focus-visible { outline: 2px solid var(--bc-focus); outline-offset: -2px; }
 .bc-admin-sidebar-toggle svg {
   width: 18px;
   height: 18px;
