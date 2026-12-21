@@ -320,20 +320,27 @@ body:has(.bc-admin-drawer[open]) { overflow: hidden; }
 [data-bc-portal] .bc-admin-compact-search { display: none; }
 [data-bc-portal] .bc-grid .head { background: var(--bc-accent-soft); }
 [data-bc-portal] .bc-grid .head .th { text-transform: none; color: var(--bc-text); letter-spacing: 0; font-size: 12px; font-weight: 650; }
+[data-bc-portal] .bc-grid .action-row .bc-grid-action { border-color: transparent; background: transparent; color: var(--bc-muted); }
+[data-bc-portal] .bc-grid .action-row :is(.row-danger, .row-destructive).bc-grid-action:not(:disabled) { color: var(--danger); }
+[data-bc-portal] .bc-grid .action-row .bc-grid-action:hover:not(:disabled) { background: var(--bc-surface-subtle); }
+[data-bc-portal] .bc-grid .action-row .bc-grid-action:disabled { pointer-events: auto; cursor: not-allowed; }
 @media (min-width: 761px) {
   .bc-admin-workspace[data-bc-portal][data-compact-sidebar]:has(.bc-admin-desktop-nav .bc-nav-section) .bc-admin-desktop-nav { padding-inline: 0; }
-  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-brand { justify-content: center; padding: 12px 8px 0; }
-  [data-bc-portal][data-compact-sidebar] :is(.bc-admin-rail-search, .bc-brand-copy, .account-trigger-label, .account-menu summary .nav-chevron) { display: none; }
-  [data-bc-portal][data-compact-sidebar] .bc-admin-compact-search { display: grid; justify-items: center; margin-block-start: 10px; }
-  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-navigation { padding: 10px 8px; }
-  [data-bc-portal][data-compact-sidebar] :is(.bc-admin-compact-search .bc-button, .bc-admin-nav-link) { width: 40px; min-height: 38px; margin-inline: auto; padding: 0; justify-content: center; }
-  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-account { padding-inline: 8px; }
-  [data-bc-portal][data-compact-sidebar] .account-menu > summary { justify-content: center; width: 40px; min-height: 44px; margin-inline: auto; padding: 0; border-color: transparent; }
-  [data-bc-portal] .bc-admin-rail-account .account-dropdown { position: fixed; inset: auto auto 14px 14px; }
-  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-account .account-dropdown { inset-inline-start: var(--admin-compact-rail-width); }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .bc-admin-rail-brand { justify-content: center; padding: 12px 8px 0; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav :is(.bc-admin-rail-search, .bc-brand-copy, .account-trigger-label, .account-menu summary .nav-chevron) { display: none; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .bc-admin-compact-search { display: grid; justify-items: center; margin-block-start: 10px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .bc-admin-rail-navigation { padding: 10px 8px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav :is(.bc-admin-compact-search .bc-button, .bc-admin-nav-link) { width: 40px; min-height: 38px; margin-inline: auto; padding: 0; justify-content: center; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .bc-admin-rail-account { padding-inline: 8px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .account-menu > summary { justify-content: center; width: 40px; min-height: 44px; margin-inline: auto; padding: 0; border-color: transparent; }
+  [data-bc-portal] .bc-admin-desktop-nav .bc-admin-rail-account .account-dropdown { position: fixed; inset: auto auto 14px 14px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-desktop-nav .bc-admin-rail-account .account-dropdown { inset-inline-start: var(--admin-compact-rail-width); }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   [data-bc-admin][data-bc-portal] { --admin-inset: 16px; }
+  [data-bc-admin][data-bc-portal] { display: block; }
+  [data-bc-portal] .bc-admin-desktop-nav { display: none; }
+  [data-bc-portal] .bc-admin-mobile-bar { display: flex; align-items: center; min-height: 48px; padding-inline: 8px; border-bottom: 1px solid var(--line); background: var(--admin-rail-surface); }
   [data-bc-portal] .bc-admin-main { padding-block-start: 12px; }
   [data-bc-portal] .bc-admin-rail-brand { padding-block-start: 0; }
   [data-bc-portal] .bc-admin-rail-account .account-dropdown { position: static; width: 100%; margin-block-start: 8px; }

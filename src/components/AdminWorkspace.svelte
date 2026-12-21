@@ -41,6 +41,7 @@
   const preferenceKey = "blackcurrant.admin.sidebar.compact";
   let drawer: HTMLDialogElement | undefined = $state();
   let rail: HTMLElement | undefined = $state();
+  let workspace: HTMLDivElement | undefined = $state();
   let open = $state(false);
   let compact = $state(false);
 
@@ -61,9 +62,10 @@
   }
 
   async function focusNavigationSearch() {
-    expandSidebar();
+    if (rail?.getClientRects().length) expandSidebar();
+    else if (!open) openNavigation();
     await tick();
-    rail?.querySelector<HTMLInputElement>(".bc-admin-rail-search input")?.focus();
+    (open ? drawer : rail)?.querySelector<HTMLInputElement>(".bc-admin-rail-search input")?.focus();
   }
 
   async function expandFromLogo() {
@@ -124,10 +126,15 @@
 {/snippet}
 
 <svelte:window onresize={() => {
-  if (open && !window.matchMedia("(max-width: 760px)").matches) closeNavigation();
+  if (open && rail?.getClientRects().length) closeNavigation();
+}} onkeydown={(event) => {
+  if (!brand || !search || !enabled || event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  if (!workspace?.contains(document.activeElement) && !(document.activeElement === document.body && document.querySelector("[data-bc-portal]") === workspace)) return;
+  event.preventDefault();
+  void focusNavigationSearch();
 }} />
 
-<div class:bc-admin-workspace={enabled} data-bc-admin={enabled ? "" : undefined} data-bc-portal={brand ? "" : undefined}
+<div bind:this={workspace} class:bc-admin-workspace={enabled} data-bc-admin={enabled ? "" : undefined} data-bc-portal={brand ? "" : undefined}
   data-compact-sidebar={enabled && sidebarLabels && compact ? "" : undefined}>
   {#if enabled}
     <aside bind:this={rail} class="bc-admin-rail bc-admin-desktop-nav" id={sidebarId} aria-label={navigationLabel}>

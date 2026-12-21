@@ -83,14 +83,6 @@
   }
 </script>
 
-<svelte:window onkeydown={(event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && (reference?.contains(document.activeElement) || document.activeElement === document.body && document.querySelector('.reference') === reference) && reference?.querySelector('.bc-admin-desktop-nav')?.getClientRects().length) {
-    event.preventDefault();
-    workspace.expandSidebar();
-    void tick().then(() => reference.querySelector<HTMLInputElement>('.bc-admin-desktop-nav input')?.focus());
-  }
-}} />
-
 <div bind:this={reference} class="reference">
 <ThemeProvider mode={initialTheme} {palette}>
   <AdminWorkspace bind:this={workspace} enabled navigationLabel="App World administration"
@@ -211,16 +203,9 @@
 </div>
 
 <style>
-  .reference { --shell-header-height: 0px; --bc-page-title-size: 24px; }
-  .reference :global([data-bc-admin]) { --admin-rail-width: clamp(216px, 22vw, 296px); --admin-inset: clamp(18px, 3vw, 48px); --admin-rail-surface: var(--fill); }
-  .reference :global(.bc-admin-main) { padding-block-start: 20px; }
-  .reference :global(.bc-admin-desktop-nav) { margin: 8px; top: 8px; height: calc(100dvh - 16px); border-radius: 12px; border: 1px solid var(--line); }
-  .reference :global(.bc-admin-workspace-toolbar .portal-breadcrumb) { margin: 0; }
+  .reference { --shell-header-height: 0px; }
   :global(.sbdocs) .reference :global(.bc-admin-workspace) { min-height: 640px; }
   :global(.sbdocs) .reference :global(.bc-admin-desktop-nav) { position: static; height: auto; align-self: stretch; }
-  @media (max-width: 760px) {
-    .reference :global([data-bc-admin]) { --admin-inset: 16px; }
-  }
   @media (max-width: 760px) { .reference :global(.bc-admin-workspace-toolbar .portal-breadcrumb) { display: none; } }
   .utilities { margin-inline-start: auto; }
   .task { padding: clamp(12px, 2vw, 24px); }

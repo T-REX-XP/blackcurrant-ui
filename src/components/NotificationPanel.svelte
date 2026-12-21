@@ -55,11 +55,16 @@
     if (restoreFocus) trigger?.focus();
   }
 
-  async function toggle() {
+  async function toggle(event: MouseEvent) {
     if (open) { close(true); return; }
     open = true;
     await tick();
-    panel?.focus();
+    if (event.detail === 0) panel?.querySelector<HTMLElement>('button:not(:disabled), a[href], h2')?.focus();
+  }
+
+  function markRead(action: () => void) {
+    panel?.querySelector<HTMLElement>('h2')?.focus();
+    action();
   }
 </script>
 
@@ -92,19 +97,14 @@
     {/if}
   </button>
   {#if open}
-    <section class="panel" {id} aria-label={translate('Notifications')} tabindex="-1" bind:this={panel}>
+    <section class="panel" {id} aria-label={translate('Notifications')} bind:this={panel}>
       <header>
-        <h2>{translate('Notifications')}</h2>
-        {#if viewAllHref}
-          <Button href={viewAllHref} variant="ghost" label={translate('View all')} />
+        <h2 tabindex="-1">{translate('Notifications')}</h2>
+        {#if count > 0 && onmarkall}
+          <Button variant="ghost" size="sm" label={translate('Mark all as read')} disabled={saving}
+            onclick={() => markRead(() => onmarkall?.())} />
         {/if}
       </header>
-      {#if count > 0 && onmarkall}
-        <div class="toolbar">
-          <Button variant="ghost" label={translate('Mark all as read')} disabled={saving}
-            onclick={() => { panel?.focus(); onmarkall?.(); }} />
-        </div>
-      {/if}
       {#if error}
         <div class="notice">
           <p role="alert">{error}</p>
@@ -142,7 +142,7 @@
                     {/if}
                     {#if !item.read && onmarkread}
                       <Button variant="ghost" size="sm" label={translate('Mark as read')} disabled={saving}
-                        onclick={() => { panel?.focus(); onmarkread?.(item.id); }} />
+                        onclick={() => markRead(() => onmarkread?.(item.id))} />
                     {/if}
                   </div>
                 {/if}
@@ -152,6 +152,7 @@
           {/each}
         </ul>
       {/if}
+      {#if viewAllHref}<footer><Button href={viewAllHref} variant="ghost" label={translate('View all')} /></footer>{/if}
     </section>
   {/if}
 </div>
@@ -181,31 +182,35 @@
     inset-block-start: calc(100% + 8px);
     inset-inline-end: 0;
     z-index: var(--bc-layer-popover, 10);
-    inline-size: min(29rem, calc(100vw - 32px));
+    inline-size: min(23rem, calc(100vw - 32px));
     max-block-size: min(70dvh, 38rem);
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     color: var(--text);
-    background: var(--bg-elev);
+    background: var(--bc-surface-raised, var(--bg-card));
     box-shadow: var(--shadow-lg);
   }
-  header, .toolbar, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  header, .toolbar { justify-content: space-between; padding: 8px 12px; }
-  h2 { margin: 0; font-size: var(--type-headline); }
+  header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header { justify-content: space-between; padding: 12px 16px; border-block-end: 1px solid var(--bc-border); }
+  h2 { margin: 0; font-size: 16px; font-weight: 650; outline: none; }
   .notice { display: grid; gap: 8px; justify-items: start; padding: 12px; }
   .notice p { margin: 0; color: var(--danger); }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; padding: 12px; border-block-start: 1px solid var(--line); }
-  .unread { background: var(--surface-highlight); }
+  li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px; border-block-end: 1px solid var(--bc-border); }
+  li:last-child { border-block-end: 0; }
+  li svg { inline-size: 18px; block-size: 18px; }
+  .unread { background: var(--bc-surface-subtle, var(--fill)); }
+  .unread strong { font-weight: 650; }
   .info { color: var(--accent); }
   .success { color: var(--ok); }
   .warning { color: var(--warning); }
   .error { color: var(--danger); }
-  .item-content { display: grid; gap: 3px; overflow-wrap: anywhere; }
+  .item-content { display: grid; gap: 4px; overflow-wrap: anywhere; font-size: 13px; }
   .item-content p, .item-content span, time { margin: 0; color: var(--muted); }
   a { color: var(--accent); }
-  time { font-size: .75rem; font-variant-numeric: tabular-nums; }
+  time { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  footer { display: flex; justify-content: center; border-block-start: 1px solid var(--bc-border); padding: 6px 12px; }
   @media (max-width: 390px) {
     li { grid-template-columns: 24px minmax(0, 1fr); }
     time { grid-column: 2; }
