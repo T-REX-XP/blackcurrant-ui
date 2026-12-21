@@ -17,4 +17,3 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const LogoTitleSubtitle: Story = {};
-export const HomeLink: Story = { args: { href: "#home", size: 40 } };
