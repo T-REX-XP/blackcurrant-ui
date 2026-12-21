@@ -1,6 +1,6 @@
 {
   "name": "@blackcurrant/ui",
-  "version": "1.14.3",
+  "version": "1.14.4",
   "canonicalRepository": "https://github.com/T-REX-XP/blackcurrant-ui",
   "canonicalPath": "src/components",
   "files": {
@@ -33,7 +33,7 @@
     "NavItem.svelte": "20cc6f50de0caa1c6df2cacee37766fc713d1c75fef6b08b543d0a2be108a174",
     "NavSection.svelte": "697a83c888b1ee387215e52868264e3436489551fee42b3b974e3134b6401662",
     "NewTabIcon.svelte": "7b5a869c578bada54e0e312cca81aaf8e22c3d799f7e44b08925f2cdc811ee08",
-    "NotificationPanel.svelte": "71d7b49f328fc89d96c10951efebf3e37ace5798ef4b3efb3b46a7ddbef6a308",
+    "NotificationPanel.svelte": "0cfb95e2aad77d3a796f9527776d78a7397c5ab58225c8b47ee7e8542e031718",
     "PageHeader.svelte": "481688db2e93504874500acf4a340ce45e29065dd1842bf2c6cb0c4cd1cbd7d9",
     "PageLayout.svelte": "f69529c92d6339d8e06c7026cbf50c10ee0468b77b0dc2527ea9cab274fb62a8",
     "PasswordInput.svelte": "9913c9d31fd45e935f7e2f90ea0f142563401ece1ed3b67ffe29734b6cc85b05",
@@ -75,7 +75,7 @@
     "dialog.js": "cb4b4ddfb1330029520b308eff255422cfa04d86eca2bd1bc9a0056a19cdea4c",
     "feedback.ts": "32b91c8b5ac95c278a312ab8df16e02d946977df2d3d0560f0360a9c708ebdf7",
     "layouts.css": "128ab4b143ee3dede5221b8562fbce2cb300860ed2a8798daa66e37f470572a4",
-    "package.json": "53c60eecc89a1522829342d51e03bc8368097221a7b42136e06ccd774ff5225b",
+    "package.json": "eddfc9dbaf9f2eb6c6c767002130cbca72bd96649211589911c80b61e2b27154",
     "preferences.html": "d99e6ed3bc7bc630adbfe739bcbdae5993b33c8f0128a40d70231a8db6038654",
     "states.css": "df3b6628194758667fd4ebef7bb6f3dd17f7d156ba65dc54192548d5fe8c814e",
     "tag-picker.js": "75119ff3914721d761696e8315e88294e2b8b5b63d1a826ed533f7d16d9e7def",

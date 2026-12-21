@@ -55,7 +55,7 @@
     <header>
       <h2 id="publisher">Publishing</h2>
       <NotificationPanel
-        bind:open {items} loading={inboxState === 'loading'} error={inboxState === 'error' && !errorCleared ? 'Could not load notifications.' : undefined}
+        bind:open {items} pageSize={2} loading={inboxState === 'loading'} error={inboxState === 'error' && !errorCleared ? 'Could not load notifications.' : undefined}
         onretry={() => { errorCleared = true; }}
         onmarkall={() => { mark = notifications.map(item => item.id); }}
         onmarkread={markRead}

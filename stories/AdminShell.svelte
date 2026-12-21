@@ -65,7 +65,12 @@
   let notices = $state<NotificationItem[]>([{
     id: 'release-ready', title: 'Release ready for review', detail: 'Weather Desk 2.4.0',
     createdAt: '2026-11-28T10:00:00Z', dateLabel: 'Nov 28', tone: 'info', read: false,
-  }]);
+  },
+  { id: 'package-processed', title: 'Package processed', detail: 'Field Notes 1.8.2', createdAt: '2026-11-27T14:00:00Z', dateLabel: 'Nov 27', tone: 'success', read: false },
+  { id: 'listing-review', title: 'Listing review completed', detail: 'Photo Journal', createdAt: '2026-11-26T14:00:00Z', dateLabel: 'Nov 26', tone: 'success', read: true },
+  { id: 'verification', title: 'Publisher verification required', detail: 'Metro Map', createdAt: '2026-11-25T14:00:00Z', dateLabel: 'Nov 25', tone: 'warning', read: false },
+  { id: 'catalog-updated', title: 'Catalog updated', detail: 'Classic Notes', createdAt: '2026-11-24T14:00:00Z', dateLabel: 'Nov 24', tone: 'info', read: true },
+  { id: 'metadata-indexed', title: 'Metadata indexed', detail: 'Weather Desk', createdAt: '2026-11-23T14:00:00Z', dateLabel: 'Nov 23', tone: 'info', read: true }]);
 
   function selectView(view: View) {
     active = view;

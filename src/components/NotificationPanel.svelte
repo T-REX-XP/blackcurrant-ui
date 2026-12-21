@@ -3,6 +3,8 @@
   import CounterBadge from './CounterBadge.svelte';
   import Button from './Button.svelte';
   import GridActionIcon from './GridActionIcon.svelte';
+  import EmptyState from './EmptyState.svelte';
+  import SegmentedControl from './SegmentedControl.svelte';
   import Skeleton from './Skeleton.svelte';
   import type { NotificationItem } from './feedback.ts';
 
@@ -13,6 +15,9 @@
     loading = false,
     saving = false,
     error,
+    pageSize = 5,
+    hasMore = false,
+    onloadmore,
     viewAllHref,
     translate = (text) => text,
     triggerLabel,
@@ -28,6 +33,9 @@
     loading?: boolean;
     saving?: boolean;
     error?: string;
+    pageSize?: number;
+    hasMore?: boolean;
+    onloadmore?: () => void | Promise<void>;
     viewAllHref?: string;
     translate?: (text: string) => string;
     triggerLabel?: string;
@@ -47,12 +55,23 @@
   };
   const id = $props.id();
   const count = $derived(unreadCount ?? items.filter(item => !item.read).length);
+  const step = $derived(Math.max(1, Math.floor(pageSize) || 5));
+  let filter = $state('all');
+  let extra = $state(0);
+  let loadingMore = $state(false);
+  let moreError = $state(false);
+  const filtered = $derived(filter === 'unread' ? items.filter(item => !item.read) : items);
+  const visible = $derived(filtered.slice(0, step + extra));
+  const canShowMore = $derived(filtered.length > visible.length || Boolean(hasMore && onloadmore));
   let anchor = $state<HTMLDivElement>();
   let trigger = $state<HTMLButtonElement>();
   let panel = $state<HTMLElement>();
 
   function close(restoreFocus: boolean) {
     open = false;
+    filter = 'all';
+    extra = 0;
+    moreError = false;
     if (restoreFocus) trigger?.focus();
   }
 
@@ -66,6 +85,35 @@
   function markRead(action: () => void) {
     panel?.querySelector<HTMLElement>('h2')?.focus();
     action();
+  }
+
+  function changeFilter(value: string) {
+    filter = value;
+    extra = 0;
+    moreError = false;
+  }
+
+  async function showMore() {
+    const previousCount = visible.length;
+    if (filtered.length > visible.length) {
+      extra += step;
+      await tick();
+      panel?.querySelectorAll('li')[previousCount]?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (!hasMore || !onloadmore || loadingMore || loading) return;
+    loadingMore = true;
+    moreError = false;
+    try {
+      await onloadmore();
+      extra += step;
+      await tick();
+      panel?.querySelectorAll('li')[previousCount]?.scrollIntoView({ block: 'nearest' });
+    } catch {
+      moreError = true;
+    } finally {
+      loadingMore = false;
+    }
   }
 </script>
 
@@ -108,6 +156,11 @@
           </Button>
         {/if}
       </header>
+      {#if items.length || count}
+        <div class="filters"><SegmentedControl label={translate('Filter notifications')} value={filter}
+          options={[{ value: 'all', label: translate('All') }, { value: 'unread', label: `${translate('Unread')} (${count})` }]}
+          onchange={changeFilter} /></div>
+      {/if}
       {#if error}
         <div class="notice">
           <p role="alert">{error}</p>
@@ -123,14 +176,15 @@
             </div>
           {/each}
         </div>
-      {:else if items.length === 0}
-        {#if empty}{@render empty()}{:else}
-          <p class="notice">{translate('No notifications yet')}</p>
+      {:else if filtered.length === 0}
+        {#if items.length === 0 && empty}{@render empty()}{:else}
+          <div class="notice"><EmptyState title={translate(filter === 'unread' ? 'No unread notifications' : 'No notifications yet')}
+            body={translate(filter === 'unread' ? 'You are all caught up.' : 'New updates will appear here.')} /></div>
         {/if}
       {/if}
-      {#if items.length}
-        <ul aria-busy={loading}>
-          {#each items as item (item.id)}
+      {#if visible.length}
+        <ul aria-busy={loading || loadingMore}>
+          {#each visible as item (item.id)}
             {@const tone = item.tone ?? 'info'}
             <li class:unread={!item.read}>
               <svg class={tone} viewBox="0 0 24 24" aria-hidden="true"><path d={noticePaths[tone]} /></svg>
@@ -138,6 +192,9 @@
                 <strong>{item.title}</strong>
                 {#if item.detail}<span>{item.detail}</span>{/if}
                 {#if item.reason}<p>{item.reason}</p>{/if}
+              </div>
+              <div class="item-meta">
+                <time datetime={item.createdAt}>{item.dateLabel}</time>
                 {#if item.action || (!item.read && onmarkread)}
                   <div class="actions">
                     {#if item.action}
@@ -155,12 +212,17 @@
                   </div>
                 {/if}
               </div>
-              <time datetime={item.createdAt}>{item.dateLabel}</time>
             </li>
           {/each}
         </ul>
       {/if}
-      {#if viewAllHref}<footer><Button href={viewAllHref} variant="ghost" label={translate('View all')} /></footer>{/if}
+      {#if moreError}<div class="notice"><p role="alert">{translate('Could not load more notifications.')}</p></div>{/if}
+      {#if canShowMore || viewAllHref}
+        <footer>
+          {#if canShowMore}<Button variant="ghost" label={translate(loadingMore ? 'Loading…' : 'See more')} disabled={loading || loadingMore} onclick={showMore} />{/if}
+          {#if viewAllHref}<Button href={viewAllHref} variant="ghost" label={translate('View all')} />{/if}
+        </footer>
+      {/if}
     </section>
   {/if}
 </div>
@@ -192,7 +254,9 @@
     z-index: var(--bc-layer-popover, 10);
     inline-size: min(23rem, calc(100vw - 32px));
     max-block-size: min(70dvh, 38rem);
-    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     color: var(--text);
@@ -201,25 +265,29 @@
   }
   header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   header { justify-content: space-between; padding: 12px 16px; border-block-end: 1px solid var(--bc-border); }
+  .filters { padding: 8px 16px; border-block-end: 1px solid var(--bc-border); }
   h2 { margin: 0; font-size: 16px; font-weight: 650; outline: none; }
-  .notice { display: grid; gap: 8px; justify-items: start; padding: 12px; }
+  .notice { display: grid; gap: 8px; padding: 12px; }
   .notice p { margin: 0; color: var(--danger); }
-  ul { list-style: none; margin: 0; padding: 0; }
+  ul { list-style: none; margin: 0; padding: 0; overflow: auto; min-block-size: 0; }
   li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px; border-block-end: 1px solid var(--bc-border); }
   li:last-child { border-block-end: 0; }
   li svg { inline-size: 18px; block-size: 18px; }
   .unread { background: var(--bc-surface-subtle, var(--fill)); }
+  .unread { box-shadow: inset 3px 0 var(--bc-action); }
   .unread strong { font-weight: 650; }
   .info { color: var(--accent); }
   .success { color: var(--ok); }
   .warning { color: var(--warning); }
   .error { color: var(--danger); }
   .item-content { display: grid; gap: 4px; overflow-wrap: anywhere; font-size: 13px; }
+  .item-meta { display: grid; align-content: start; justify-items: end; gap: 4px; }
+  .item-meta .actions { justify-content: flex-end; gap: 2px; }
   .item-content p, .item-content span, time { margin: 0; color: var(--muted); }
   time { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  footer { display: flex; justify-content: center; border-block-start: 1px solid var(--bc-border); padding: 6px 12px; }
+  footer { display: flex; flex: none; justify-content: center; border-block-start: 1px solid var(--bc-border); padding: 6px 12px; }
   @media (max-width: 390px) {
     li { grid-template-columns: 24px minmax(0, 1fr); }
-    time { grid-column: 2; }
+    .item-meta { grid-column: 2; display: flex; align-items: center; justify-content: space-between; }
   }
 </style>

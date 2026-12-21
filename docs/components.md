@@ -81,6 +81,8 @@ Use the provider's semantic surface, border, accent, focus, danger, success, and
 
 Use `Carousel` for user-controlled browsing with next, previous, and direct slide selection. Use `Avatar` for identity artwork with a fallback and optional presence indicator. Use `MessageBar` for persistent contextual messages and `Toast` for transient feedback with optional title, action, and progress. Toast dismissal stays with the app or stack owner. See the [interactive feedback example](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/patterns-carousel-and-feedback--message-bar-and-toasts).
 
+Use `NotificationPanel` for the shared notification inbox preview. The default preview shows five events with All and Unread filters, icon-only event actions, and a See more command for additional loaded items. Supply `hasMore` and `onloadmore` for server pagination and `viewAllHref` for a dedicated inbox. The application owns notification state, authorization, read tracking and event targets.
+
 ### Inventory pages
 
 Use `PageLayout kind="grid"` for a collection workspace. Keep links to related destinations in the shell and totals in a short summary above the collection. Use `GridToolbar` once. Order the labeled primary action, compact command buttons, status and view controls before the right-aligned search field. Use the toolbar's details slot for disclosed filters and its context slot for selection actions. Compact layouts wrap the command group before search. Use fit sizing on shared Select controls to keep short choices compact.
