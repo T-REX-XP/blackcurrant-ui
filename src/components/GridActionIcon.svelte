@@ -12,6 +12,7 @@
     copy: "M8 8h12v12H8zM16 8V4H4v12h4",
     tag: "M3 4h8l10 10-7 7L3 10zM7.5 7.5h.01",
     check: "m5 12 4 4 10-10",
+    checkAll: "m2 12 4 4L16 6m-5 10 10-10",
     close: "m6 6 12 12M6 18 18 6",
     refresh: "M20 3v5h-5M4 21v-5h5M4 11a8 8 0 0 1 14-5l2 2M20 13a8 8 0 0 1-14 5l-2-2",
     upload: "M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4",

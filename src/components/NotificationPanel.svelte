@@ -2,6 +2,7 @@
   import { tick, type Snippet } from 'svelte';
   import CounterBadge from './CounterBadge.svelte';
   import Button from './Button.svelte';
+  import GridActionIcon from './GridActionIcon.svelte';
   import Skeleton from './Skeleton.svelte';
   import type { NotificationItem } from './feedback.ts';
 
@@ -101,8 +102,10 @@
       <header>
         <h2 tabindex="-1">{translate('Notifications')}</h2>
         {#if count > 0 && onmarkall}
-          <Button variant="ghost" size="sm" label={translate('Mark all as read')} disabled={saving}
-            onclick={() => markRead(() => onmarkall?.())} />
+          <Button variant="ghost" size="sm" iconOnly label={translate('Mark all as read')} disabled={saving}
+            onclick={() => markRead(() => onmarkall?.())}>
+            {#snippet icon()}<GridActionIcon name="checkAll" />{/snippet}
+          </Button>
         {/if}
       </header>
       {#if error}
@@ -138,11 +141,16 @@
                 {#if item.action || (!item.read && onmarkread)}
                   <div class="actions">
                     {#if item.action}
-                      <a href={item.action.href} onclick={() => { onopenitem?.(item.id); close(false); }}>{item.action.label}</a>
+                      <Button href={item.action.href} variant="ghost" size="sm" iconOnly label={item.action.label}
+                        onclick={() => { onopenitem?.(item.id); close(false); }}>
+                        {#snippet icon()}<GridActionIcon name="open" />{/snippet}
+                      </Button>
                     {/if}
                     {#if !item.read && onmarkread}
-                      <Button variant="ghost" size="sm" label={translate('Mark as read')} disabled={saving}
-                        onclick={() => markRead(() => onmarkread?.(item.id))} />
+                      <Button variant="ghost" size="sm" iconOnly label={translate('Mark as read')} disabled={saving}
+                        onclick={() => markRead(() => onmarkread?.(item.id))}>
+                        {#snippet icon()}<GridActionIcon name="check" />{/snippet}
+                      </Button>
                     {/if}
                   </div>
                 {/if}
@@ -208,7 +216,6 @@
   .error { color: var(--danger); }
   .item-content { display: grid; gap: 4px; overflow-wrap: anywhere; font-size: 13px; }
   .item-content p, .item-content span, time { margin: 0; color: var(--muted); }
-  a { color: var(--accent); }
   time { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   footer { display: flex; justify-content: center; border-block-start: 1px solid var(--bc-border); padding: 6px 12px; }
   @media (max-width: 390px) {

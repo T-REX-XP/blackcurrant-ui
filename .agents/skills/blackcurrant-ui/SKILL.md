@@ -11,6 +11,8 @@ For admin workspaces, start with the [App World reference](../../../docs/compone
 
 Keep the reference implementation canonical for every BlackCurrant consumer. Application-specific styles, inline components, duplicate controls, and shared-control overrides are prohibited. Extend an existing canonical component when a capability is missing and verify its reference fixture before releasing it. Consumers supply brand and domain content, state, actions, and authorization. The compact logo expands navigation; only the expanded rail contains a collapse control. Use shared grid row actions with permission-aware disabled reasons.
 
+Use shared icons for inline record and notification actions, including mark-as-read and mark-all-as-read. Use `Button iconOnly` with an accessible label and hover title for inline actions; keep a visible label on page-level primary commands.
+
 For record workflows, compose the workspace Listings grid and Application settings form references. Keep row actions under the shared Actions header, use labeled icon buttons, and keep form sections and footer actions distinct. Use `Button variant="ai"` with a task label and the shared sparkles icon for AI assistance.
 
 Use ThemeProvider for palette and typography, PageLayout for page structure, and FeatureTile for a dashboard task. Use dedicated Tabs for same-page panels. Supplement form inputs with InfoHint and validate at the control and submit boundaries. Verify keyboard, light/dark, and narrow layouts.
