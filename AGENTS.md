@@ -8,6 +8,8 @@ For releases, update the package version in `src/components/package.json` and re
 
 For workspace changes, compare the current BBID or App World portal and follow the [admin workspace reference](docs/components.md#admin-workspace-reference). Verify the composition in Storybook Docs and Canvas on desktop and phone.
 
+Keep the App World portal reference canonical across BlackCurrant applications. Consumers must use existing shared controls and semantic tokens. Prohibit application-specific styles, inline UI components, duplicated controls and local overrides of common components. Fix missing capabilities in this repository and release a versioned package for consumers. Keep logo expansion, collapse controls, grid actions, forms, details, palette and keyboard behavior consistent.
+
 For workspace grids and forms, use the Listings and Application settings references. Verify the header, desktop icon actions, mobile row layout, loading, empty and filtered states. Give AI actions a visible task label using the shared AI button variant.
 
 Use ThemeProvider and semantic tokens for workspace palettes. Use PageLayout for dashboard, grid and form composition. Include shared iconography and type styles in references. Verify keyboard tabs, contextual help, and invalid form submission.

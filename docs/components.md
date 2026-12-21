@@ -30,7 +30,7 @@ Import `tokens.css` and `components.css` before using components. Admin shells a
 
 Open the [App World admin workspace](https://t-rex-xp.github.io/blackcurrant-ui/?path=/story/reference-implementations-admin-workspace--desktop) for the full page. Use its compact header, branded searchable rail, grouped navigation, bottom account menu, and notifications as the starting point. The Batch upload example shows a task layout with a category field and native file and folder selection. The Listings example embeds the shared release grid in the same shell.
 
-Use `AdminWorkspace sidebarToggleInRail` with the navigation snippet's supplied collapse control and expand callback. Pass the expand callback to `BrandLockup onExpand` so the compact logo is the accessible expansion control. The collapse button appears only in the expanded rail.
+Use the `AdminWorkspace` `brand`, `search`, and `account` inputs for the reference portal. The component owns the rail geometry, logo expansion, expanded collapse control, compact search, and account-menu placement. Apps supply the brand, navigation destinations, search state, and account content. Use `DataGrid` and its shared `GridToolbar`; supply row actions and a `disabledReason` for unavailable operations. Preserve semantic tokens and avoid application-specific styling of shared controls.
 
 Use synthetic rows and local file names in examples. Upload adapters, API calls, permissions, and persistence belong to the application. Check the reference in Docs and Canvas, with the desktop rail expanded and collapsed, the phone drawer open and closed, and the light and dark palettes. Compare the composition with the consuming app's current portal before changing the reference.
 

@@ -3,7 +3,7 @@
   import GridActionIcon from "./GridActionIcon.svelte";
   import NewTabIcon from "./NewTabIcon.svelte";
   import EmptyState from "./EmptyState.svelte";
-  import SearchField from "./SearchField.svelte";
+  import GridToolbar from "./GridToolbar.svelte";
   import Card from "./Card.svelte";
   import Skeleton from "./Skeleton.svelte";
   import {
@@ -33,6 +33,7 @@
     target?: "_blank" | "_self";
     visible?: (row: Row) => boolean;
     disabled?: boolean;
+    disabledReason?: (row: Row) => string | undefined;
   };
 
   type Props = {
@@ -257,15 +258,7 @@
     </div>
   {:else}
     {#if filterEnabled || toolbarActions.length}
-      <div class="toolbar">
-        {#if filterEnabled}
-          <SearchField
-            {translate}
-            value={filterValue}
-            placeholder={translate(filterPlaceholder)}
-            oninput={setFilter}
-          />
-        {/if}
+      <GridToolbar search={filterEnabled} {translate} value={filterValue} placeholder={translate(filterPlaceholder)} oninput={setFilter}>
         {#if toolbarActions.length}
           <div class="toolbar-actions">
             {#each toolbarActions as action (action.id)}
@@ -283,7 +276,7 @@
             {/each}
           </div>
         {/if}
-      </div>
+      </GridToolbar>
     {/if}
 
     <span class="bc-grid-announcement" role="status">{#if !loading && filterValue.trim()}{pipeline.filteredCount} {translate(pipeline.filteredCount === 1 ? "matching record" : "matching records")}{/if}</span>
@@ -481,10 +474,12 @@
                   {#each rowActions as action (action.id)}
                     {#if !action.visible || action.visible(row)}
                       {@const actionHref = action.href?.(row)}
-                      {@const label = action.target === "_blank" && actionHref && !action.disabled
+                      {@const reason = action.disabledReason?.(row)}
+                      {@const disabled = action.disabled || Boolean(reason)}
+                      {@const label = reason ? `${action.label} — ${reason}` : action.target === "_blank" && actionHref && !disabled
                         ? `${action.label} ${translate("(opens in a new tab)")}`
                         : action.label}
-                      {#if actionHref && !action.disabled}
+                      {#if actionHref && !disabled}
                         <a
                           class={"row-" + (action.variant ?? "ghost")}
                           class:bc-grid-action={action.icon}
@@ -505,7 +500,7 @@
                           class:bc-grid-action={action.icon}
                           aria-label={label}
                           title={action.icon ? label : undefined}
-                          disabled={action.disabled}
+                          disabled={disabled}
                           onclick={() => action.onaction?.(row)}
                         >
                           {#if action.icon}<GridActionIcon name={action.icon} />{:else}{action.label}{/if}

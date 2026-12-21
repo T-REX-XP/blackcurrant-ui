@@ -9,6 +9,8 @@ Include representative states in Storybook. Verify keyboard interaction, focus, 
 
 For admin workspaces, start with the [App World reference](../../../docs/components.md#admin-workspace-reference). Reuse the shared shell, brand, search, grouped navigation, breadcrumb, account menu and notifications. Use an app task and synthetic data to show the composition. Verify Docs and Canvas, keyboard navigation, expanded and collapsed rails, the mobile drawer, and light and dark styles.
 
+Keep the reference implementation canonical for every BlackCurrant consumer. Application-specific styles, inline components, duplicate controls, and shared-control overrides are prohibited. Extend an existing canonical component when a capability is missing and verify its reference fixture before releasing it. Consumers supply brand and domain content, state, actions, and authorization. The compact logo expands navigation; only the expanded rail contains a collapse control. Use shared grid row actions with permission-aware disabled reasons.
+
 For record workflows, compose the workspace Listings grid and Application settings form references. Keep row actions under the shared Actions header, use labeled icon buttons, and keep form sections and footer actions distinct. Use `Button variant="ai"` with a task label and the shared sparkles icon for AI assistance.
 
 Use ThemeProvider for palette and typography, PageLayout for page structure, and FeatureTile for a dashboard task. Use dedicated Tabs for same-page panels. Supplement form inputs with InfoHint and validate at the control and submit boundaries. Verify keyboard, light/dark, and narrow layouts.

@@ -1,5 +1,9 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from "svelte";
+  import BrandLockup from "./BrandLockup.svelte";
+  import Button from "./Button.svelte";
+  import GridActionIcon from "./GridActionIcon.svelte";
+  import SearchField from "./SearchField.svelte";
   import "./admin.css";
 
   let {
@@ -12,6 +16,9 @@
     toolbar,
     sidebarLabels,
     sidebarToggleInRail = false,
+    brand,
+    search,
+    account,
     onSidebarChange
   }: {
     enabled: boolean;
@@ -23,6 +30,9 @@
     toolbar?: Snippet;
     sidebarLabels?: { expand: string; collapse: string };
     sidebarToggleInRail?: boolean;
+    brand?: { title: string; subtitle?: string; iconSrc: string; beta?: boolean };
+    search?: { value: string; placeholder: string; oninput: (value: string) => void };
+    account?: Snippet;
     onSidebarChange?: (compact: boolean) => void;
   } = $props();
 
@@ -50,6 +60,12 @@
     if (compact) setCompact(false);
   }
 
+  async function focusNavigationSearch() {
+    expandSidebar();
+    await tick();
+    rail?.querySelector<HTMLInputElement>(".bc-admin-rail-search input")?.focus();
+  }
+
   async function expandFromLogo() {
     const keyboard = document.activeElement?.matches(":focus-visible");
     expandSidebar();
@@ -59,7 +75,7 @@
 
   async function toggleSidebar(event: MouseEvent) {
     setCompact(!compact);
-    if (sidebarToggleInRail && compact && event.detail === 0) {
+    if ((sidebarToggleInRail || brand) && compact && event.detail === 0) {
       await tick();
       rail?.querySelector<HTMLButtonElement>("[data-bc-sidebar-expand]")?.focus();
     }
@@ -86,15 +102,36 @@
   {/if}
 {/snippet}
 
+{#snippet brandedNavigation(desktop: boolean)}
+  <div class="bc-admin-portal-rail">
+    <div class="bc-admin-rail-brand">
+      {#if brand}<BrandLockup {...brand} size={36} onExpand={desktop && compact ? expandFromLogo : undefined} expandLabel={sidebarLabels?.expand} />{/if}
+      {#if desktop && !compact}{@render desktopToggle()}{/if}
+    </div>
+    {#if search}
+      <div class="bc-admin-rail-search"><SearchField {...search} shape="rounded" shortcut="Ctrl+K" /></div>
+      {#if desktop && compact}
+        <div class="bc-admin-compact-search">
+          <Button iconOnly label={search.placeholder} variant="ghost" onclick={focusNavigationSearch}>
+            {#snippet icon()}<GridActionIcon name="search" />{/snippet}
+          </Button>
+        </div>
+      {/if}
+    {/if}
+    <div class="bc-admin-rail-navigation">{@render navigation()}</div>
+    {#if account}<div class="bc-admin-rail-account">{@render account()}</div>{/if}
+  </div>
+{/snippet}
+
 <svelte:window onresize={() => {
   if (open && !window.matchMedia("(max-width: 760px)").matches) closeNavigation();
 }} />
 
-<div class:bc-admin-workspace={enabled} data-bc-admin={enabled ? "" : undefined}
+<div class:bc-admin-workspace={enabled} data-bc-admin={enabled ? "" : undefined} data-bc-portal={brand ? "" : undefined}
   data-compact-sidebar={enabled && sidebarLabels && compact ? "" : undefined}>
   {#if enabled}
     <aside bind:this={rail} class="bc-admin-rail bc-admin-desktop-nav" id={sidebarId} aria-label={navigationLabel}>
-      {@render navigation(sidebarToggleInRail && !compact ? desktopToggle : undefined, sidebarToggleInRail && sidebarLabels && compact ? expandFromLogo : undefined)}
+      {#if brand}{@render brandedNavigation(true)}{:else}{@render navigation(sidebarToggleInRail && !compact ? desktopToggle : undefined, sidebarToggleInRail && sidebarLabels && compact ? expandFromLogo : undefined)}{/if}
     </aside>
     <div class="bc-admin-mobile-bar">
       <button
@@ -122,13 +159,13 @@
           {closeLabel}
         </button>
       </form>
-      {@render navigation()}
+      {#if brand}{@render brandedNavigation(false)}{:else}{@render navigation()}{/if}
     </dialog>
   {/if}
   <div class:bc-admin-main={enabled}>
-    {#if (enabled && sidebarLabels && !sidebarToggleInRail) || toolbar}
+    {#if (enabled && sidebarLabels && !sidebarToggleInRail && !brand) || toolbar}
       <div class="bc-admin-workspace-toolbar">
-        {#if enabled && sidebarLabels && !sidebarToggleInRail}{@render desktopToggle()}{/if}
+        {#if enabled && sidebarLabels && !sidebarToggleInRail && !brand}{@render desktopToggle()}{/if}
         {@render toolbar?.()}
       </div>
     {/if}

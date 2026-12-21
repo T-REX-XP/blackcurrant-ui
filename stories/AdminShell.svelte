@@ -95,14 +95,10 @@
 <ThemeProvider mode={initialTheme} {palette}>
   <AdminWorkspace bind:this={workspace} enabled navigationLabel="App World administration"
     openLabel="Open navigation" closeLabel="Close navigation"
-    sidebarLabels={{ expand: 'Expand navigation', collapse: 'Collapse navigation' }} sidebarToggleInRail>
-    {#snippet navigation(toggleSidebar, expandSidebar)}
-      <div class="rail">
-        <div class="rail-brand"><BrandLockup title="BlackCurrant App World" subtitle="by BlackCurrant" iconSrc={worldMark} size={36} beta onExpand={expandSidebar} />{@render toggleSidebar?.()}</div>
-        <div class="navigator">
-          <SearchField value={query} placeholder="Search sections" shape="rounded" shortcut="Ctrl+K"
-            oninput={(value) => { query = value; }} />
-        </div>
+    sidebarLabels={{ expand: 'Expand navigation', collapse: 'Collapse navigation' }}
+    brand={{ title: 'BlackCurrant App World', subtitle: 'by BlackCurrant', iconSrc: worldMark, beta: true }}
+    search={{ value: query, placeholder: 'Search sections', oninput: (value) => { query = value; } }}>
+    {#snippet navigation()}
         <SideNav label="Admin portal">
           <NavSection label="Catalog">
             {#each filtered as link (link.label)}
@@ -120,11 +116,8 @@
             </NavItem>
           </NavSection>
         </SideNav>
-        <div class="account">
-          <AccountMenu identity="Morgan Lee" role="Administrator" accountHref="https://bbid.blackcurrant.cloud/account" />
-        </div>
-      </div>
     {/snippet}
+    {#snippet account()}<AccountMenu identity="Morgan Lee" role="Administrator" accountHref="https://bbid.blackcurrant.cloud/account" />{/snippet}
     {#snippet toolbar()}
       <Breadcrumb parents={[]} current={active} />
       <div class="utilities">
@@ -228,12 +221,6 @@
   @media (max-width: 760px) {
     .reference :global([data-bc-admin]) { --admin-inset: 16px; }
   }
-  .rail { display: flex; flex-direction: column; min-height: 100%; gap: 16px; }
-  .rail-brand { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  :global([data-compact-sidebar] .bc-admin-desktop-nav) .rail-brand { justify-content: center; }
-  .navigator { padding-block: 2px; }
-  .account { margin-block-start: auto; }
-  .account :global(details) { max-inline-size: 100%; }
   @media (max-width: 760px) { .reference :global(.bc-admin-workspace-toolbar .portal-breadcrumb) { display: none; } }
   .utilities { margin-inline-start: auto; }
   .task { padding: clamp(12px, 2vw, 24px); }
@@ -250,6 +237,4 @@
   footer { margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--line); font-size: 13px; }
   footer a { color: var(--muted); }
   li { overflow-wrap: anywhere; }
-  :global([data-compact-sidebar] .bc-admin-desktop-nav) .navigator { display: none; }
-  :global([data-compact-sidebar] .bc-admin-desktop-nav) .account { display: none; }
 </style>

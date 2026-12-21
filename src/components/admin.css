@@ -242,3 +242,99 @@ body:has(.bc-admin-drawer[open]) { overflow: hidden; }
     padding-inline: 8px;
   }
 }
+
+/* App World portal workspace reference. Consumers supply content, not rail styling. */
+[data-bc-admin][data-bc-portal] {
+  --bc-canvas: #fff;
+  --bc-surface: #fff;
+  --bc-surface-raised: #fff;
+  --bc-surface-subtle: #f7f7f8;
+  --bc-border: #e6e8eb;
+  --bc-control-border: #84909c;
+  --bc-text: #171a20;
+  --bc-muted: #65768b;
+  --bc-action: #16181a;
+  --bc-action-hover: #32363a;
+  --bc-on-action: #fff;
+  --bc-accent-soft: #e9edef;
+  --bc-accent-text: #171a20;
+  --bc-focus: #53698b;
+  --bg: var(--bc-canvas);
+  --bg-card: var(--bc-surface);
+  --bg-elev: var(--bc-surface-subtle);
+  --bg-card-hover: var(--bc-surface-subtle);
+  --text: var(--bc-text);
+  --ink: var(--bc-text);
+  --muted: var(--bc-muted);
+  --line: var(--bc-border);
+  --fill: var(--bc-surface-subtle);
+  --fill-strong: var(--bc-accent-soft);
+  --soft: var(--bc-accent-soft);
+  --accent: var(--bc-action);
+  --accent-2: var(--bc-action-hover);
+  --on-accent: var(--bc-on-action);
+  --input-bg: var(--bc-surface);
+  --input-border: var(--bc-control-border);
+  --admin-rail-width: 316px;
+  --admin-compact-rail-width: 80px;
+  --admin-inset: clamp(20px, 3vw, 40px);
+  --admin-rail-surface: var(--bc-surface-subtle);
+  --admin-canvas: var(--bc-canvas);
+  --bc-control-height: 36px;
+  --bc-grid-cell-x: 16px;
+  --bc-grid-cell-y: 12px;
+}
+[data-theme="dark"] [data-bc-admin][data-bc-portal] {
+  --bc-canvas: #141518;
+  --bc-surface: #141518;
+  --bc-surface-raised: #26272b;
+  --bc-surface-subtle: #1c1d20;
+  --bc-border: #34363c;
+  --bc-control-border: #6a7580;
+  --bc-text: #f0f1f3;
+  --bc-muted: #a2acbb;
+  --bc-action: #f0f1f3;
+  --bc-action-hover: #d4dae0;
+  --bc-on-action: #181a1d;
+  --bc-accent-soft: #2d3035;
+  --bc-accent-text: #f0f1f3;
+  --bc-focus: #aabfdb;
+}
+[data-bc-portal] .bc-admin-desktop-nav {
+  margin: 8px;
+  top: 8px;
+  height: calc(100dvh - 16px);
+  padding: 0;
+  border: 1px solid var(--bc-border);
+  border-radius: 12px;
+  z-index: 3;
+}
+[data-bc-portal] .bc-admin-main { padding-block: 20px 32px; }
+[data-bc-admin][data-bc-portal] .bc-page-header h1 { font-size: 22px; font-weight: 650; overflow-wrap: anywhere; }
+[data-bc-admin][data-bc-portal] .bc-page-lead { margin-block-start: 4px; font-size: 13px; }
+[data-bc-portal] .bc-admin-portal-rail { display: flex; flex-direction: column; min-height: 100%; }
+[data-bc-portal] .bc-admin-rail-brand { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 20px 20px 0; }
+[data-bc-portal] .bc-admin-rail-search { margin: 18px 20px 0; }
+[data-bc-portal] .bc-admin-rail-navigation { padding: 12px 20px; }
+[data-bc-portal] .bc-admin-rail-account { margin-block-start: auto; padding: 8px 20px; }
+[data-bc-portal] .bc-admin-compact-search { display: none; }
+[data-bc-portal] .bc-grid .head { background: var(--bc-accent-soft); }
+[data-bc-portal] .bc-grid .head .th { text-transform: none; color: var(--bc-text); letter-spacing: 0; font-size: 12px; font-weight: 650; }
+@media (min-width: 761px) {
+  .bc-admin-workspace[data-bc-portal][data-compact-sidebar]:has(.bc-admin-desktop-nav .bc-nav-section) .bc-admin-desktop-nav { padding-inline: 0; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-brand { justify-content: center; padding: 12px 8px 0; }
+  [data-bc-portal][data-compact-sidebar] :is(.bc-admin-rail-search, .bc-brand-copy, .account-trigger-label, .account-menu summary .nav-chevron) { display: none; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-compact-search { display: grid; justify-items: center; margin-block-start: 10px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-navigation { padding: 10px 8px; }
+  [data-bc-portal][data-compact-sidebar] :is(.bc-admin-compact-search .bc-button, .bc-admin-nav-link) { width: 40px; min-height: 38px; margin-inline: auto; padding: 0; justify-content: center; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-account { padding-inline: 8px; }
+  [data-bc-portal][data-compact-sidebar] .account-menu > summary { justify-content: center; width: 40px; min-height: 44px; margin-inline: auto; padding: 0; border-color: transparent; }
+  [data-bc-portal] .bc-admin-rail-account .account-dropdown { position: fixed; inset: auto auto 14px 14px; }
+  [data-bc-portal][data-compact-sidebar] .bc-admin-rail-account .account-dropdown { inset-inline-start: var(--admin-compact-rail-width); }
+}
+@media (max-width: 760px) {
+  [data-bc-admin][data-bc-portal] { --admin-inset: 16px; }
+  [data-bc-portal] .bc-admin-main { padding-block-start: 12px; }
+  [data-bc-portal] .bc-admin-rail-brand { padding-block-start: 0; }
+  [data-bc-portal] .bc-admin-rail-account .account-dropdown { position: static; width: 100%; margin-block-start: 8px; }
+}
